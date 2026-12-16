@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s | Write Like Me",
   },
   description:
-    "Lock what you mean, remove generic AI slop, and learn the writing patterns that make your voice yours.",
+    "Start with notes, a draft or an opening line. Write Like Me learns how you put things into words.",
   icons: {
     icon: withBasePath("/favicon.svg"),
     shortcut: withBasePath("/favicon.svg"),
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Write Like Me by HopLittleBunny — Open-source AI writing skill",
     description:
-      "Lock your meaning. Remove AI slop. Write more like yourself.",
+      "Turn notes and drafts into writing that sounds like you.",
     type: "website",
     url: publicSiteUrl,
     images: [socialImageUrl],
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Write Like Me by HopLittleBunny — Open-source AI writing skill",
     description:
-      "Lock your meaning. Remove AI slop. Write more like yourself.",
+      "Turn notes and drafts into writing that sounds like you.",
     images: [socialImageUrl],
   },
 };

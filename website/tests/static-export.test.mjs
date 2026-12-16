@@ -8,7 +8,9 @@ test("exports the homepage, tester guide and both release packages", async () =>
     readFile(new URL("../out/test/index.html", import.meta.url), "utf8"),
   ]);
 
-  assert.match(home, /AI can write/);
+  assert.match(home, /Your thoughts/);
+  assert.match(home, /Your voice/);
+  assert.match(home, /Finish my thought/);
   assert.match(home, /Open source/);
   assert.match(home, /Download Claude Skill/);
   assert.match(home, /Download Agent Skill/);

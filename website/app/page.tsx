@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { SiteFooter, SiteHeader } from "./components/SiteChrome";
+import Opening from "./components/Opening";
+import "./opening.css";
+import { SiteFooter } from "./components/SiteChrome";
 import { withBasePath } from "./lib/paths";
 
 const claudeDownload = withBasePath(
@@ -8,93 +10,11 @@ const claudeDownload = withBasePath(
 const openaiDownload = withBasePath(
   "/downloads/write-like-me-openai-plugin-1.0.0-rc.8+codex.20261217010300.zip",
 );
-const VIDEO_URL =
-  "https://videos.pexels.com/video-files/6798789/6798789-hd_1920_1080_24fps.mp4";
-
 export default function Home() {
   return (
     <>
-      <SiteHeader />
-      <main>
-        <section className="hero">
-          <video
-            className="hero-video"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={withBasePath("/og-write-like-me.png")}
-            aria-hidden="true"
-          >
-            <source src={VIDEO_URL} type="video/mp4" />
-          </video>
-          <div className="hero-video-overlay" aria-hidden="true" />
-          <div className="shell hero-grid">
-            <div className="hero-copy">
-              <div className="eyebrow">
-                <span className="status-dot" />
-                By HopLittleBunny · Open source · MIT licensed
-              </div>
-              <h1>
-                AI can write.
-                <br />
-                Now make it
-                <br />
-                <em>write like you.</em>
-              </h1>
-              <p className="hero-lede">
-                Paste a draft or talk through your notes. Say who it’s for and
-                get a message you can send. Teach it your writing style whenever
-                you’re ready.
-              </p>
-              <div className="hero-actions">
-                <a className="button button-coral" href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">
-                  Open in ChatGPT <span aria-hidden="true">↗</span>
-                </a>
-                <Link className="text-link" href="/test#quick-start">
-                  Try it in two minutes <span aria-hidden="true">↗</span>
-                </Link>
-              </div>
-              <p className="microcopy">
-                <a href="#downloads">Download for Claude or Codex</a> · No separate account needed.
-              </p>
-            </div>
-
-            <div className="hero-visual" aria-label="Before and after example">
-              <div className="paper-card paper-before">
-                <div className="paper-label">
-                  <span className="paper-dot muted" /> Before
-                </div>
-                <p>
-                  “In today&apos;s rapidly evolving landscape, it is important
-                  to leverage innovative solutions that unlock meaningful
-                  outcomes…”
-                </p>
-                <div className="strike strike-one" />
-                <div className="strike strike-two" />
-              </div>
-              <div className="paper-card paper-after">
-                <div className="paper-label">
-                  <span className="paper-dot" /> After
-                </div>
-                <p>
-                  “The useful version is simpler: say what changed, what it
-                  means, and what we should do next.”
-                </p>
-                <div className="hand-note">meaning locked ✓</div>
-              </div>
-              <div className="voice-file">
-                <span className="file-icon">M↓</span>
-                <div>
-                  <strong>MY_WRITING_PATTERN.md</strong>
-                  <small>Portable. Inspectable. Yours to keep.</small>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
+      <main className="journal">
+        <Opening download={claudeDownload} />
         <section className="trust-strip" aria-label="Project facts">
           <div className="shell trust-grid">
             <div>
@@ -121,32 +41,31 @@ export default function Home() {
             <div className="section-heading split-heading">
               <div>
                 <span className="kicker">How it works</span>
-                <h2>Three different jobs. One result that feels more like you.</h2>
+                <h2>What makes a sentence sound like you?</h2>
               </div>
               <p>
-                Surface-level humanizers mix these jobs together. Write Like Me
-                keeps them separate so style can move without your point moving
-                with it.
+                Write Like Me looks at the words you choose, the rhythm of your
+                sentences and how you build an argument. Your meaning stays
+                intact.
               </p>
             </div>
             <div className="steps-grid">
               <article className="step-card">
                 <span className="step-number">01</span>
                 <div className="step-icon">M</div>
-                <h3>Lock what you mean</h3>
+                <h3>Keep your meaning</h3>
                 <p>
-                  Protect the thesis, facts, polarity, names, numbers, caveats
-                  and uncertainty before any stylistic rewrite begins.
+                  Keep the facts, names and numbers you supplied. A possibility
+                  should still sound like a possibility.
                 </p>
               </article>
               <article className="step-card featured">
                 <span className="step-number">02</span>
                 <div className="step-icon">A</div>
-                <h3>Remove the AI slop</h3>
+                <h3>Cut generic phrasing</h3>
                 <p>
-                  Diagnose the generic patterns weakening this draft, then make
-                  the smallest useful edits instead of banning ordinary words
-                  and punctuation.
+                  Drop the stock introduction and start with the thought you
+                  actually want to share.
                 </p>
               </article>
               <article className="step-card">
@@ -154,9 +73,8 @@ export default function Home() {
                 <div className="step-icon">V</div>
                 <h3>Learn how you write</h3>
                 <p>
-                  Build <code>MY_WRITING_PATTERN.md</code> from genuine evidence,
-                  then attach it to a fresh conversation and use it on entirely
-                  new subjects.
+                  Share examples you wrote yourself. Save your profile and bring
+                  it into a new chat when you need it.
                 </p>
               </article>
             </div>
@@ -166,19 +84,22 @@ export default function Home() {
         <section className="section section-ink">
           <div className="shell safeguard-grid">
             <div>
-              <span className="kicker kicker-light">The architecture</span>
-              <h2>Not a banned-word list. A writing system.</h2>
+              <span className="kicker kicker-light">
+                The science behind the skill
+              </span>
+              <h2>How your writing profile works.</h2>
               <p className="ink-lede">
-                The larger problem is rooted in semantics and linguistics.
-                Write Like Me protects meaning, diagnoses texture in context and
-                learns voice only from evidence the writer actually supports.
+                Two people can express the same idea in completely different
+                ways. Semantics helps separate what you mean from how you say
+                it. Your samples show the patterns that make your writing
+                recognisable.
               </p>
             </div>
             <div className="safeguards">
               <div>
                 <span>1</span>
                 <p>
-                  <strong>Semantic lock</strong>
+                  <strong>Meaning</strong>
                   Keeps facts, stance and uncertainty stable while the language
                   changes.
                 </p>
@@ -186,7 +107,7 @@ export default function Home() {
               <div>
                 <span>2</span>
                 <p>
-                  <strong>Contextual diagnosis</strong>
+                  <strong>Word choice</strong>
                   Detects the patterns weakening this particular draft instead
                   of treating every em dash or common word as a crime.
                 </p>
@@ -194,7 +115,7 @@ export default function Home() {
               <div>
                 <span>3</span>
                 <p>
-                  <strong>Evidence-led voice</strong>
+                  <strong>Your writing samples</strong>
                   Separates polished samples, dictated answers, preferences and
                   corrections instead of averaging them into a fake personality.
                 </p>
@@ -224,7 +145,11 @@ export default function Home() {
                     Skills area, without unzipping it first.
                   </p>
                 </div>
-                <a className="button button-dark" href={claudeDownload} download>
+                <a
+                  className="button button-dark"
+                  href={claudeDownload}
+                  download
+                >
                   Download Claude Skill <span aria-hidden="true">↓</span>
                 </a>
                 <small>ZIP · v1.0.0-rc.8</small>
@@ -239,7 +164,11 @@ export default function Home() {
                     upload is available on your account or workspace.
                   </p>
                 </div>
-                <a className="button button-outline" href={claudeDownload} download>
+                <a
+                  className="button button-outline"
+                  href={claudeDownload}
+                  download
+                >
                   Download Agent Skill <span aria-hidden="true">↓</span>
                 </a>
                 <small>ZIP · v1.0.0-rc.8</small>
@@ -254,7 +183,11 @@ export default function Home() {
                     OpenAI plugin surface supports plugin installation.
                   </p>
                 </div>
-                <a className="button button-outline" href={openaiDownload} download>
+                <a
+                  className="button button-outline"
+                  href={openaiDownload}
+                  download
+                >
                   Download OpenAI Plugin <span aria-hidden="true">↓</span>
                 </a>
                 <small>ZIP · v1.0.0-rc.8</small>
@@ -276,6 +209,32 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="shell inkFaq">
+          <h2>Before you start</h2>
+          <details>
+            <summary>Do I need writing samples?</summary>
+            <p>
+              Start with a rough thought or draft. For a closer match, add a few
+              things you wrote yourself and tell the skill which ones sound most
+              like you.
+            </p>
+          </details>
+          <details>
+            <summary>How do I reuse my writing profile?</summary>
+            <p>
+              Review suggested changes before saving. Keep a copy of
+              MY_WRITING_PATTERN.md and attach it when starting a fresh chat.
+            </p>
+          </details>
+          <details>
+            <summary>Where does my writing go?</summary>
+            <p>
+              The examples here run in your browser. Your own drafts go into the
+              AI service you choose.{" "}
+              <Link href="/privacy/">Read the privacy guide →</Link>
+            </p>
+          </details>
+        </section>
         <section className="section beta-cta">
           <div className="shell beta-cta-inner">
             <div>

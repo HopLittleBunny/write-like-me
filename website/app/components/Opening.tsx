@@ -1,0 +1,179 @@
+"use client";
+import { useState, useRef } from "react";
+
+const chat =
+  "https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5";
+const examples = [
+  [
+    "Wry",
+    "I wonder if the most important document to carry into a salary negotiation is a resignation letter.",
+  ],
+  [
+    "Direct",
+    "If someone deserves a pay rise, why wait until they resign to offer it?",
+  ],
+  [
+    "Warm",
+    "Wouldn’t it be lovely to hear how much we’re valued a little before we hand in our notice?",
+  ],
+];
+const starters = [
+  [
+    "Write for me",
+    "Turn my notes into a draft in my voice. Ask who it’s for and use my writing samples if available. Here are my thoughts…",
+  ],
+  [
+    "Rewrite like me",
+    "Rewrite this draft in my voice. Keep the facts, my point of view and any uncertainty intact. Here’s my draft…",
+  ],
+  [
+    "Finish my thought",
+    "Continue from my opening in the same voice and rhythm. Ask about anything you would have to invent. Here’s my opening…",
+  ],
+];
+function Copy({ value }: { value: string }) {
+  const [status, set] = useState("Copy");
+  return (
+    <button
+      className="inkCopy"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(value);
+          set("Copied ✓");
+        } catch {
+          set("Select the text to copy");
+        }
+        setTimeout(() => set("Copy"), 2500);
+      }}
+      aria-live="polite"
+    >
+      {status}
+    </button>
+  );
+}
+export default function Opening({ download }: { download: string }) {
+  const [voice, setVoice] = useState(0),
+    [mode, setMode] = useState(0);
+  const ref = useRef<HTMLDialogElement>(null);
+  return (
+    <div className="ink">
+      <header className="mast">
+        <a className="identity" href="#">
+          <i>W</i> Write Like Me
+        </a>
+        <nav>
+          <a href="#how-it-works">How it works</a>
+          <a href="#examples">Examples</a>
+          <a href="https://github.com/HopLittleBunny/write-like-me">
+            GitHub ↗
+          </a>
+        </nav>
+        <a className="launch" href={chat}>
+          Open in ChatGPT ↗
+        </a>
+        <details>
+          <summary aria-label="Menu">☰</summary>
+          <nav
+            onClick={(e) =>
+              e.currentTarget.closest("details")?.removeAttribute("open")
+            }
+          >
+            <a href="#how-it-works">How it works</a>
+            <a href="#examples">Examples</a>
+            <a href="#downloads">Downloads</a>
+            <a href="https://github.com/HopLittleBunny/write-like-me">
+              GitHub ↗
+            </a>
+          </nav>
+        </details>
+      </header>
+      <div className="leadGrid">
+        <div className="titleBlock">
+          <div className="eyeline">Open source writing skill</div>
+          <h1>
+            Your thoughts.
+            <br />
+            <em>Your voice.</em>
+            <svg aria-hidden="true" viewBox="0 0 600 80">
+              <path
+                d="M3 50 C200 15 420 24 482 49 S615 52 590 19 S455 26 429 77"
+                fill="none"
+                stroke="#e02918"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+            </svg>
+          </h1>
+          <p>
+            Start with rough notes, a draft or just an opening line. Write Like
+            Me learns how you put things into words.
+          </p>
+        </div>
+        <section id="examples" className="sheet" aria-label="Writing examples">
+          <div className="eyeline">Try an example</div>
+          <small>Rough thought</small>
+          <div className="thought">
+            Why do pay rises come after resignations?
+          </div>
+          <small>Same thought, different voices</small>
+          <div className="choices">
+            {examples.map(([tone], i) => (
+              <button
+                key={tone}
+                aria-pressed={i === voice}
+                onClick={() => setVoice(i)}
+              >
+                {tone}
+              </button>
+            ))}
+          </div>
+          <p aria-live="polite">
+            {voice === 0 ? (
+              <>
+                I wonder if the most important document to carry into a salary
+                negotiation is a <u>resignation letter.</u>
+              </>
+            ) : (
+              examples[voice][1]
+            )}
+          </p>
+          <Copy key={voice} value={examples[voice][1]} />
+        </section>
+        <div className="start">
+          <a className="launch" href={chat}>
+            Open in ChatGPT ↗
+          </a>
+          <a href={download} download>
+            Get it for Claude ↓
+          </a>
+          <small>Free and open source</small>
+        </div>
+      </div>
+      <div className="paths">
+        {starters.map(([name], i) => (
+          <button
+            key={name}
+            onClick={() => {
+              setMode(i);
+              ref.current?.showModal();
+            }}
+          >
+            <span>0{i + 1}</span>
+            {name} →
+          </button>
+        ))}
+      </div>
+      <dialog className="promptBox" ref={ref} aria-labelledby="starter">
+        <form method="dialog">
+          <button aria-label="Close">×</button>
+        </form>
+        <h2 id="starter">{starters[mode][0]}</h2>Copy this starter into Write
+        Like Me and add your text.<p>{starters[mode][1]}</p>
+        <Copy key={mode} value={starters[mode][1]} />
+        <a className="launch" href={chat}>
+          Open in ChatGPT ↗
+        </a>
+      </dialog>
+    </div>
+  );
+}
