@@ -1,6 +1,6 @@
 # Warm Question Bank
 
-Use this only when the user has no writing samples. Choose 2 to 3 prompts with variety. Do not ask all of them and do not always select the first prompts.
+Use this only when the user has no writing samples. Choose two prompts with variety. Do not ask all of them and do not always select the first prompts.
 
 ## Easy prompts
 

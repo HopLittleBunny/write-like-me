@@ -75,6 +75,7 @@ export function SiteFooter() {
           <Link href="/#downloads">Download</Link>
           <Link href="/test#quick-start">Quick start</Link>
           <Link href="/test">Full tester guide</Link>
+          <Link href="/privacy">Privacy policy</Link>
           <Link href="/test#feedback">Share feedback</Link>
           <a href={withBasePath("/downloads/FREE-BETA-TESTER-GUIDE.md")} download>
             Download guide
@@ -83,7 +84,7 @@ export function SiteFooter() {
         <p className="footer-note">
           Open source · MIT licensed
           <br />
-          v1.0.0-rc.7 · English
+          v1.0.0-rc.8 · English
         </p>
       </div>
     </footer>

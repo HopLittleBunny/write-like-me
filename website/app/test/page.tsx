@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 };
 
 const claudeDownload = withBasePath(
-  "/downloads/write-like-me-claude-skill-1.0.0-rc.7+codex.20260831154635.zip",
+  "/downloads/write-like-me-claude-skill-1.0.0-rc.8+codex.20261217010300.zip",
 );
 const openaiDownload = withBasePath(
-  "/downloads/write-like-me-openai-plugin-1.0.0-rc.7+codex.20260831154635.zip",
+  "/downloads/write-like-me-openai-plugin-1.0.0-rc.8+codex.20261217010300.zip",
 );
 
 export default function TesterGuide() {
@@ -59,26 +59,25 @@ export default function TesterGuide() {
             <div className="guide-content">
               <section className="guide-section quick-start-section" id="quick-start">
                 <span className="guide-step">Two-minute quick start</span>
-                <h2>Install it. Paste one draft. See if the texture changes.</h2>
+                <h2>Try one real message.</h2>
                 <div className="quick-start-grid">
                   <div>
                     <strong>1</strong>
-                    <p>Choose the ZIP for your platform from the install section.</p>
+                    <p><a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Open Write Like Me in ChatGPT</a> or choose a download below.</p>
                   </div>
                   <div>
                     <strong>2</strong>
-                    <p>Upload it intact and begin a new conversation.</p>
+                    <p>Enable it, then start a chat. Say who you’re writing to.</p>
                   </div>
                   <div>
                     <strong>3</strong>
-                    <p>Paste one draft that sounds stiff, generic or obviously AI.</p>
+                    <p>Paste a draft or dictate rough notes. No samples needed.</p>
                   </div>
                 </div>
                 <div className="prompt-card prompt-dark">
                   <span>Copy this prompt</span>
                   <p>
-                    Remove the AI slop from this draft without changing what I
-                    mean: [paste draft]
+                    Turn these notes into a short email to my team. Keep the date tentative. [Add your notes]
                   </p>
                 </div>
                 <p>
@@ -119,7 +118,7 @@ export default function TesterGuide() {
                       </div>
                     </div>
                     <ol>
-                      <li>Download the Claude Skill ZIP below.</li>
+                      <li>Open the directory listing above, or download the Agent Skill ZIP for manual setup.</li>
                       <li>Open Claude, then go to Customize and Skills.</li>
                       <li>Upload the ZIP without unzipping it.</li>
                       <li>Start a new conversation and use Test 1 below.</li>
@@ -137,7 +136,7 @@ export default function TesterGuide() {
                       </div>
                     </div>
                     <ol>
-                      <li>Download the Claude Skill ZIP below.</li>
+                      <li>Open the directory listing above, or download the Agent Skill ZIP for manual setup.</li>
                       <li>Open your ChatGPT Skills upload area.</li>
                       <li>Upload the ZIP without unzipping it.</li>
                       <li>If upload is unavailable, use Claude or Codex.</li>
@@ -210,7 +209,7 @@ export default function TesterGuide() {
                   </div>
                 </div>
                 <p>
-                  If you have no samples, let the skill ask 2–3 warm questions.
+                  If you have no samples, answer two quick questions.
                   Short, imperfect answers are useful.
                 </p>
                 <div className="prompt-card">

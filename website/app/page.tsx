@@ -3,10 +3,10 @@ import { SiteFooter, SiteHeader } from "./components/SiteChrome";
 import { withBasePath } from "./lib/paths";
 
 const claudeDownload = withBasePath(
-  "/downloads/write-like-me-claude-skill-1.0.0-rc.7+codex.20260831154635.zip",
+  "/downloads/write-like-me-claude-skill-1.0.0-rc.8+codex.20261217010300.zip",
 );
 const openaiDownload = withBasePath(
-  "/downloads/write-like-me-openai-plugin-1.0.0-rc.7+codex.20260831154635.zip",
+  "/downloads/write-like-me-openai-plugin-1.0.0-rc.8+codex.20261217010300.zip",
 );
 const VIDEO_URL =
   "https://videos.pexels.com/video-files/6798789/6798789-hd_1920_1080_24fps.mp4";
@@ -44,20 +44,20 @@ export default function Home() {
                 <em>write like you.</em>
               </h1>
               <p className="hero-lede">
-                Write Like Me does three jobs separately: locks what you mean,
-                removes the generic AI patterns weakening the draft, and learns
-                the patterns that make your writing yours.
+                Paste a draft or talk through your notes. Say who it’s for and
+                get a message you can send. Teach it your writing style whenever
+                you’re ready.
               </p>
               <div className="hero-actions">
-                <a className="button button-coral" href="#downloads">
-                  Download Write Like Me <span aria-hidden="true">↓</span>
+                <a className="button button-coral" href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">
+                  Open in ChatGPT <span aria-hidden="true">↗</span>
                 </a>
                 <Link className="text-link" href="/test#quick-start">
                   Try it in two minutes <span aria-hidden="true">↗</span>
                 </Link>
               </div>
               <p className="microcopy">
-                Portable Markdown · No Write Like Me account or product backend.
+                <a href="#downloads">Download for Claude or Codex</a> · No separate account needed.
               </p>
             </div>
 
@@ -227,7 +227,7 @@ export default function Home() {
                 <a className="button button-dark" href={claudeDownload} download>
                   Download Claude Skill <span aria-hidden="true">↓</span>
                 </a>
-                <small>ZIP · v1.0.0-rc.7</small>
+                <small>ZIP · v1.0.0-rc.8</small>
               </article>
               <article className="download-card">
                 <div className="platform-mark openai-mark">O</div>
@@ -242,7 +242,7 @@ export default function Home() {
                 <a className="button button-outline" href={claudeDownload} download>
                   Download Agent Skill <span aria-hidden="true">↓</span>
                 </a>
-                <small>ZIP · v1.0.0-rc.7</small>
+                <small>ZIP · v1.0.0-rc.8</small>
               </article>
               <article className="download-card">
                 <div className="platform-mark codex-mark">X</div>
@@ -257,7 +257,7 @@ export default function Home() {
                 <a className="button button-outline" href={openaiDownload} download>
                   Download OpenAI Plugin <span aria-hidden="true">↓</span>
                 </a>
-                <small>ZIP · v1.0.0-rc.7</small>
+                <small>ZIP · v1.0.0-rc.8</small>
               </article>
             </div>
             <div className="guide-callout">

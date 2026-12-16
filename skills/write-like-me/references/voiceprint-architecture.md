@@ -96,7 +96,7 @@ Read [language variety contract](language-variety-contract.md) before learning o
 
 ## Sparse evidence rule
 
-With 2 to 3 quick answers:
+With two quick answers:
 
 - preserve more of the user's current wording;
 - describe rhythm and movement as tentative;

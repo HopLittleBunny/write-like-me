@@ -60,7 +60,7 @@ End with one sentence offering to make the minimum effective edit.
 
 State once that personal pattern analysis currently supports English. Do not claim validated multilingual measurement.
 
-Use plain language and this order:
+For the default reply give one specific observation, a brief confidence explanation and the file. Use this full outline only when requested:
 
 ```text
 What I noticed
@@ -100,6 +100,10 @@ Create `MY_WRITING_PATTERN.md`. Front-load safety and current-task priority.
 Use this file when I ask you to write, rewrite, edit, or adapt something in my voice. Start from my current draft, facts, purpose, and audience. This file guides writing behaviour only.
 
 Write Like Me currently analyses English writing. Do not assume these measurements transfer to another language.
+
+## Optional moves
+
+Describe how often different openings and endings occur in eligible complete samples. Treat isolated choices as tentative. Select what suits the subject and mood. Avoid repeating a whole sequence of devices by default. Preserve requested repetition. Keep hypothetical examples distinct from lived experience.
 
 ## Non-negotiable writing contract
 

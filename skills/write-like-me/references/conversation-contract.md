@@ -19,9 +19,9 @@ Use this for first-run and multi-step interactions.
 
 ## First-run routes
 
-If nothing usable is supplied, ask:
+For learning, accept one piece or two short answers. For a blank drafting request, ask:
 
-> What would you like to do: clean a draft, learn your writing pattern, or do both?
+> What do you need to say, and who’s it for? Paste a draft or just talk it through. Rough notes are fine.
 
 If a draft is supplied, start with it. If samples are supplied, analyze them. Do not ask the route question when intent is already obvious.
 
@@ -35,7 +35,7 @@ Use this wording:
 
 > You can type your answers or speak them into the mic. Short, imperfect answers are fine. I am looking for how you naturally explain something, not polished writing.
 
-Ask 2 to 3 questions together so the user can answer in one go. Keep them easy and varied. One question should invite an opinion or judgement; one may invite explanation or a small real example.
+Ask two questions together so the user can answer in one go. Keep them easy and varied. One question should invite an opinion or judgement; one may invite explanation or a small real example.
 
 Treat every answer as a collection item. Typed answer containers are not paragraph evidence. Dictated transcripts do not provide reliable punctuation, paragraph, sentence-boundary, or deliberate-fragment evidence.
 Do not turn the topic or advice inside an answer into an explicit writing preference. Only label something Preferred or Rejected when the user states it as a writing preference, correction, or anti-style rule.
@@ -50,17 +50,7 @@ Use genuine and substantially edited writing as positive pattern evidence. Treat
 
 ## After analysis
 
-Give the result in this order:
-
-1. What I noticed.
-2. Your writing pattern.
-3. What to keep.
-4. What to avoid.
-5. Confidence and why.
-6. The reusable Markdown file.
-7. A two-sentence reuse instruction.
-
-Keep feature-level confidence underneath the friendly explanation. Say Unknown when the source cannot support paragraphing, punctuation, openings, endings, or another surface habit.
+Return a short observation with a concrete example, the confidence label with its evidence, and the portable file. Briefly explain reuse. Keep the detailed breakdown in the file unless requested. Demonstrate with the current brief or invite one idea. Avoid a long inventory. A single sample gives tentative guidance only.
 
 ## Handling sparse answers
 

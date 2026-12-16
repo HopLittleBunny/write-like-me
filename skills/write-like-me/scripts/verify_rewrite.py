@@ -87,6 +87,11 @@ MODAL_CLASS_PATTERNS = (
     ("capability", re.compile(r"\b(?:can|able\s+to)\b")),
     ("commitment", re.compile(r"\b(?:will|going\s+to)\b")),
     ("conditional", re.compile(r"\bwould\b")),
+    ("condition", re.compile(r"\b(?:if|subject to|provided that|on condition that|as long as)\b")),
+    ("exception", re.compile(r"\bunless\b")),
+    ("ceiling", re.compile(r"\b(?:cap|capped|ceiling|maximum|at most|no more than|up to)(?=\s+(?:(?:of|is|at|was)\s+)?(?:[a-z]{3}\s*)?[$£€¥₹]?\s*\d)")),
+    ("floor", re.compile(r"\b(?:at least|minimum|no less than)(?=\s+(?:of\s+)?(?:[a-z]{3}\s*)?[$£€¥₹]?\s*\d)")),
+    ("approximate", re.compile(r"\b(?:about|around|approximately|roughly)(?=\s+(?:[a-z]{3}\s*)?[$£€¥₹]?\s*\d)")),
 )
 NEGATION_RE = re.compile(r"\b(?:not|never|no|neither|nor)\b")
 NEGATIVE_CONCEPT_RE = re.compile(
@@ -100,7 +105,7 @@ COMMON_CAPITALIZED = {
     "How", "I", "If", "In", "It", "Its", "My", "No", "Not", "On", "Or",
     "Our", "She", "So", "That", "The", "Their", "Then", "There", "They",
     "This", "Those", "To", "We", "What", "When", "Where", "Which", "Who",
-    "Why", "With", "You", "Your",
+    "Why", "With", "You", "Your", "Please", "Unless", "Subject",
 }
 STOP_WORDS = {
     "a", "an", "and", "are", "as", "at", "be", "because", "but", "by", "for",
@@ -150,7 +155,21 @@ def quoted_strings(text: str) -> Counter[str]:
 
 def modal_signature(text: str) -> dict[str, int]:
     normalized = normalize_semantics(text)
+    # A polite request for a reply is not a prediction about the recipient.
+    normalized = re.sub(r"(?m)(^|[.!?]\s+)could you (?:please )?(?:reply|respond|get back to me)\b(?=[^.!?\n]*\?)", r"\1please reply", normalized)
     return {name: len(pattern.findall(normalized)) for name, pattern in MODAL_CLASS_PATTERNS}
+
+
+def condition_anchors(text: str) -> Counter:
+    """Flag changed amounts or weekdays in conditional sentences for review."""
+    anchors = Counter()
+    for sentence in SENTENCE_BOUNDARY_RE.split(normalize(text)):
+        signature = modal_signature(sentence)
+        for kind in ("condition", "exception"):
+            if signature[kind]:
+                days = re.findall(r"\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b", sentence.casefold())
+                anchors[(kind, tuple(sorted(days)), tuple(sorted(exact_values(sentence).elements())))] += signature[kind]
+    return anchors
 
 
 def polarity_sentences(text: str) -> list[str]:
@@ -247,6 +266,8 @@ def verify(
 
     source_modals = modal_signature(source)
     candidate_modals = modal_signature(candidate)
+    if condition_anchors(source) != condition_anchors(candidate):
+        add_issue(issues, "condition_scope", "Check which dates or figures depend on approval or other conditions.")
     if source_modals != candidate_modals:
         add_issue(issues, "modality_drift", "Words that control certainty or obligation changed.", expected=source_modals, actual=candidate_modals)
 
@@ -319,9 +340,74 @@ def verify(
     }
 
 
+def check_illustration(candidate: str) -> dict:
+    """Conservative check for unframed first-person sketches in observer mode."""
+    # Only an attributed, clearly imagined quote can contain a character's “I”.
+    narrative = re.sub(
+        r'\b(?:imagine|suppose|picture|might (?:say|think|ask)|could (?:say|think|ask))\b'
+        r'[^.!?“"\n]{0,100}\s*[“"][^”"]+[”"]',
+        " ", candidate, flags=re.I,
+    )
+    event = re.search(
+        r"\b(?:I (?:was|am|got|had|resigned|left|joined|earned|received|accepted|declined|became|took|started)"
+        r"|I'm (?:paid|a |the )|(?:promote|promoted|pay|paid|offered|hired|fired) me|my (?:salary|promotion|resignation|employer))\b",
+        normalize(narrative), re.I,
+    )
+    flagged = bool(event or any(pattern.search(narrative) for pattern in AUTOBIOGRAPHY_PATTERNS))
+    return {"passed": not flagged, "review_first_person_event": flagged,
+            "manual_review_required": ["Check who experienced each event and whether the attribution is explicit."]}
+
+
+def draft_moves(text: str) -> set[str]:
+    """Observable features only. Never return prose to the diagnostic report."""
+    words = normalized_tokens(text)
+    moves = {"opening:" + " ".join(words[:2])} if len(words) >= 2 else set()
+    # Walk back over trailing tags and reactions without consuming the last sentence.
+    tail = text.split()
+    while tail and re.fullmatch(r"#\w+|[:;]-?\)|[🙂😊]", tail[-1]):
+        tail.pop()
+    if tail and tail[-1].rstrip("”’\"'🙂😊").endswith("?"):
+        moves.add("question ending")
+    if re.search(r'“[^”\n]+”|"[^"\n]+"', text):
+        moves.add("quoted passage")
+    if re.search(r"[:;]-?\)|[🙂😊]", text):
+        moves.add("smiley")
+    if re.search(r"\b\d+\b", text):
+        moves.add("number")
+    return moves
+
+
+def repeated_moves(candidate: str, recent: list[str]) -> list[str]:
+    """Warn about repeated combinations, or a move repeated across three pieces."""
+    current = draft_moves(candidate)
+    overlaps = [current & draft_moves(item) for item in recent[-2:]]
+    repeated = set()
+    for common in overlaps:
+        if len(common) >= 3:
+            repeated.update(common)
+        elif any(name.startswith("opening:") for name in common):
+            repeated.add("opening")
+    if len(overlaps) == 2:
+        repeated.update(overlaps[0] & overlaps[1])
+    return sorted({"opening" if key.startswith("opening:") else key for key in repeated})
+
+
+def check_continuation(source: str, candidate: str) -> dict:
+    intact = bool(source.strip()) and candidate.startswith(source)
+    extended = intact and bool(candidate[len(source):].strip())
+    return {
+        "passed": extended,
+        "prefix_preserved": intact,
+        "continuation_added": extended,
+        "manual_review_required": ["Check the added text for new claims, stance, events and commitments."],
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", required=True, help="Original draft path.")
+    parser.add_argument("--mode", choices=("rewrite", "finish", "write", "illustration"), default="rewrite")
+    parser.add_argument("--recent", action="append", default=[], help="Previous output for advisory comparison. Repeat up to twice.")
+    parser.add_argument("--source", help="Original draft path for rewrite or finish.")
     parser.add_argument("--candidate", required=True, help="Rewritten candidate path.")
     parser.add_argument("--sample", action="append", default=[], help="Style-sample path. Repeat as needed.")
     parser.add_argument("--required-entity", action="append", default=[], help="Entity that must remain verbatim. Repeat as needed.")
@@ -329,12 +415,27 @@ def main() -> None:
     args = parser.parse_args()
 
     try:
-        result = verify(
-            read_text(args.source),
-            read_text(args.candidate),
-            style_samples=[read_text(path) for path in args.sample],
-            required_entities=args.required_entity,
-        )
+        if len(args.recent) > 2:
+            parser.error("Supply only the two most recent comparable outputs.")
+        if args.mode != "rewrite" and (args.sample or args.required_entity):
+            parser.error("Sample and required entity checks require rewrite mode.")
+        if bool(args.source) != (args.mode in {"rewrite", "finish"}):
+            parser.error("Supply --source for rewrite and finish only.")
+        candidate = read_text(args.candidate)
+        if args.mode == "finish":
+            result = check_continuation(read_text(args.source), candidate)
+        elif args.mode == "illustration":
+            result = check_illustration(candidate)
+        elif args.mode == "write":
+            result = {"manual_review_required": ["Structure comparison only. Verify all claims against the brief."]}
+        else:
+            result = verify(
+                read_text(args.source), candidate,
+                style_samples=[read_text(path) for path in args.sample],
+                required_entities=args.required_entity,
+            )
+        if args.recent:
+            result["review_repetition"] = repeated_moves(candidate, [read_text(path) for path in args.recent])
     except (OSError, UnicodeError, ValueError) as error:
         parser.error(str(error))
 
@@ -345,7 +446,7 @@ def main() -> None:
         target.write_text(payload, encoding="utf-8")
     else:
         sys.stdout.write(payload)
-    raise SystemExit(0 if result["passed"] else 1)
+    raise SystemExit(0 if args.mode == "write" or result["passed"] else 1)
 
 
 if __name__ == "__main__":

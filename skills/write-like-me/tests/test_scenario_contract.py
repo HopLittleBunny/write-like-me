@@ -17,7 +17,7 @@ class ScenarioContractTests(unittest.TestCase):
         payload = json.loads((SKILL_ROOT / "evaluations" / "scenarios.json").read_text(encoding="utf-8"))
         self.assertRegex(
             payload["version"],
-            r"^1\.0\.0-rc\.7\+codex\.[0-9]{14}$",
+            r"^1\.0\.0-rc\.8\+codex\.[0-9]{14}$",
         )
         self.assertEqual(MODULE.validate_scenarios(payload), [])
         self.assertGreaterEqual(len(payload["scenarios"]), 18)
@@ -65,3 +65,10 @@ class ScenarioContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class PunctuationTests(unittest.TestCase):
+    def test_apostrophe_does_not_hide_a_dash(self):
+        self.assertTrue(MODULE.has_disallowed_long_dash("We're ready — are you?"))
+        self.assertTrue(MODULE.has_disallowed_long_dash("In 2–3 days — maybe."))
+        self.assertFalse(MODULE.has_disallowed_long_dash("She said “It's late — go.”"))
+        self.assertFalse(MODULE.has_disallowed_long_dash("Allow 2–3 days."))

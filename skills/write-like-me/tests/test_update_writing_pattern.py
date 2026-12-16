@@ -53,5 +53,52 @@ class UpdateWritingPatternTests(unittest.TestCase):
             )
 
 
+class ContextTests(unittest.TestCase):
+    def test_full_profile_requires_named_replacement(self):
+        profile = "# Voice"
+        args = dict(context="email", original="old", edited="new")
+        ids = []
+        for i in range(12):
+            profile, meta = MODULE.update_profile(profile, rule=f"Rule {i}", **args)
+            ids.append(meta["rule_id"])
+        with self.assertRaises(ValueError):
+            MODULE.update_profile(profile, rule="Fresh", **args)
+        MODULE.update_profile(profile, rule="Rule 1", **args)
+        with self.assertRaises(ValueError):
+            MODULE.update_profile(profile, rule="Fresh", replace_id="bad", **args)
+        updated, _ = MODULE.update_profile(profile, rule="Fresh", replace_id=ids[2], **args)
+        self.assertNotIn(ids[2], updated)
+        self.assertIn(ids[0], updated)
+        self.assertEqual(updated.count("confirmed:"), 12)
+
+    def test_select_confirmed_rules(self):
+        profile = '# Existing profile'
+        for context in ('email','general','LinkedIn'):
+            profile,_ = MODULE.update_profile(profile, rule='Short opening', context=context, original='Hello team', edited='Hello')
+        selected = MODULE.context_rules(profile,' EMAIL ')
+        self.assertEqual(len(selected),2)
+        self.assertIn('date=',selected[0])
+        self.assertNotIn('LinkedIn',str(selected))
+        self.assertEqual(MODULE.context_rules('# Legacy','email'),[])
+
+    def test_reject_marker(self):
+        with self.assertRaises(ValueError):
+            MODULE.update_profile('test',rule='hello -->',context='a',original='old',edited='new')
+
+    def test_literal_corrections_survive_repeated_updates(self):
+        args = dict(context="work email", original="old", edited="new")
+        rule = r"Keep the path C:\notes\Q1 and the literal \1"
+        saved,_ = MODULE.update_profile("# Voice",rule=rule,**args)
+        saved,_ = MODULE.update_profile(saved,rule="Use contractions",**args)
+        self.assertIn(rule, MODULE.context_rules(saved, "work email")[1])
+
+    def test_malformed_boundaries_do_not_hide_corrections(self):
+        for profile in [MODULE.START_MARKER, MODULE.END_MARKER,
+                        (MODULE.START_MARKER + MODULE.END_MARKER)*2,
+                        MODULE.END_MARKER + MODULE.START_MARKER]:
+            with self.assertRaises(ValueError):
+                MODULE.update_profile(profile,rule="Keep it short",context="email",original="old",edited="new")
+
+
 if __name__ == "__main__":
     unittest.main()

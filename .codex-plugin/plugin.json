@@ -1,6 +1,6 @@
 {
   "name": "write-like-me",
-  "version": "1.0.0-rc.7+codex.20260831154635",
+  "version": "1.0.0-rc.8+codex.20261217010300",
   "description": "Write, rewrite, or reply in the user's evidence-backed voice while preserving meaning, authorial decisions, and language variety.",
   "author": {
     "name": "Amit Sharma",
@@ -21,22 +21,23 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Write Like Me — Voice Pattern",
-    "shortDescription": "Keep the meaning. Learn your evidence-backed voice.",
-    "longDescription": "Write Like Me by HopLittleBunny drafts or rewrites personal prose, preserves meaning and language variety, removes generic AI texture, and can run a bounded authorial-structure pass without inventing judgement or gaming AI detectors. It builds a portable English writing pattern, verifies rewrite integrity, and learns only corrections the user confirms.",
+    "shortDescription": "Write in your own voice",
+    "longDescription": "Start with rough notes, a draft or an unfinished thought. Keep your facts and meaning, learn from one English sample or two quick questions, and reuse confirmed preferences with a portable writing profile.",
     "developerName": "Amit Sharma",
-    "category": "Productivity",
+    "category": "Communication",
     "capabilities": [
       "Interactive",
       "Write",
       "Detect"
     ],
     "defaultPrompt": [
-      "Write this email in my voice and keep it paste-ready.",
-      "Clean the AI texture, or rethink the structure without inventing my views.",
-      "Learn my writing pattern from a few answers."
+      "Write for me from rough notes in my voice.",
+      "Rewrite like me. Keep my facts and reasoning intact.",
+      "Finish my thought. Keep my opening unchanged."
     ],
     "websiteURL": "https://hoplittlebunny.github.io/write-like-me/",
-    "privacyPolicyURL": "https://github.com/HopLittleBunny/write-like-me/blob/main/PRIVACY.md",
+    "supportURL": "https://github.com/HopLittleBunny/write-like-me/issues",
+    "privacyPolicyURL": "https://hoplittlebunny.github.io/write-like-me/privacy/",
     "termsOfServiceURL": "https://github.com/HopLittleBunny/write-like-me/blob/main/TERMS.md",
     "brandColor": "#0F3031",
     "composerIcon": "./.codex-plugin/assets/composer-icon.png",

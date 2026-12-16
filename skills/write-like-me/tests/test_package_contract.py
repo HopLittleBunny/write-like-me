@@ -21,7 +21,7 @@ class PackageContractTests(unittest.TestCase):
     def test_manifest_contract(self):
         manifest = json.loads((PLUGIN_ROOT / ".codex-plugin" / "plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], "write-like-me")
-        self.assertRegex(manifest["version"], r"^1\.0\.0-rc\.7\+codex\.[0-9]{14}$")
+        self.assertRegex(manifest["version"], r"^1\.0\.0-rc\.8\+codex\.[0-9]{14}$")
         self.assertEqual(manifest["license"], "MIT")
         self.assertEqual(manifest["repository"], "https://github.com/HopLittleBunny/write-like-me")
         self.assertEqual(manifest["interface"]["displayName"], "Write Like Me — Voice Pattern")

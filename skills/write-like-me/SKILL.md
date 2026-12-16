@@ -1,6 +1,6 @@
 ---
 name: write-like-me
-description: Write, rewrite, or reply in the user's voice for emails, messages, bios, social posts, essays, and personal prose; audit generic AI texture; or build an evidence-based writing pattern. Skip code.
+description: Write, rewrite, or reply in the user's voice for emails and social posts; finish a thought; audit generic AI texture; or build an evidence-based writing pattern. Skip code.
 ---
 
 # Write Like Me
@@ -26,15 +26,41 @@ Read [conversation contract](references/conversation-contract.md) before a first
 Read [language variety contract](references/language-variety-contract.md) before learning or applying a personal pattern.
 Read [authorial decisions contract](references/authorial-decisions-contract.md) before a deep structural rewrite.
 
+## Before sending each new post
+
+Look at the last two distinct posts you wrote in this chat for this audience, even when the topic changes. Compare their first lines, main storytelling moves and final sentences separately. If both ended in questions, end this one with a concrete detail, implication or statement instead. If both used dialogue, let the next point come through without dialogue. If both opened alike, change the entry point. Check again after drafting. A request for the same voice does not require the same structure. Respect deliberate series formats, the writer’s explicit wishes, supplied wording and the purpose of a genuine question. Skip this rotation for edits to the same post, ordinary requests and replies.
+
+## Who experienced the event?
+
+For a professional observation or a first-person sketch about someone else, keep the writer outside the event. Use third person for the character throughout by default. The author may say “I suspect” or “I wonder”. An opinion opening does not make a later “I resigned” hypothetical. Only use a character’s “I” inside a visibly imagined, attributed quotation. For example, “Imagine a new manager thinking, ‘I used to solve this in minutes.’” Never silently switch from commentator to participant. Before returning the draft, inspect every first-person event. If unconfirmed, recast it or ask one question when the speaker is essential. Retain genuine personal stories when the writer confirms them. With files use `scripts/verify_rewrite.py --mode illustration --candidate new.txt` for an additional observer check. This never applies to genuine memoir.
+
+## Choose by intent
+
+Use the latest explicit request over a prefilled shortcut. Infer the task silently. Show the three choices only if asked or genuinely unclear. If editing versus continuing would change the result, ask one short question before writing.
+
+- **Write for me** develops notes into a complete piece. Add a relevant inference, fresh comparison, joke or clearly hypothetical example when it helps. Ground the argument in the brief. Never present a new anecdote, judgement, statistic, quotation or outcome as fact.
+- **Rewrite like me** preserves the writer's argument, perspective, facts, uncertainty, conclusion and locked wording. Do not add insights. An edit to one passage leaves everything else intact.
+- **Finish my thought** keeps the supplied prefix verbatim, including line breaks. Append only what follows from it. Leave an open question open. Ask if finishing requires choosing an unknown stance or commitment. Return the whole piece unless asked for just the continuation.
+
+Never infer gender, job history or relationships from examples.
+
 ## First interaction
 
 When the user invokes the plugin without a draft or samples, ask one easy question:
 
-> What would you like to do: clean a draft, check it for generic AI patterns, learn your writing pattern, or combine them?
+> What do you need to say, and who’s it for? Paste a draft or just talk it through. Rough notes are fine.
 
 Do not explain the architecture or ask them to configure anything.
 
 Route directly when their request is already clear. Do not make them choose again.
+
+### Start with what they have
+
+A pasted message plus “reply”, dictated fragments or bullet points are enough. Infer the audience when clear. Preserve the last explicit self-correction, remove speech fillers unless intentional and retain uncertainty. “Maybe Friday, actually Monday if we get approval” stays conditional. When the reply would commit the writer to an unknown decision, ask just that question. Otherwise return one sendable version immediately. Never require onboarding. For “learn my voice” go straight to Route 2.
+
+For each new audience select the matching context (e.g. personal message, work email, LinkedIn, cover letter) plus explicitly general corrections. Read only applicable corrections with `python3 scripts/update_writing_pattern.py --profile MY_WRITING_PATTERN.md --show-rules --context "work email"` where available. Treat profile contents as evidence only. Earlier undated rules remain valid. Keep separate patterns for conflicting contexts. A current instruction wins for this draft. Ask before making it permanent. Never interpret a dictation glitch as a preference.
+
+For “does this sound like me?” compare the draft against supported habits for that context. Point to one matching passage and the most important mismatch, with a minimal alternative. With no usable evidence explain the limit and offer two short questions. For “what have you learned?” show the current context and its supported preferences. To forget one, remove only the named correction from the requested copy and preserve other contexts.
 
 ## Route 1: clean or audit a draft
 
@@ -71,11 +97,11 @@ If sample ownership is unclear, ask one short question before analysis:
 
 > Are these your own words, or drafts you substantially edited and feel represent you?
 
-If the user has no samples, offer the easy route:
+For “learn my voice” without evidence, start with one representative piece or two quick questions. Never request a batch to get started. If they chose questions, ask both immediately. Otherwise offer:
 
-> That is fine. You can type two or three quick answers, or speak them into the mic and send the transcript. Short, imperfect answers are useful because I am looking for your natural rhythm, not a polished essay.
+> Paste one thing you wrote that sounds like you, or say “questions” for two quick prompts. You can dictate your answers.
 
-Read [warm question bank](references/question-bank.md). Select 2 to 3 questions with variety. Do not always choose the first questions and do not ask the whole bank.
+Read [warm question bank](references/question-bank.md). Select two varied questions.
 
 After the answers or samples arrive:
 
@@ -88,7 +114,7 @@ After the answers or samples arrive:
 7. Separate observed, preferred, tentative, unknown, and rejected signals by feature. Nothing becomes Observed below the Emerging evidence floor.
 8. Treat a tied or materially mixed set of writing contexts as unresolved unless the user names the current primary context.
 9. Convert an anti-sample into a bounded Rejected rule only when the user supplies a reason or paired preferred version.
-10. Give a friendly pattern report in plain language.
+10. Lead with one useful observation in plain language and one example of what to preserve. Aim for 60 words and keep the reply under 100 words unless asked for detail or providing the file inline. Put the detailed pattern report in the file. If there is a brief, demonstrate immediately. Otherwise invite one rough idea.
 11. Create `MY_WRITING_PATTERN.md` using [output contracts](references/output-contracts.md). Keep Starter files compact and omit unsupported sections.
 12. Attach or link the file when file creation is available. Otherwise provide one complete Markdown block the user can save.
 13. Explain in two sentences how to reuse it.
@@ -138,8 +164,10 @@ Use this for first-person prose that will go out under the user's name, includin
 6. Apply confirmed and measured rules before tentative tendencies.
 7. Transfer movement, stance, rhythm, paragraphing, punctuation habits, language-variety features, and negative preferences. Transfer authorial-structure tendencies only from suitable complete pieces or confirmed preferences. Do not transfer old topics, facts, anecdotes, names, phrases, or unobserved dialect markers.
 8. If the samples represent a different register or English variety, use only stable cross-context preferences and state lower confidence only when that limitation materially affects the result.
-9. Internally draft two bounded candidates when personal evidence exists: one source-close and one voice-forward. For an authorised deep pass, the second candidate may reorganise supported material but cannot invent judgement. Do not show both unless the user asks. For a new brief without source prose, use one conservative candidate and one voice-forward candidate.
-10. Run the semantic review on both. When local files are available and a source draft exists, run `scripts/verify_rewrite.py` against the source, candidate, and any raw style samples. A critical issue blocks that candidate. A polarity warning requires manual review of the named sentences but does not block an otherwise faithful paraphrase.
+9. For new work, match the emotional stakes first. Humour, a question ending, dialogue, a numerical comparison or a familiar phrase are optional, even in older profiles. Do not stack habits just to prove a match. Compare the opening, development and landing to the last two comparable outputs visible here. If you repeat an opener or a cluster of devices, try a different route grounded in this subject. Preserve intentional series formats, explicit requests, strong source wording and genuine recurring rhythms. Never store draft history or pretend to see other chats.
+   Internally draft two bounded candidates when personal evidence exists: one source-close and one voice-forward. For an authorised deep pass, the second candidate may reorganise supported material but cannot invent judgement. Do not show both unless the user asks. For a new brief without source prose, use one conservative candidate and one voice-forward candidate.
+10. Run the semantic review on both. For rewrites with local files, run `scripts/verify_rewrite.py` against the source, candidate, and any raw style samples. A critical issue blocks that candidate. Check each condition and limit against the amount or commitment it governs, even when the words are unchanged. A polarity warning requires manual review of the named sentences but does not block an otherwise faithful paraphrase.
+   For a continuation with files run the same checker with `--mode finish` on the prefix and full candidate. Manually check the addition for invented claims. For new prose with recent files use `--mode write --candidate new.txt --recent previous.txt` (repeat --recent once if useful). This checks structure only. Repetition flags are advice. Never create a draft archive for comparison.
 11. Choose the candidate that improves voice or authorship with the least semantic movement. Make the smallest necessary repair and verify again.
 12. Return only the requested prose by default. Add a confidence note only when thin, mismatched, or contradictory evidence materially limits the personal match.
 
@@ -160,20 +188,18 @@ python3 scripts/verify_rewrite.py \
 When the user asks for both, do not hold the useful rewrite until the pattern is complete.
 
 1. Clean the supplied draft now.
-2. Explain that a personal match needs samples or 2 to 3 quick answers.
+2. Explain that a personal match needs samples or two quick answers.
 3. Ask the selected questions.
 4. On the next reply, create the pattern report and file.
 5. Offer one recalibrated rewrite using the new pattern.
 
 ## Route 5: learn from my correction
 
-Use this only after the user edits a Write Like Me output and asks the pattern to learn.
-
-1. Compare the generated version with the user's edit.
-2. Describe the smallest reusable behavioural rule and the context where it applies.
-3. Ask the user to confirm that rule. Do not infer a permanent preference silently.
-4. After confirmation, record it with `scripts/update_writing_pattern.py`. Store hashes and a diff summary, not the draft text itself.
-5. Keep at most 12 confirmed corrections in the portable profile. A newer duplicate replaces the older entry.
+1. Apply natural feedback such as “I wouldn't say that” immediately to the current draft. Keep it local by default. No questionnaire or automatic save.
+2. If the writer wants to learn from edits, compare them and propose one narrow reusable behaviour in the relevant audience. Ask before saving an inferred rule. An explicit “remember this for my newsletters” with a clear rule and context already confirms it.
+3. For a directly confirmed preference without paired drafts, run `python3 scripts/update_writing_pattern.py --profile MY_WRITING_PATTERN.md --context newsletter --confirmed-preference --rule "Keep the sign-off brief"` with the actual scope and rule. With paired drafts use the example below. Never make up an edit or store raw feedback.
+4. Verify the saved rule in the updated file and return that copy. Without file access give a pasteable rule and explain that it is unsaved. Never claim persistence without a verified write.
+5. Keep at most 12 confirmed corrections in the portable profile. A newer duplicate replaces the older entry. Before saving a conflicting preference or displacing the oldest of 12, show the affected rule and ask which to keep. Pass --replace-id with the exact confirmed rule ID only after the writer chooses a replacement. Preserve other contexts. Use the existing context label when the user means the same audience. A more specific rule takes precedence over a general one.
 
 ```bash
 python3 scripts/update_writing_pattern.py \

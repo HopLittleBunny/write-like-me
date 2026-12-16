@@ -1,6 +1,6 @@
-# Privacy Policy
+# Write Like Me privacy policy
 
-Effective date: 29 July 2026
+Effective date: 17 December 2026
 
 ## Scope
 
@@ -25,6 +25,12 @@ When local scripts are available:
 
 The portable `MY_WRITING_PATTERN.md` file and confirmed corrections remain under the user's control. There is no silent account-level memory. A user must save and provide that file again to reuse it in another conversation.
 
+## Who receives data and how long it is kept
+
+The skill does not send your text, profile or personal information to Amit Sharma or HopLittleBunny. It has no independent copy to keep. It does not sell personal information, share it with advertisers or send drafts to another AI provider.
+
+The AI service you choose receives what you submit there. Its retention periods depend on its policies, your account settings and any workspace controls. Use its deletion and privacy controls to manage chats and uploads. Local files stay where you save them until you delete them or the storage provider removes them under its own retention settings. A copy you choose to share is subject to the recipient’s practices.
+
 ## User choices
 
 Do not provide confidential or highly sensitive writing unless the selected AI host and workspace are approved for it. Users can:
@@ -46,6 +52,12 @@ timestamp. It does not request a name, email address, IP address or raw writing
 sample. The form is hosted separately from the skill package and is not used
 for account memory, advertising or model training by Write Like Me.
 
+## Optional website feedback and usage data
+
+The skill works without the website or feedback form. If you submit the form, the separate feedback service hosted on ChatGPT Sites receives your responses for the project maintainer to review. The form does not automatically include your chats or profile. Leave identifying information and writing samples out of free text. Feedback has no automatic expiry and can remain stored until the maintainer deletes it. Hosting providers may keep operational logs under their own policies.
+
+OpenAI and GitHub provide aggregate usage reports such as installation and clone counts. The maintainer uses these reports to understand adoption. They do not provide access to your private writing.
+
 ## Changes and questions
 
-Material changes will be recorded in the repository history and reflected by a new effective date. For privacy questions, open an issue at [github.com/HopLittleBunny/write-like-me/issues](https://github.com/HopLittleBunny/write-like-me/issues) without including private writing samples.
+Material changes will be recorded in the repository history and reflected by a new effective date. For privacy questions, open an issue at https://github.com/HopLittleBunny/write-like-me/issues without including private writing samples.

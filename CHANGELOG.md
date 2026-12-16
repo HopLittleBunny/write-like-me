@@ -1,5 +1,12 @@
 # Write Like Me changelog
 
+## 1.0.0-rc.8 · 17 December 2026
+
+- Draft from notes, rewrite within the original argument or continue from an unchanged opening.
+- Start with one example or two answers. Profiles show optional openings and endings with counts.
+- Compare against two recent drafts when available. Confirm audience-specific preferences with or without paired edits.
+- Improve meaning checks for polite requests, conditional commitments and numerical ranges.
+
 ## 1.0.0-rc.7
 
 This release candidate adds a bounded authorial-decisions pass for drafts whose words are clean but whose underlying choices still feel generic.

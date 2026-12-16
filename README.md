@@ -4,9 +4,11 @@
 
 **Use it now:** [Open Write Like Me in ChatGPT](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5)
 
-**Learn more:** [Website](https://hoplittlebunny.github.io/write-like-me/) · [Two-minute test](https://hoplittlebunny.github.io/write-like-me/test/#quick-start) · [rc7 release](https://github.com/HopLittleBunny/write-like-me/releases/tag/v1.0.0-rc.7) · [MIT License](LICENSE)
+**Learn more:** [Website](https://hoplittlebunny.github.io/write-like-me/) · [Two-minute test](https://hoplittlebunny.github.io/write-like-me/test/#quick-start) · [rc8 release](https://github.com/HopLittleBunny/write-like-me/releases/tag/v1.0.0-rc.8) · [MIT License](LICENSE)
 
 Write Like Me is an open-source AI writing skill that combines semantic safeguards with applied linguistic evidence. It can clean or audit a one-off draft, learn a portable writing pattern from genuine samples or a few natural answers, rewrite new material in that pattern, and learn only the corrections the user explicitly confirms.
+
+Start with one example of your writing or answer two short questions. Try **Write for me** with rough notes, **Rewrite like me** with an existing draft or **Finish my thought** with an opening you want to keep. Tell the skill which corrections you want to use again and where they apply.
 
 It is not a banned-word list, a voice-cloning claim, an authorship detector, or an AI-detector bypass.
 
@@ -116,6 +118,8 @@ Try one of these:
 > The wording is polished, but the structure still feels generic. Rethink it using only the decisions and evidence I supplied. Do not invent a stronger opinion.
 
 ## Install
+
+The direct downloads on GitHub include the latest release candidate. The ChatGPT directory may still serve the last approved version.
 
 ### Codex or another OpenAI plugin host
 

@@ -11,6 +11,24 @@ SPEC.loader.exec_module(MODULE)
 
 
 class VerifyRewriteTests(unittest.TestCase):
+    def test_condition_anchors(self):
+        source = "We start Monday if approved. Budget is $500."
+        self.assertFalse(MODULE.verify(source, "We start Monday. Budget is $500 if approved.")["passed"])
+        self.assertTrue(MODULE.verify(source, "Budget is $500. If approved, we start Monday.")["passed"])
+
+    def test_finance_conditions_and_limits(self):
+        for a,b in [
+            ("We start if finance approves.", "We start."),
+            ("We start unless finance objects.", "We start if finance objects."),
+            ("We start subject to approval.", "We start."),
+            ("It is capped at $12,000.", "It is about $12,000."),
+            ("It is up to $12,000.", "It is $12,000."),
+            ("It is at most $12,000.", "It is at least $12,000."),
+        ]:
+            with self.subTest(a=a):
+                self.assertFalse(MODULE.verify(a,b)["passed"])
+        self.assertTrue(MODULE.verify("Please send it.", "I ask you to send it.")["passed"])
+
     def test_safe_rewrite_passes(self):
         source = 'Amit said "keep it small." The launch may cost $2,400 on 28/07/2026.'
         candidate = 'Amit said "keep it small." On 28/07/2026, the launch may cost $2,400.'

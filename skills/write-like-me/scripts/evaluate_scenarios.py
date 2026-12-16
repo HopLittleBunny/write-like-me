@@ -81,22 +81,10 @@ def grade_scenario(scenario: dict[str, Any], response: dict[str, Any]) -> list[s
 
 
 def has_disallowed_long_dash(text: str) -> bool:
-    without_quotes = ""
-    in_quote = False
-    for char in text:
-        if char in "\"'“”‘’":
-            in_quote = not in_quote
-            without_quotes += " "
-            continue
-        without_quotes += " " if in_quote else char
-    for match in re.finditer(r"[—–]", without_quotes):
-        start = max(0, match.start() - 16)
-        end = min(len(without_quotes), match.end() + 16)
-        window = without_quotes[start:end]
-        if re.search(r"\d\s*[—–]\s*\d", window):
-            continue
-        return True
-    return False
+    # Strip paired quotations only. Apostrophes in contractions are not delimiters.
+    prose = re.sub(r"""“[^”]*”|"[^"]*"|(?<!\w)‘.*?’(?!\w)|(?<!\w)'.*?'(?!\w)""", " ", text)
+    prose = re.sub(r"(?<=\d)\s*[—–]\s*(?=\d)", " ", prose)
+    return bool(re.search(r"[—–]", prose))
 
 
 def main() -> int:

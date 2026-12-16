@@ -1342,6 +1342,8 @@ def analyze(
         "paragraph_median": int(round(statistics.median(paragraph_lengths))) if paragraph_lengths else 0,
         "paragraph_p25": percentile(paragraph_lengths, 0.25),
         "paragraph_p75": percentile(paragraph_lengths, 0.75),
+        "opening_counts": dict(opening_moves),
+        "ending_counts": dict(ending_moves),
         "opening_profile": normalized(opening_moves, ("belief shift", "question", "direct tension", "first-person observation", "condition or scene", "context or direct observation")),
         "ending_profile": normalized(ending_moves, ("specific question", "implication or reframe", "polished summary", "recommendation", "plain statement")),
         "discourse_profile": normalized(discourse, ("contrast", "consequence", "condition", "question", "example", "definition or judgement", "plain continuation")),
@@ -1881,6 +1883,22 @@ def rejected_rule_lines(analysis: dict) -> list[str]:
     return list(dict.fromkeys(lines))
 
 
+def optional_moves(analysis: dict) -> str:
+    lines = [
+        "## Optional moves", "",
+        "Sample counts are clues, never requirements. Respect the mood and deliberate repetition. "
+        "Keep illustrations hypothetical. Avoid stacking habits.",
+    ]
+    for label, key in (("Opening", "opening_counts"), ("Ending", "ending_counts")):
+        counts = analysis.get(key, {})
+        total = sum(counts.values())
+        if total:
+            lines.append("- " + label + " · " + ", ".join(
+                f"{name} ({count} of {total})" for name, count in Counter(counts).most_common()
+            ))
+    return "\n".join(lines)
+
+
 def render_starter_voice_file(analysis: dict, confidence_result: tuple[str, str]) -> str:
     level, reason = confidence_result
     mode = analysis["mode"] or (
@@ -1925,6 +1943,8 @@ Use this for English writing in my voice. Start from my current draft, facts, pu
 5. Follow my current instruction before this profile.
 6. Match context before surface style. With thin or conflicting evidence, stay closer to my wording.
 
+{optional_moves(analysis)}
+
 ## Evidence
 
 - Confidence: {level}
@@ -1967,7 +1987,7 @@ Check values, names, dates, quotes, URLs, modality, negation, autobiography, and
 <!-- WLM_CONFIRMED_CORRECTIONS_START -->
 ## Confirmed corrections
 
-No confirmed correction has been recorded yet. Add one only after I edit an output and confirm the behavioural rule.
+Only save corrections I confirm.
 <!-- WLM_CONFIRMED_CORRECTIONS_END -->
 
 ## Limits
@@ -2024,6 +2044,8 @@ Write Like Me currently analyses English writing. Do not assume these measuremen
 4. Follow my current instruction before this profile.
 5. Match purpose, audience, and medium before surface style.
 6. When evidence is thin or conflicting, stay closer to my current wording.
+
+{optional_moves(analysis)}
 
 ## Evidence and confidence
 
