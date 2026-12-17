@@ -15,27 +15,6 @@ export default function Home() {
     <>
       <main className="journal">
         <Opening download={claudeDownload} />
-        <section className="trust-strip" aria-label="Project facts">
-          <div className="shell trust-grid">
-            <div>
-              <strong>Open</strong>
-              <span>architecture and source on GitHub</span>
-            </div>
-            <div>
-              <strong>MIT</strong>
-              <span>use, modify and distribute it</span>
-            </div>
-            <div>
-              <strong>Portable</strong>
-              <span>your pattern stays plain Markdown</span>
-            </div>
-            <div>
-              <strong>Private</strong>
-              <span>no Write Like Me account or silent memory</span>
-            </div>
-          </div>
-        </section>
-
         <section className="section" id="how-it-works">
           <div className="shell">
             <div className="section-heading split-heading">
@@ -249,6 +228,27 @@ export default function Home() {
             <Link className="button button-coral" href="/test">
               Run the full test <span aria-hidden="true">↗</span>
             </Link>
+          </div>
+        </section>
+
+        <section className="trust-strip" aria-label="Project facts">
+          <div className="shell trust-grid">
+            <div>
+              <strong>Open</strong>
+              <span>architecture and source on GitHub</span>
+            </div>
+            <div>
+              <strong>MIT</strong>
+              <span>use, modify and distribute it</span>
+            </div>
+            <div>
+              <strong>Portable</strong>
+              <span>your pattern stays plain Markdown</span>
+            </div>
+            <div>
+              <strong>Private</strong>
+              <span>no Write Like Me account or silent memory</span>
+            </div>
           </div>
         </section>
       </main>
