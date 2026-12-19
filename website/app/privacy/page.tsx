@@ -2,7 +2,9 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 
-export const metadata = { title: "Write Like Me privacy policy" };
+import { pageMetadata } from "../lib/search";
+
+export const metadata = pageMetadata("/privacy/", "Writing samples and privacy | Write Like Me", "See what happens to your samples, portable pattern and optional feedback when you use Write Like Me.");
 
 export default function Privacy() {
   const blocks = readFileSync(resolve(process.cwd(), "../PRIVACY.md"), "utf8")

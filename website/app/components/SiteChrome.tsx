@@ -74,6 +74,7 @@ export function SiteFooter() {
           </a>
           <Link href="/#downloads">Download</Link>
           <Link href="/test#quick-start">Quick start</Link>
+          <Link href="/write-in-my-voice/">Writing examples</Link>
           <Link href="/test">Full tester guide</Link>
           <Link href="/privacy">Privacy policy</Link>
           <Link href="/test#feedback">Share feedback</Link>

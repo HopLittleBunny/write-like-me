@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import { withBasePath } from "../lib/paths";
 import { FeedbackForm } from "./FeedbackForm";
 
-export const metadata: Metadata = {
-  title: "Quick start and tester guide",
-  description:
-    "Try Write Like Me in two minutes, then complete the full portable-pattern test if you want to go deeper.",
-};
+import { pageMetadata } from "../lib/search";
+
+export const metadata = pageMetadata("/test/", "How to use Write Like Me in ChatGPT and Claude", "Test one paragraph, build your writing pattern and reuse it in a fresh chat. Includes setup and a two-minute check.");
 
 const claudeDownload = withBasePath(
   "/downloads/write-like-me-claude-skill-1.0.0-rc.8+codex.20261217010300.zip",

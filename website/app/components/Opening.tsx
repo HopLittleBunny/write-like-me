@@ -31,7 +31,7 @@ const starters = [
     "Continue from my opening in the same voice and rhythm. Ask about anything you would have to invent. Here’s my opening…",
   ],
 ];
-function Copy({ value }: { value: string }) {
+export function Copy({ value }: { value: string }) {
   const [status, set] = useState("Copy");
   return (
     <button
@@ -89,7 +89,7 @@ export default function Opening({ download }: { download: string }) {
       </header>
       <div className="leadGrid">
         <div className="titleBlock">
-          <div className="eyeline">Open source writing skill</div>
+          <div className="eyeline">Free writing skill · ChatGPT &amp; Claude</div>
           <h1>
             Your thoughts.
             <br />
@@ -105,8 +105,7 @@ export default function Opening({ download }: { download: string }) {
             </svg>
           </h1>
           <p>
-            Start with rough notes, a draft or just an opening line. Write Like
-            Me learns how you put things into words.
+            Turn notes into a post or rewrite an email in your voice. A free skill for ChatGPT and Claude.
           </p>
         </div>
         <section id="examples" className="sheet" aria-label="Writing examples">

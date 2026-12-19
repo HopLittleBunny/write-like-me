@@ -4,6 +4,31 @@ import "./opening.css";
 import { SiteFooter } from "./components/SiteChrome";
 import { withBasePath } from "./lib/paths";
 
+import { author, base, pageMetadata, repository } from "./lib/search";
+
+export const metadata = pageMetadata(
+  "/", "Write Like Me by HopLittleBunny | Write in your voice",
+  "A free, open-source writing skill for ChatGPT and Claude by Amit Sharma. Draft a post, rewrite an email or finish a thought using your own examples.",
+);
+
+const product = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Write Like Me by HopLittleBunny",
+  url: base + "/",
+  author,
+  mainEntity: {
+    "@type": "SoftwareSourceCode",
+    "@id": base + "/#source",
+    name: "Write Like Me",
+    author,
+    codeRepository: repository,
+    license: repository + "/blob/main/LICENSE",
+    sameAs: "https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5",
+    isAccessibleForFree: true,
+  },
+};
+
 const claudeDownload = withBasePath(
   "/downloads/write-like-me-claude-skill-1.0.0-rc.8+codex.20261217010300.zip",
 );
@@ -14,6 +39,7 @@ export default function Home() {
   return (
     <>
       <main className="journal">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(product).replace(/</g, "\\u003c") }} />
         <Opening download={claudeDownload} />
         <section className="section" id="how-it-works">
           <div className="shell">
@@ -23,9 +49,8 @@ export default function Home() {
                 <h2>What makes a sentence sound like you?</h2>
               </div>
               <p>
-                Write Like Me looks at the words you choose, the rhythm of your
-                sentences and how you build an argument. Your meaning stays
-                intact.
+                Write Like Me by HopLittleBunny is a free, open-source writing skill by Amit Sharma for ChatGPT and Claude. Start with one piece of your English writing or two short answers. Your AI provider’s plan limits apply.
+                {" "}<Link href="/write-in-my-voice/" style={{textDecoration: "underline"}}>See how to turn rough notes into a LinkedIn post.</Link>
               </p>
             </div>
             <div className="steps-grid">
@@ -109,7 +134,7 @@ export default function Home() {
               <span className="kicker">Choose your platform</span>
               <h2>Download Write Like Me</h2>
               <p>
-                Keep the ZIP intact. ChatGPT Skills and Claude use the portable
+                The ZIPs below are the rc.8 prerelease. The ChatGPT directory can have a different version. Keep the ZIP intact. ChatGPT Skills and Claude use the portable
                 Agent Skill package. Codex uses the OpenAI plugin package.
               </p>
             </div>

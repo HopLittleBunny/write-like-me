@@ -1,0 +1,9 @@
+.voice-guide { max-width: 740px; margin: clamp(3rem,7vw,6rem) auto; line-height: 1.65; overflow-wrap: anywhere; }
+.voice-guide h1, .voice-guide h2 { font-family: Georgia, serif; line-height: 1.08; margin: .55em 0; }
+.voice-guide h1 { font-size: clamp(2.4rem,6vw,4.4rem); }
+.voice-guide h2 { font-size: clamp(1.7rem,4vw,2.3rem); margin-top: 1.6em; }
+.voice-guide p { margin: 1em 0; }
+.voice-guide a { text-decoration: underline; text-underline-offset: .15em; }
+.voice-guide blockquote { font: 1.25rem/1.5 Georgia,serif; padding: 1.3em; border-left: 3px solid #b3442b; background: #fffaf2; color: #112f30; }
+.voice-guide blockquote { white-space: pre-line; margin: 1em 0 0; }
+.voice-guide .inkCopy { display: block; min-height: 44px; background: #113537; color: white; padding: .6rem 1.2rem; border-radius: 2rem; cursor: pointer; }

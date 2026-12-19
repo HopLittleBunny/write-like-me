@@ -68,3 +68,17 @@ test("publishes the policy linked by the plugin", async () => {
   assert.match(privacy, /Who receives data and how long it is kept/);
   assert.match(privacy, /Optional website feedback/);
 });
+
+test("the four sitemap paths have distinct canonical URLs and the guide needs no JavaScript to read", async () => {
+  const load = file => readFile(new URL("../out/" + file, import.meta.url), "utf8");
+  const map = await load("sitemap.xml");
+  const root = "https://hoplittlebunny.github.io/write-like-me/";
+  for (const path of ["", "test/", "privacy/", "write-in-my-voice/"]) {
+    const page = await load(path + "index.html");
+    assert.ok(map.includes("<loc>" + root + path + "</loc>"));
+    assert.ok(page.includes('rel="canonical" href="' + root + path + '"'));
+    assert.ok(page.includes('property="og:url" content="' + root + path + '"'));
+  }
+  const guide = await load("write-in-my-voice/index.html");
+  assert.match(guide.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, ""), /My approved LinkedIn preference/);
+});

@@ -1,10 +1,16 @@
 # Write Like Me by HopLittleBunny
 
-**Remove generic AI texture. Keep your meaning. Learn what actually sounds like you.**
+**Write in your own voice without changing who did what.** An English writing skill by Amit Sharma for ChatGPT and Claude.
+
+[Try a LinkedIn opening without installing anything](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/?utm_source=github&utm_medium=referral&utm_campaign=readme). The employee resigned. The writer didn’t. See how the opening changes, then take a preference into a fresh brief without applying it to a client email.
+
+> For LinkedIn, lead with a wry question. Keep my professional observations separate from my personal history. Vary the first few words.
+
+Ask for `MY_WRITING_PATTERN.md`, review the changes you want and attach the file yourself in another chat. There’s no automatic sync. Provider limits apply.
 
 **Use it now:** [Open Write Like Me in ChatGPT](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5)
 
-**Learn more:** [Website](https://hoplittlebunny.github.io/write-like-me/) · [Two-minute test](https://hoplittlebunny.github.io/write-like-me/test/#quick-start) · [rc8 release](https://github.com/HopLittleBunny/write-like-me/releases/tag/v1.0.0-rc.8) · [MIT License](LICENSE)
+**Learn more:** [Website](https://hoplittlebunny.github.io/write-like-me/?utm_source=github&utm_medium=referral&utm_campaign=readme) · [Two-minute test](https://hoplittlebunny.github.io/write-like-me/test/#quick-start) · [rc8 release](https://github.com/HopLittleBunny/write-like-me/releases/tag/v1.0.0-rc.8) · [MIT License](LICENSE)
 
 Write Like Me is an open-source AI writing skill that combines semantic safeguards with applied linguistic evidence. It can clean or audit a one-off draft, learn a portable writing pattern from genuine samples or a few natural answers, rewrite new material in that pattern, and learn only the corrections the user explicitly confirms.
 
