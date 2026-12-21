@@ -3,5 +3,10 @@ import { base } from "./lib/search";
 
 export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["/", "/write-in-my-voice/", "/test/", "/privacy/"].map(path => ({ url: base + path }));
+  return [
+    { url: base + "/", lastModified: "2026-12-21" },
+    { url: base + "/write-in-my-voice/", lastModified: "2026-12-21" },
+    { url: base + "/test/" },
+    { url: base + "/privacy/" },
+  ];
 }

@@ -7,3 +7,5 @@
 .voice-guide blockquote { font: 1.25rem/1.5 Georgia,serif; padding: 1.3em; border-left: 3px solid #b3442b; background: #fffaf2; color: #112f30; }
 .voice-guide blockquote { white-space: pre-line; margin: 1em 0 0; }
 .voice-guide .inkCopy { display: block; min-height: 44px; background: #113537; color: white; padding: .6rem 1.2rem; border-radius: 2rem; cursor: pointer; }
+
+.voice-guide h2[id] { scroll-margin-top: 6rem; }

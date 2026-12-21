@@ -7,8 +7,8 @@ import { withBasePath } from "./lib/paths";
 import { author, base, pageMetadata, repository } from "./lib/search";
 
 export const metadata = pageMetadata(
-  "/", "Write Like Me by HopLittleBunny | Write in your voice",
-  "A free, open-source writing skill for ChatGPT and Claude by Amit Sharma. Draft a post, rewrite an email or finish a thought using your own examples.",
+  "/", "Write Like Me by HopLittleBunny | AI writing in your voice",
+  "Write posts and emails in your own voice with ChatGPT or Claude. Try a writing sample and take your style profile to another chat. Free and open source.",
 );
 
 const product = {
@@ -17,11 +17,16 @@ const product = {
   name: "Write Like Me by HopLittleBunny",
   url: base + "/",
   author,
+  dateModified: "2026-12-21",
   mainEntity: {
     "@type": "SoftwareSourceCode",
     "@id": base + "/#source",
     name: "Write Like Me",
     author,
+    description: metadata.description,
+    url: base + "/",
+    inLanguage: "en",
+    keywords: "writing style, LinkedIn posts, email rewriting, portable writing profile",
     codeRepository: repository,
     license: repository + "/blob/main/LICENSE",
     sameAs: "https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5",
@@ -216,6 +221,10 @@ export default function Home() {
         <section className="shell inkFaq">
           <h2>Before you start</h2>
           <details>
+            <summary>How do I keep AI from inventing a personal story?</summary>
+            <p>Label who said it. “I resigned” can be a line you imagined an employee saying. <Link href="/write-in-my-voice/#point-of-view">Try the same pay-rise example in two voices.</Link></p>
+          </details>
+          <details>
             <summary>Do I need writing samples?</summary>
             <p>
               Start with a rough thought or draft. For a closer match, add a few
@@ -227,7 +236,8 @@ export default function Home() {
             <summary>How do I reuse my writing profile?</summary>
             <p>
               Review suggested changes before saving. Keep a copy of
-              MY_WRITING_PATTERN.md and attach it when starting a fresh chat.
+              MY_WRITING_PATTERN.md and attach it when starting a fresh chat.{" "}
+              <Link href="/write-in-my-voice/#portable-profile">See a sample profile for ChatGPT and Claude.</Link>
             </p>
           </details>
           <details>

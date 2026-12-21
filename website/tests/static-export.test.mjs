@@ -82,3 +82,15 @@ test("the four sitemap paths have distinct canonical URLs and the guide needs no
   const guide = await load("write-in-my-voice/index.html");
   assert.match(guide.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, ""), /My approved LinkedIn preference/);
 });
+
+test("the portable writing example is available with its manual transfer boundaries", async () => {
+  const read = file => readFile(new URL("../out/" + file, import.meta.url), "utf8");
+  const guide = await read("write-in-my-voice/index.html");
+  assert.match(guide, /id="portable-profile"/);
+  assert.match(guide, /writing-profile-example\.md/);
+  assert.match(guide, /There is no automatic sync/);
+  const sample = await read("writing-profile-example.md");
+  assert.match(sample, /Fictional example/);
+  assert.match(sample, /Client emails/);
+  assert.match(sample, /Ask me before keeping/);
+});
