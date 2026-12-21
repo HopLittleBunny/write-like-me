@@ -94,3 +94,13 @@ test("the portable writing example is available with its manual transfer boundar
   assert.match(sample, /Client emails/);
   assert.match(sample, /Ask me before keeping/);
 });
+
+test("the ChatGPT quick start identifies the public plugin and works without a personal sample", async () => {
+  const html = await readFile(new URL("../out/test/index.html", import.meta.url), "utf8");
+  const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  assert.match(visible, /Write Like Me — Voice Pattern/);
+  assert.match(visible, /Amit Sharma/);
+  assert.match(visible, /Friday might work/);
+  assert.match(visible, /plugins_6a69d210819081919ced6e297b365bb5/);
+  assert.doesNotMatch(visible, /\[Add your notes\]/);
+});

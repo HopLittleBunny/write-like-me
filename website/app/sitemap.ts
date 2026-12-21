@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: base + "/", lastModified: "2026-12-21" },
     { url: base + "/write-in-my-voice/", lastModified: "2026-12-21" },
-    { url: base + "/test/" },
+    { url: base + "/test/", lastModified: "2026-12-21" },
     { url: base + "/privacy/" },
   ];
 }

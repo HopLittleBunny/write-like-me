@@ -44,6 +44,9 @@ export default function Guide() {
       <p>Paste this fictional example into a blank chat. You can try it without installing anything.</p>
       <blockquote>{starter}</blockquote>
       <Copy value={starter} />
+      <h2 id="style">Can AI learn my writing style without inventing personal stories?</h2>
+      <p>Separate the sentences that show your tone from the facts the draft can use. Ask the model to copy one habit, such as opening with a question. Check who did what before you share it.</p>
+      <p>For a quick test, <Link href="/test/#quick-start">try the client email</Link>. The sample mentions Thursday. If the new email offers Thursday, the model borrowed a fact along with your tone.</p>
       <h2 id="point-of-view">How do I stop AI turning an example into my experience?</h2>
       <p>“When I resigned, my employer offered me a pay rise” changes who the story happened to. An opening like this keeps the observation intact.</p>
       <blockquote>I wonder if the most important document to carry into a salary negotiation is a resignation letter.</blockquote>

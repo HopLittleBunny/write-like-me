@@ -940,6 +940,8 @@ code {
 }
 
 .guide-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
   max-width: 790px;
 }
 
@@ -967,6 +969,15 @@ code {
   color: var(--white);
   font-family: Georgia, serif;
   font-size: 18px;
+}
+
+.quick-start-section p a {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.quick-start-section > p + p {
+  margin-top: 1em;
 }
 
 .quick-start-grid p {
@@ -1124,6 +1135,18 @@ code {
 
 .prompt-dark span {
   color: #c7eed6;
+}
+
+.prompt-dark .inkCopy {
+  display: block;
+  margin-top: 1rem;
+  padding: .65rem 1.25rem;
+  min-height: 44px;
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 2rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .prompt-dark p {

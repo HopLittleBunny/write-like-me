@@ -2,9 +2,23 @@ import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import { withBasePath } from "../lib/paths";
 import { FeedbackForm } from "./FeedbackForm";
 
-import { pageMetadata } from "../lib/search";
+import { Copy } from "../components/Opening";
+import Link from "next/link";
+import { author, base, pageMetadata } from "../lib/search";
 
 export const metadata = pageMetadata("/test/", "How to use Write Like Me in ChatGPT and Claude", "Test one paragraph, build your writing pattern and reuse it in a fresh chat. Includes setup and a two-minute check.");
+
+const sample = "Write Like Me, turn these notes into a short client email. My usual tone is ‘Could we move this to Thursday? No worries if that’s tricky.’ Today’s facts only — Friday might work, Monday is the fallback. Ask which suits them. Nothing is booked.";
+const quickStart = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: "How to use Write Like Me in ChatGPT and Claude",
+  url: base + "/test/",
+  author,
+  about: { "@id": base + "/#source", name: "Write Like Me — Voice Pattern" },
+  dateModified: "2026-12-21",
+  description: metadata.description,
+};
 
 const claudeDownload = withBasePath(
   "/downloads/write-like-me-claude-skill-1.0.0-rc.8+codex.20261217010300.zip",
@@ -18,18 +32,17 @@ export default function TesterGuide() {
     <>
       <SiteHeader />
       <main>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(quickStart).replace(/</g, "\\u003c") }} />
         <section className="guide-hero">
           <div className="shell guide-hero-grid">
             <div>
               <div className="eyebrow">
                 <span className="status-dot" />
-                Quick start + full validation
+                Write Like Me by Amit Sharma
               </div>
-              <h1>Feel the difference in two minutes. Test it properly when ready.</h1>
+              <h1>How to use Write Like Me in ChatGPT and Claude</h1>
               <p>
-                Start with one real draft. If the result earns your attention,
-                build a portable writing pattern and test it in a completely
-                fresh conversation.
+                Try a client email using a fictional writing sample. Can the draft sound like you without promising a meeting you haven’t booked?
               </p>
             </div>
             <aside className="time-card">
@@ -56,32 +69,28 @@ export default function TesterGuide() {
             <div className="guide-content">
               <section className="guide-section quick-start-section" id="quick-start">
                 <span className="guide-step">Two-minute quick start</span>
-                <h2>Try one real message.</h2>
+                <h2>Try one client email.</h2>
                 <div className="quick-start-grid">
                   <div>
                     <strong>1</strong>
-                    <p><a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Open Write Like Me in ChatGPT</a> or choose a download below.</p>
+                    <p><a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Open Write Like Me — Voice Pattern</a> by Amit Sharma.</p>
                   </div>
                   <div>
                     <strong>2</strong>
-                    <p>Enable it, then start a chat. Say who you’re writing to.</p>
+                    <p>Connect the plugin in ChatGPT, then select it in a new chat.</p>
                   </div>
                   <div>
                     <strong>3</strong>
-                    <p>Paste a draft or dictate rough notes. No samples needed.</p>
+                    <p>Paste this example. You can also try it in Claude.</p>
                   </div>
                 </div>
                 <div className="prompt-card prompt-dark">
-                  <span>Copy this prompt</span>
-                  <p>
-                    Turn these notes into a short email to my team. Keep the date tentative. [Add your notes]
-                  </p>
+                  <span>Fictional example</span>
+                  <p>{sample}</p>
+                  <Copy value={sample} />
                 </div>
-                <p>
-                  If the result is clearly better, continue through the full
-                  test below. That is where Write Like Me learns and reuses your
-                  actual writing pattern.
-                </p>
+                <p><strong>Check the result.</strong> It should ask about Friday, keep Monday open and leave Thursday out. Thursday belonged to the sample.</p>
+                <p><strong>Can’t find the plugin?</strong> In ChatGPT’s Plugins directory, search for “Write Like Me” and check the developer name. If access is unavailable, try the prompt in a blank chat. That tests the brief alone. <Link href="/write-in-my-voice/#portable-profile">Try a reusable writing profile.</Link></p>
               </section>
 
               <section className="guide-section" id="prepare">

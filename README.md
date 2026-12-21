@@ -18,6 +18,8 @@ Start with one example of your writing or answer two short questions. Try **Writ
 
 It is not a banned-word list, a voice-cloning claim, an authorship detector, or an AI-detector bypass.
 
+In ChatGPT, look for **Write Like Me — Voice Pattern** by Amit Sharma. [Try one client email](https://hoplittlebunny.github.io/write-like-me/test/#quick-start) using a fictional example, then check whether the date from the old message slipped into the new one.
+
 ## Try one brief in ChatGPT and Claude
 
 [Download the sample profile](https://hoplittlebunny.github.io/write-like-me/writing-profile-example.md) and try [the two-audience test](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/#portable-profile). Check whether the LinkedIn joke stays out of the client email and whether the fallback date survives. The example is fictional. Transfer is manual.

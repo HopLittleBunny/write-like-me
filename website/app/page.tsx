@@ -22,6 +22,7 @@ const product = {
     "@type": "SoftwareSourceCode",
     "@id": base + "/#source",
     name: "Write Like Me",
+    alternateName: "Write Like Me — Voice Pattern",
     author,
     description: metadata.description,
     url: base + "/",
@@ -139,6 +140,7 @@ export default function Home() {
               <span className="kicker">Choose your platform</span>
               <h2>Download Write Like Me</h2>
               <p>
+                Using ChatGPT? <Link href="/test/#quick-start" style={{textDecoration: "underline"}}>Try the official plugin with a sample email.</Link>{" "}
                 The ZIPs below are the rc.8 prerelease. The ChatGPT directory can have a different version. Keep the ZIP intact. ChatGPT Skills and Claude use the portable
                 Agent Skill package. Codex uses the OpenAI plugin package.
               </p>
