@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState, useRef } from "react";
 
 const chat =
@@ -89,7 +90,7 @@ export default function Opening({ download }: { download: string }) {
       </header>
       <div className="leadGrid">
         <div className="titleBlock">
-          <div className="eyeline">Free writing skill · ChatGPT &amp; Claude</div>
+          <div className="eyeline">Free ChatGPT plugin · Claude skill</div>
           <h1>
             Your thoughts.
             <br />
@@ -105,7 +106,7 @@ export default function Opening({ download }: { download: string }) {
             </svg>
           </h1>
           <p>
-            Turn notes into a post or rewrite an email in your voice. A free skill for ChatGPT and Claude.
+            Turn rough notes into LinkedIn posts and emails in your own writing style. <Link href="/write-in-my-voice/#voice-prompt">Try a sample.</Link>
           </p>
         </div>
         <section id="examples" className="sheet" aria-label="Writing examples">

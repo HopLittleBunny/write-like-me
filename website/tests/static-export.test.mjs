@@ -124,3 +124,12 @@ test("readers can reproduce the profile test and see the controls without JavaSc
   assert.ok(html.includes("Do not invoke any installed skills or tools."));
   assert.equal((html.match(/<summary>[^<]*drafts/g) || []).length, 3);
 });
+
+test("the homepage offers a writing sample before requiring a download", async () => {
+  const raw = await readFile(new URL("../out/index.html", import.meta.url), "utf8");
+  const visible = raw.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  assert.match(visible, /ChatGPT plugin/);
+  assert.match(visible, /href="[^"]*write-in-my-voice\/#voice-prompt"/);
+  assert.match(visible, /href="[^"]*write-in-my-voice\/#profile-test"/);
+  assert.doesNotMatch(visible, /Install the right ZIP/);
+});

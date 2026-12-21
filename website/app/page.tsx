@@ -7,8 +7,8 @@ import { withBasePath } from "./lib/paths";
 import { author, base, pageMetadata, repository } from "./lib/search";
 
 export const metadata = pageMetadata(
-  "/", "Write Like Me by HopLittleBunny | AI writing in your voice",
-  "Write posts and emails in your own voice with ChatGPT or Claude. Try a writing sample and take your style profile to another chat. Free and open source.",
+  "/", "Write Like Me | Write in your own voice with ChatGPT",
+  "Turn rough notes into LinkedIn posts and emails in your own writing style. Try a free ChatGPT plugin by Amit Sharma and reuse your profile in Claude.",
 );
 
 const product = {
@@ -209,11 +209,10 @@ export default function Home() {
                 <span className="guide-icon">?</span>
                 <p>
                   <strong>Want the fastest possible start?</strong>
-                  Install the right ZIP, paste one draft and feel the difference
-                  before deciding whether to run the full voice test.
+                  Open the ChatGPT plugin and try a fictional email first. You can see how it handles your tone and dates without sharing a personal draft.
                 </p>
               </div>
-              <Link className="text-link" href="/test#quick-start">
+              <Link className="text-link" href="/test/#quick-start">
                 Two-minute quick start →
               </Link>
             </div>
@@ -222,6 +221,10 @@ export default function Home() {
 
         <section className="shell inkFaq">
           <h2>Before you start</h2>
+          <details>
+            <summary>Can I use my own writing style without building a custom assistant?</summary>
+            <p>Yes. Give Write Like Me one sample of your writing and separate notes for the new draft. Ask it to keep one habit, such as opening a LinkedIn post with a question, and leave that habit out of client emails. For a single draft, a <Link href="/write-in-my-voice/#voice-prompt">prompt with an example</Link> may be enough. To carry your preferences into another chat, <Link href="/write-in-my-voice/#profile-test">see the drafts with and without a profile</Link>.</p>
+          </details>
           <details>
             <summary>How do I keep AI from inventing a personal story?</summary>
             <p>Label who said it. “I resigned” can be a line you imagined an employee saying. <Link href="/write-in-my-voice/#point-of-view">Try the same pay-rise example in two voices.</Link></p>
