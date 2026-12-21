@@ -26,7 +26,7 @@ In ChatGPT, look for **Write Like Me — Voice Pattern** by Amit Sharma. [Try on
 
 ## Try one brief in ChatGPT and Claude
 
-[Download the sample profile](https://hoplittlebunny.github.io/write-like-me/writing-profile-example.md) and try [the two-audience test](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/#portable-profile). Check whether the LinkedIn joke stays out of the client email and whether the fallback date survives. The example is fictional. Transfer is manual.
+[Download the sample profile](https://hoplittlebunny.github.io/write-like-me/writing-profile-example.md) and [see the ChatGPT and Claude drafts with and without the file](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/#profile-test). Both opened with a question when the profile was attached. One email made the fallback date sound like an equal choice. The examples are fictional. Transfer is manual.
 
 ## A 30-second example
 

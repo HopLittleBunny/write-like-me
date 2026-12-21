@@ -56,7 +56,7 @@ export default function Compare() {
       <p><strong>My edit.</strong> Lose the repeated “morning”. I’d open with “Would Friday suit you for a trial of our meeting-free morning?”</p>
       <h2>Which would you send?</h2>
       <p>Both kept the joke out of the email and left the dates open. Neither borrowed Thursday from the style sample. Hide the tool names and ask someone who knows your writing which post sounds more like you.</p>
-      <p><strong>One last check.</strong> Give both tools a new topic without the sample. How much did you have to explain again? If both versions work, keep the simpler setup.</p>
+      <p><strong>One last check.</strong> Take the same preference to a new chat. <Link href="/write-in-my-voice/#profile-test">Read the ChatGPT and Claude drafts with and without a writing profile.</Link></p>
       <p><Link href="/write-in-my-voice/#voice-prompt">Build a prompt with your own sample</Link> · <a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Open Write Like Me in ChatGPT</a></p>
       <p><small>Written by Amit Sharma, maker of Write Like Me. The tool descriptions above use the linked documentation. The two ChatGPT runs used fictional notes. Projects, Grammarly and Humanizer were not tested here.</small></p>
     </main>

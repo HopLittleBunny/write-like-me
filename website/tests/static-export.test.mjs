@@ -114,3 +114,13 @@ test("voice builder exposes a usable example, official listing and comparison wi
   assert.ok(visible.includes("ChatGPT Projects"));
   assert.ok(visible.includes("plugins_6a69d210819081919ced6e297b365bb5"));
 });
+
+test("readers can reproduce the profile test and see the controls without JavaScript", async () => {
+  const raw = await readFile(new URL("../out/write-in-my-voice/index.html", import.meta.url), "utf8");
+  const html = raw.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  assert.ok(html.includes('id="profile-test"'));
+  assert.ok(html.includes("Monday is a fallback"));
+  assert.ok(html.includes("installed skill"));
+  assert.ok(html.includes("Do not invoke any installed skills or tools."));
+  assert.equal((html.match(/<summary>[^<]*drafts/g) || []).length, 3);
+});

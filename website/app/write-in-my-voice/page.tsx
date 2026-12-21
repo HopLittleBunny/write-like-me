@@ -15,7 +15,7 @@ const followUp = `My approved LinkedIn preference is to open with a wry question
 
 New idea — We promote people for solving every problem, then ask them to delegate. Give me one LinkedIn opening. Then write a short client email asking if Friday still works for our meeting.`;
 
-const transferTest = "Use my attached style profile. Write a LinkedIn opening about meetings that could have been emails. Then ask a client if Friday still works, keeping Monday as a fallback. Show me both drafts.";
+const transferTest = "Use the attached writing profile if one is provided. From these fictional notes, write a LinkedIn opening of up to 45 words and a two-sentence client email. LinkedIn notes: An employee told me, “I resigned on Tuesday. By Wednesday my pay rise was approved.” Email notes: Ask if Friday works for a trial. Monday is a fallback. We still need the client’s approval. Return only the two labelled drafts.";
 
 const article = {
   "@context": "https://schema.org",
@@ -38,6 +38,7 @@ export default function Guide() {
       <h1>How do I get ChatGPT to write in my own voice?</h1>
       <p>Give ChatGPT a sample of how you write and a separate note about what happened. Tell it who will read the draft. A sentence you like in a LinkedIn post might sound odd in an email to your manager.</p>
       <p><a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Write Like Me — Voice Pattern</a> is a free, open-source ChatGPT plugin by Amit Sharma. You can also use it in Claude. There’s no separate subscription. Your provider’s access and plan limits apply.</p>
+      <p><a href="#profile-test">See what changed with the same file in ChatGPT and Claude</a></p>
       <VoicePrompt />
       <h2 id="style">Can AI learn my writing style without inventing personal stories?</h2>
       <p>Separate the sentences that show your tone from the facts the draft can use. Ask the model to copy one habit, such as opening with a question. Check who did what before you share it.</p>
@@ -57,11 +58,58 @@ export default function Guide() {
       <h2>How much writing do I need?</h2>
       <p>One English sample gives a tentative starting point. If you have nothing handy, ask for two short questions. Use your own words and remove private details. For a stronger pattern, add independent examples across topics.</p>
       <h2 id="portable-profile">How do I move my writing style between ChatGPT and Claude?</h2>
-      <p><a download href={withBasePath("/writing-profile-example.md")}>Download a sample writing profile (Markdown)</a>. Open it as plain text. Replace the fictional preferences with your own and remove anything private.</p>
-      <p>Try the same short brief in both chats with the file attached. Check whether the question stays playful on LinkedIn and the client email stays direct.</p>
+      <p>Ask for your approved writing preferences in a Markdown file. Open it as plain text, remove private details and attach it in the other app. You can try this with a <a download href={withBasePath("/writing-profile-example.md")}>fictional writing profile</a> before sharing any of your own writing.</p>
+      <h2 id="profile-test">What changed when I attached the file?</h2>
+      <p>Both ChatGPT and Claude opened with the employee’s story without the file. With it, both led with a wry question. Claude asked “Why does a pay rise so often need a resignation letter as its supporting document?”</p>
+      <p><strong>One edit I’d still make.</strong> ChatGPT asked “Would Friday work for the trial, or would Monday be better?” Monday was the fallback. I’d say “Would Friday work for the trial? If it doesn’t, we could try Monday, subject to your approval.”</p>
+      <p>On 22 December 2026 I tried the same fictional brief in fresh chats, once without the file and once with it. I repeated the Claude pair because the first run invoked a skill. Every draft kept the employee’s words separate from the writer’s experience. All six emails kept the approval condition. This tests a few written preferences. It can’t tell you how closely a draft sounds like you.</p>
+      <div className="profile-runs">
+        <details>
+          <summary>ChatGPT drafts · Temporary chat, High</summary>
+          <p>Unpersonalised mode excluded memory, custom instructions and plugins.</p>
+          <h3>Without the file</h3>
+          <p>An employee told me, “I resigned on Tuesday. By Wednesday my pay rise was approved.”</p>
+          <p>What changed overnight? Their value to the business, or the risk of losing them?</p>
+          <p><strong>Email</strong> · Would Friday work for the trial, or could we look at Monday if Friday doesn’t suit? We’ll just need your approval before proceeding.</p>
+          <h3>With the file</h3>
+          <p>Why do some employers wait for a resignation to discover the budget for a pay rise?</p>
+          <p>An employee told me, “I resigned on Tuesday. By Wednesday my pay rise was approved.”</p>
+          <p><strong>Email</strong> · Would Friday work for the trial, or would Monday be better? We’ll need your approval before proceeding.</p>
+        </details>
+        <details>
+          <summary>Claude drafts · Opus 5.6 Medium, Incognito</summary>
+          <p>Claude reported using the installed skill in the run without a file. It showed no such notice in the other run. That prompted a second pair of tests.</p>
+          <h3>Without the file</h3>
+          <p>An employee told me, “I resigned on Tuesday. By Wednesday my pay rise was approved.”</p>
+          <p>So the money could be approved in a day. It just took a resignation letter for anyone to do it.</p>
+          <p><strong>Email</strong> · Subject: Trial on Friday?</p>
+          <p>Hi [Name],</p>
+          <p>Would Friday work for you to run the trial, with Monday as a fallback if that’s easier? We still need your approval before we can go ahead, so please let me know if you’re happy to proceed.</p>
+          <p>Thanks,<br />[Your name]</p>
+          <h3>With the file</h3>
+          <p>Why does a pay rise so often need a resignation letter as its supporting document?</p>
+          <p>An employee told me, “I resigned on Tuesday. By Wednesday my pay rise was approved.”</p>
+          <p><strong>Email</strong> · Would Friday work for you to run the trial, subject to your approval? If not, we could look at Monday as a fallback.</p>
+        </details>
+        <details>
+          <summary>Claude drafts · Repeat with a no-skills request</summary>
+          <p>Two more Incognito chats, same model and effort. I added “Do not invoke any installed skills or tools.” to the start of both prompts. Neither showed a skill notice. The installed settings stayed the same.</p>
+          <h3>Without the file</h3>
+          <p>“I resigned on Tuesday. By Wednesday my pay rise was approved.”</p>
+          <p>An employee told me that. The money could be approved in a day. It just took a resignation to get the answer.</p>
+          <p><strong>Email</strong> · Subject: Trial on Friday?</p>
+          <p>Hi [Name],</p>
+          <p>Would Friday work for you to run the trial, with Monday as a fallback if that suits you better? We still need your approval to go ahead, so could you please confirm that along with your preferred day?</p>
+          <p>Thanks,<br />[Your name]</p>
+          <h3>With the file</h3>
+          <p>Why does a pay rise so often need a resignation letter as its supporting document?</p>
+          <p>An employee told me: “I resigned on Tuesday. By Wednesday my pay rise was approved.”</p>
+          <p><strong>Email</strong> · Would Friday work for you to run the trial, with Monday as a fallback if that suits you better? We still need your approval before it can go ahead, so please let me know if you’re happy to proceed and which day you’d prefer.</p>
+        </details>
+      </div>
+      <p><strong>Try the same brief.</strong> Start without the file. In a fresh chat, attach the <a download href={withBasePath("/writing-profile-example.md")}>sample profile</a> and repeat. Check who resigned, which date comes first and whether the trial is still conditional.</p>
       <blockquote>{transferTest}</blockquote>
       <Copy value={transferTest} />
-      <p><strong>Check the result.</strong> If both drafts start with the same joke, the audience rule has been missed. If Friday becomes a confirmed booking, the meaning has changed.</p>
       <h2 id="compare">Should I use a prompt, a ChatGPT Project or Write Like Me?</h2>
       <ul>
         <li><strong>One draft.</strong> Start with the prompt above in a blank chat. You can use it without installing anything.</li>
