@@ -131,7 +131,7 @@ Try one of these:
 
 ## Install
 
-The direct downloads on GitHub include the latest release candidate. The ChatGPT directory may still serve the last approved version.
+On 21 December 2026, [Write Like Me — Voice Pattern](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5) version `1.0.0-rc.8+codex.20261217010300` went live in ChatGPT. Connect it there to start without a ZIP. For a manual installation, choose the package for your host.
 
 ### Codex or another OpenAI plugin host
 

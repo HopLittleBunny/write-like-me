@@ -141,8 +141,8 @@ export default function Home() {
               <h2>Download Write Like Me</h2>
               <p>
                 Using ChatGPT? <Link href="/test/#quick-start" style={{textDecoration: "underline"}}>Try the official plugin with a sample email.</Link>{" "}
-                The ZIPs below are the rc.8 prerelease. The ChatGPT directory can have a different version. Keep the ZIP intact. ChatGPT Skills and Claude use the portable
-                Agent Skill package. Codex uses the OpenAI plugin package.
+                Write Like Me rc.8 is live in <a href={product.mainEntity.sameAs} style={{textDecoration: "underline"}}>ChatGPT</a>. You can connect it there without downloading anything.
+                For manual setup, keep the ZIP intact. Claude and ChatGPT Skills use the Agent Skill package. Codex uses the OpenAI plugin package.
               </p>
             </div>
             <div className="download-grid">
