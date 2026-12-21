@@ -133,3 +133,12 @@ test("the homepage offers a writing sample before requiring a download", async (
   assert.match(visible, /href="[^"]*write-in-my-voice\/#profile-test"/);
   assert.doesNotMatch(visible, /Install the right ZIP/);
 });
+
+test("the email example preserves both the request and the budget uncertainty", async () => {
+  const read = async path => (await readFile(new URL("../out/" + path + "index.html", import.meta.url), "utf8")).replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  const example = await read("write-in-my-voice/");
+  assert.match(example, /id="email-rewrite"/);
+  assert.match(example, /Any chance we could move Friday’s review to Monday\?/);
+  assert.match(example, /I’m not sure yet if Finance/);
+  assert.match(await read(""), /Write Like Me rc\.9 is live/);
+});

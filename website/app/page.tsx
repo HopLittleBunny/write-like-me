@@ -141,8 +141,8 @@ export default function Home() {
               <h2>Download Write Like Me</h2>
               <p>
                 Using ChatGPT? <Link href="/test/#quick-start" style={{textDecoration: "underline"}}>Try the official plugin with a sample email.</Link>{" "}
-                Write Like Me rc.8 is live in <a href={product.mainEntity.sameAs} style={{textDecoration: "underline"}}>ChatGPT</a>. You can connect it there without downloading anything.
-                For manual setup, keep the ZIP intact. Claude and ChatGPT Skills use the Agent Skill package. Codex uses the OpenAI plugin package.
+                Write Like Me rc.9 is live in <a href={product.mainEntity.sameAs} style={{textDecoration: "underline"}}>ChatGPT</a>. You can connect it there without downloading anything.
+                For manual setup, keep the rc.8 ZIP intact. Claude and ChatGPT Skills use the Agent Skill package. Codex uses the OpenAI plugin package.
               </p>
             </div>
             <div className="download-grid">
@@ -223,7 +223,7 @@ export default function Home() {
           <h2>Before you start</h2>
           <details>
             <summary>Can I use my own writing style without building a custom assistant?</summary>
-            <p>Yes. Give Write Like Me one sample of your writing and separate notes for the new draft. Ask it to keep one habit, such as opening a LinkedIn post with a question, and leave that habit out of client emails. For a single draft, a <Link href="/write-in-my-voice/#voice-prompt">prompt with an example</Link> may be enough. To carry your preferences into another chat, <Link href="/write-in-my-voice/#profile-test">see the drafts with and without a profile</Link>.</p>
+            <p>Yes. Give Write Like Me one sample of your writing and separate notes for the new draft. Ask it to keep one habit, such as opening a LinkedIn post with a question, and leave that habit out of client emails. <Link href="/write-in-my-voice/#email-rewrite">See the email before and after the client replies.</Link> To carry your preferences into another chat, <Link href="/write-in-my-voice/#profile-test">see the drafts with and without a profile</Link>.</p>
           </details>
           <details>
             <summary>How do I keep AI from inventing a personal story?</summary>

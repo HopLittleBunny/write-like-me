@@ -8,11 +8,13 @@
 
 Ask for `MY_WRITING_PATTERN.md`, review the changes you want and attach the file yourself in another chat. There’s no automatic sync. Provider limits apply.
 
+[Rewrite an email in your own voice](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/?utm_source=github&utm_medium=referral&utm_campaign=readme#email-rewrite). See what changed when the client agreed to Monday but Finance still hadn’t approved the budget.
+
 [Compare Write Like Me with Grammarly, Humanizer and ChatGPT Projects](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/). Try the same facts with two audiences. Does the joke stay out of the client email?
 
 **Use it now:** [Open Write Like Me in ChatGPT](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5)
 
-**Learn more:** [Website](https://hoplittlebunny.github.io/write-like-me/?utm_source=github&utm_medium=referral&utm_campaign=readme) · [Two-minute test](https://hoplittlebunny.github.io/write-like-me/test/#quick-start) · [rc8 release](https://github.com/HopLittleBunny/write-like-me/releases/tag/v1.0.0-rc.8) · [MIT License](LICENSE)
+**Learn more:** [Website](https://hoplittlebunny.github.io/write-like-me/?utm_source=github&utm_medium=referral&utm_campaign=readme) · [Two-minute test](https://hoplittlebunny.github.io/write-like-me/test/#quick-start) · [Manual downloads · rc.8](https://github.com/HopLittleBunny/write-like-me/releases/tag/v1.0.0-rc.8) · [MIT License](LICENSE)
 
 Write Like Me is an open-source AI writing skill that combines semantic safeguards with applied linguistic evidence. It can clean or audit a one-off draft, learn a portable writing pattern from genuine samples or a few natural answers, rewrite new material in that pattern, and learn only the corrections the user explicitly confirms.
 
@@ -135,7 +137,7 @@ Try one of these:
 
 ## Install
 
-On 21 December 2026, [Write Like Me — Voice Pattern](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5) version `1.0.0-rc.8+codex.20261217010300` went live in ChatGPT. Connect it there to start without a ZIP. For a manual installation, choose the package for your host.
+On 22 December 2026, [Write Like Me — Voice Pattern](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5) version `1.0.0-rc.9+codex.20261222095700` went live in ChatGPT. Connect it there without a ZIP. The source and manual downloads here remain on rc.8.
 
 ### Codex or another OpenAI plugin host
 
