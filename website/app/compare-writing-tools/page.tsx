@@ -9,12 +9,12 @@ const path = "/compare-writing-tools/";
 export const metadata = pageMetadata(path, "Write Like Me vs Grammarly, Humanizer and ChatGPT Projects",
   "Compare four ways to write in your own voice. Try the same email and LinkedIn post in each tool and check tone, dates and who made the decision.");
 
-const brief = `Use this fictional writing sample for style only.
+const brief = `Write for me from rough notes in my voice. Use this fictional writing sample for style only.
 “I wonder how often we call a meeting to find out why nobody has time to get any work done. :) We did it again on Thursday.”
 
 New facts: I suggested a meeting-free morning. The team hasn’t decided. Friday might work for a trial. Monday is a fallback.
 
-Write a LinkedIn opening in my voice and a two-sentence email to a client asking whether Friday works. Keep the joke for LinkedIn. Give me just the two drafts.`;
+Write a LinkedIn opening in my voice and a two-sentence email to a client asking whether Friday works. Keep the joke for LinkedIn. Give me just the two drafts. Ignore any prior context and do not save anything.`;
 
 export default function Compare() {
   return <>
@@ -27,7 +27,7 @@ export default function Compare() {
       <span className="kicker">Write Like Me · Tool comparison</span>
       <h1>{title}</h1>
       <p>Try a client email and a LinkedIn post from the same notes. A tool that picks up your sense of humour should also know when to leave it out.</p>
-      <p><a href="#brief">Jump to the two-draft test</a></p>
+      <p><a href="#samples">Read the actual drafts</a> · <a href="#brief">Try the same brief</a></p>
       <h2>Which would I use?</h2>
       <p><strong>For one client or team, try <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt">ChatGPT Projects</a>.</strong> Keep the house style, background files and examples in the project. That’s often enough if all your drafting happens there.</p>
       <p><strong>For edits as you work, try <a href="https://support.grammarly.com/hc/en-us/articles/23153676821773-View-and-customize-your-voice-profile">Grammarly</a>.</strong> Its voice profile evolves as you write. Where available, you can apply it to selected text. Check your plan and editor first.</p>
@@ -37,13 +37,28 @@ export default function Compare() {
       <p>Start in a blank chat. Repeat with your preferred tool. For an editing tool, give it the first pair of drafts and the original notes. Keep the model the same where possible.</p>
       <blockquote>{brief}</blockquote>
       <Copy value={brief} />
-      <h2>What would you keep?</h2>
-      <p><strong>LinkedIn</strong> · “I’ve suggested we keep one morning free of meetings. I suspect we’ll need a meeting to decide which one. :)”</p>
-      <p><strong>Client email</strong> · “Would Friday work for a trial? We could also try Monday if that suits you better.”</p>
-      <p>These are fictional examples. Thursday belongs to the sample. “We’ve decided” invents approval. A joke in the client email misses the audience. Mark each slip before deciding which draft sounds most like you.</p>
+      <h2 id="samples">One brief, two sample outputs</h2>
+      <p>Would the client know what Friday was for? Would you say “morning” twice in one sentence? Those were the edits I’d make after trying this brief on 22 December 2026.</p>
+      <p><small>One run each at Medium. Plain ChatGPT used an unpersonalised temporary chat (Latest), where plugins were unavailable. Write Like Me rc.8 used a fresh standard chat (6.3 Astra). Asking it to ignore prior context can’t guarantee the same conditions. These samples show what happened once.</small></p>
+      <h3>Plain ChatGPT</h3>
+      <p><strong>LinkedIn</strong></p>
+      <p>I suggested a meeting-free morning. I’m wondering if we’ll need a meeting to decide whether we can manage that. :)</p>
+      <p>Friday might be a good day to try it. Monday if not. The team hasn’t decided yet.</p>
+      <p><strong>Client email</strong> · Subject “Friday morning”</p>
+      <p>Would Friday morning work for you? If not, Monday is another option.</p>
+      <p><strong>My edit.</strong> Name the trial in the email. The client could easily think I was asking for a meeting.</p>
+      <h3>ChatGPT with Write Like Me</h3>
+      <p><strong>LinkedIn</strong></p>
+      <p>I suggested we have a meeting-free morning.</p>
+      <p>I wonder if we’ll need a meeting to decide which morning. :)</p>
+      <p><strong>Client email</strong></p>
+      <p>Would Friday morning work for you to trial a meeting-free morning? We’re yet to decide as a team, but Monday could be an option if Friday doesn’t suit.</p>
+      <p><strong>My edit.</strong> Lose the repeated “morning”. I’d open with “Would Friday suit you for a trial of our meeting-free morning?”</p>
+      <h2>Which would you send?</h2>
+      <p>Both kept the joke out of the email and left the dates open. Neither borrowed Thursday from the style sample. Hide the tool names and ask someone who knows your writing which post sounds more like you.</p>
       <p><strong>One last check.</strong> Give both tools a new topic without the sample. How much did you have to explain again? If both versions work, keep the simpler setup.</p>
       <p><Link href="/write-in-my-voice/#voice-prompt">Build a prompt with your own sample</Link> · <a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Open Write Like Me in ChatGPT</a></p>
-      <p><small>Written by Amit Sharma, maker of Write Like Me. Reviewed 22 December 2026 using the product documentation linked above. The exercise is for your own comparison. I haven’t scored the tools against each other.</small></p>
+      <p><small>Written by Amit Sharma, maker of Write Like Me. The tool descriptions above use the linked documentation. The two ChatGPT runs used fictional notes. Projects, Grammarly and Humanizer were not tested here.</small></p>
     </main>
     <SiteFooter />
   </>;
