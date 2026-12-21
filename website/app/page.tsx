@@ -17,7 +17,7 @@ const product = {
   name: "Write Like Me by HopLittleBunny",
   url: base + "/",
   author,
-  dateModified: "2026-12-21",
+  dateModified: "2026-12-22",
   mainEntity: {
     "@type": "SoftwareSourceCode",
     "@id": base + "/#source",
@@ -225,6 +225,10 @@ export default function Home() {
           <details>
             <summary>How do I keep AI from inventing a personal story?</summary>
             <p>Label who said it. “I resigned” can be a line you imagined an employee saying. <Link href="/write-in-my-voice/#point-of-view">Try the same pay-rise example in two voices.</Link></p>
+          </details>
+          <details>
+            <summary>Which tool should I use to write in my voice?</summary>
+            <p>Try a professional email and a playful post from the same notes. <Link href="/compare-writing-tools/">Compare Write Like Me, Grammarly, Humanizer and ChatGPT Projects.</Link></p>
           </details>
           <details>
             <summary>Do I need writing samples?</summary>

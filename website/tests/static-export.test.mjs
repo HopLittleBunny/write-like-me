@@ -69,11 +69,11 @@ test("publishes the policy linked by the plugin", async () => {
   assert.match(privacy, /Optional website feedback/);
 });
 
-test("the four sitemap paths have distinct canonical URLs and the guide needs no JavaScript to read", async () => {
+test("all sitemap paths have distinct canonical URLs and the guide needs no JavaScript to read", async () => {
   const load = file => readFile(new URL("../out/" + file, import.meta.url), "utf8");
   const map = await load("sitemap.xml");
   const root = "https://hoplittlebunny.github.io/write-like-me/";
-  for (const path of ["", "test/", "privacy/", "write-in-my-voice/"]) {
+  for (const path of ["", "test/", "privacy/", "write-in-my-voice/", "compare-writing-tools/"]) {
     const page = await load(path + "index.html");
     assert.ok(map.includes("<loc>" + root + path + "</loc>"));
     assert.ok(page.includes('rel="canonical" href="' + root + path + '"'));

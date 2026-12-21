@@ -5,7 +5,7 @@ export const base = (process.env.NEXT_PUBLIC_SITE_URL ??
 
 export function pageMetadata(path: string, title: string, description: string): Metadata {
   const url = base + path;
-  const guide = path === "/write-in-my-voice/";
+  const guide = path === "/write-in-my-voice/" || path === "/compare-writing-tools/";
   const images = [{
     url: base + (guide ? "/writing-example.jpg" : "/writing-in-your-voice.jpg"),
     width: 1200, height: 630,

@@ -57,6 +57,17 @@ jobs:
           NEXT_PUBLIC_FEEDBACK_ENDPOINT: "https://write-like-me-beta.amitt7274.chatgpt.site/api/feedback"
         run: npm run build
 
+      - name: Generate a plain text sitemap from the same canonical URLs
+        run: |
+          python3 - <<'PY'
+          from xml.etree import ElementTree
+          from pathlib import Path
+          site = Path("out")
+          urls = [node.text for node in ElementTree.parse(site / "sitemap.xml").findall(".//{*}loc")]
+          assert urls and len(urls) == len(set(urls))
+          (site / "sitemap.txt").write_text("".join(url + "\n" for url in urls), encoding="utf-8")
+          PY
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

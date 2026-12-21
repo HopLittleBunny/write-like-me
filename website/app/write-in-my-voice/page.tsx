@@ -23,7 +23,7 @@ const article = {
   headline: "How do I get ChatGPT to write in my own voice?",
   url: base + "/write-in-my-voice/",
   author,
-  dateModified: "2026-12-21",
+  dateModified: "2026-12-22",
   image: base + "/writing-example.jpg",
   description: metadata.description,
   about: { "@type": "SoftwareSourceCode", "@id": base + "/#source", name: "Write Like Me", codeRepository: repository },
@@ -69,6 +69,7 @@ export default function Guide() {
         <li><strong>One ongoing project.</strong> <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt">ChatGPT Projects</a> keep related examples and instructions together. Put a client’s house style there if it belongs only to that work.</li>
         <li><strong>A voice you can take with you.</strong> Ask Write Like Me for <code>MY_WRITING_PATTERN.md</code>. Review each preference, keep only the ones you approve and attach the file in a new ChatGPT or Claude chat. There is no automatic sync.</li>
       </ul>
+      <p><Link href="/compare-writing-tools/">Compare Grammarly, Humanizer, ChatGPT Projects and Write Like Me with one fictional brief.</Link></p>
       <p><strong>Try the same notes twice.</strong> Ask for one version using your usual prompt and one with the profile. Keep the draft that needs fewer edits to the facts, point of view and phrasing. If the first works, a profile may be unnecessary.</p>
       <p><a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Open Write Like Me in ChatGPT</a> · <Link href="/test/#quick-start">Setup and Claude instructions</Link> · <Link href="/privacy/">Privacy</Link></p>
       <p>Writing about a job application? <a href="https://hoplittlebunny.github.io/career-centre/is-this-job-worth-applying-for.html">Check what your CV can support with Career Centre</a>.</p>

@@ -8,6 +8,8 @@
 
 Ask for `MY_WRITING_PATTERN.md`, review the changes you want and attach the file yourself in another chat. There’s no automatic sync. Provider limits apply.
 
+[Compare Write Like Me with Grammarly, Humanizer and ChatGPT Projects](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/). Try the same facts with two audiences. Does the joke stay out of the client email?
+
 **Use it now:** [Open Write Like Me in ChatGPT](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5)
 
 **Learn more:** [Website](https://hoplittlebunny.github.io/write-like-me/?utm_source=github&utm_medium=referral&utm_campaign=readme) · [Two-minute test](https://hoplittlebunny.github.io/write-like-me/test/#quick-start) · [rc8 release](https://github.com/HopLittleBunny/write-like-me/releases/tag/v1.0.0-rc.8) · [MIT License](LICENSE)
