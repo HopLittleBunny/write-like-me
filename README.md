@@ -1,8 +1,8 @@
 # Write Like Me by HopLittleBunny
 
-**Write in your own voice without changing who did what.** An English writing skill by Amit Sharma for ChatGPT and Claude.
+**Write Like Me — Voice Pattern** is a free, open-source ChatGPT plugin and Claude skill by Amit Sharma. Turn rough notes into LinkedIn posts and work emails in your own voice. Review which preferences to carry to another chat. Your AI provider’s plan limits apply.
 
-[Try a LinkedIn opening without installing anything](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/?utm_source=github&utm_medium=referral&utm_campaign=readme). The employee resigned. The writer didn’t. See how the opening changes, then take a preference into a fresh brief without applying it to a client email.
+[Build a writing prompt without installing anything](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/?utm_source=github&utm_medium=referral&utm_campaign=readme). The employee resigned. The writer didn’t. See how the opening changes, then take a preference into a fresh brief without applying it to a client email.
 
 > For LinkedIn, lead with a wry question. Keep my professional observations separate from my personal history. Vary the first few words.
 
@@ -19,6 +19,8 @@ Start with one example of your writing or answer two short questions. Try **Writ
 It is not a banned-word list, a voice-cloning claim, an authorship detector, or an AI-detector bypass.
 
 In ChatGPT, look for **Write Like Me — Voice Pattern** by Amit Sharma. [Try one client email](https://hoplittlebunny.github.io/write-like-me/test/#quick-start) using a fictional example, then check whether the date from the old message slipped into the new one.
+
+[Compare a single prompt, Custom Instructions, ChatGPT Projects and a portable writing profile](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/#compare).
 
 ## Try one brief in ChatGPT and Claude
 

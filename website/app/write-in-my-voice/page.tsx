@@ -3,16 +3,13 @@ import { SiteHeader, SiteFooter } from "../components/SiteChrome";
 import { Copy } from "../components/Opening";
 import { author, base, pageMetadata, repository } from "../lib/search";
 import { withBasePath } from "../lib/paths";
+import VoicePrompt from "./VoicePrompt";
 import "./guide.css";
 
 export const metadata = pageMetadata(
-  "/write-in-my-voice/", "How to get ChatGPT to write like you | Write Like Me",
-  "Try one writing sample and a rough LinkedIn idea. Check the point of view, then take your writing pattern to another chat in ChatGPT or Claude.",
+  "/write-in-my-voice/", "Write in your own voice with ChatGPT | Write Like Me",
+  "Build a prompt from your own writing sample and rough notes. Draft a LinkedIn post or work email, then reuse your writing profile in ChatGPT and Claude.",
 );
-
-const starter = `My sample for style only — “I wonder how many meetings we’d have if the organiser had to write the minutes. :)”
-
-My idea — Why does it sometimes take a resignation to get a pay rise? I’m observing what happens to employees. I haven’t resigned. Give me one opening question for LinkedIn.`;
 
 const followUp = `My approved LinkedIn preference is to open with a wry question about what people do. Keep observations separate from my personal history. Vary the opening words. Leave this preference out of client emails.
 
@@ -23,7 +20,7 @@ const transferTest = "Use my attached style profile. Write a LinkedIn opening ab
 const article = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  headline: "How do I get ChatGPT to write like me?",
+  headline: "How do I get ChatGPT to write in my own voice?",
   url: base + "/write-in-my-voice/",
   author,
   dateModified: "2026-12-21",
@@ -38,12 +35,10 @@ export default function Guide() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article).replace(/</g, "\\u003c") }} />
     <main className="voice-guide shell">
       <span className="kicker">Write Like Me by HopLittleBunny · Amit Sharma</span>
-      <h1>How do I get ChatGPT to write like me?</h1>
-      <p>Give it a short example you wrote, explain who will read the new piece and say what must stay true. You can try the prompt below in a blank chat. For regular writing, the free Write Like Me skill also helps you build a reusable pattern for ChatGPT or Claude.</p>
-      <h2>Try a LinkedIn opening</h2>
-      <p>Paste this fictional example into a blank chat. You can try it without installing anything.</p>
-      <blockquote>{starter}</blockquote>
-      <Copy value={starter} />
+      <h1>How do I get ChatGPT to write in my own voice?</h1>
+      <p>Give ChatGPT a sample of how you write and a separate note about what happened. Tell it who will read the draft. A sentence you like in a LinkedIn post might sound odd in an email to your manager.</p>
+      <p><a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Write Like Me — Voice Pattern</a> is a free, open-source ChatGPT plugin by Amit Sharma. You can also use it in Claude. There’s no separate subscription. Your provider’s access and plan limits apply.</p>
+      <VoicePrompt />
       <h2 id="style">Can AI learn my writing style without inventing personal stories?</h2>
       <p>Separate the sentences that show your tone from the facts the draft can use. Ask the model to copy one habit, such as opening with a question. Check who did what before you share it.</p>
       <p>For a quick test, <Link href="/test/#quick-start">try the client email</Link>. The sample mentions Thursday. If the new email offers Thursday, the model borrowed a fact along with your tone.</p>
@@ -67,9 +62,14 @@ export default function Guide() {
       <blockquote>{transferTest}</blockquote>
       <Copy value={transferTest} />
       <p><strong>Check the result.</strong> If both drafts start with the same joke, the audience rule has been missed. If Friday becomes a confirmed booking, the meaning has changed.</p>
-      <h2>When is a plain prompt enough?</h2>
-      <p>For regular use, ask Write Like Me for <code>MY_WRITING_PATTERN.md</code>, review it, then attach it with your new brief. Confirm which edits should apply in future and where. The file travels with you when you share it. There is no automatic sync.</p>
-      <p>For one email, paste a short sample and the new facts together. A reusable profile helps when you keep correcting the same habit across drafts. There’s no separate skill subscription. Your provider’s access, privacy settings and limits apply.</p>
+      <h2 id="compare">Should I use a prompt, a ChatGPT Project or Write Like Me?</h2>
+      <ul>
+        <li><strong>One draft.</strong> Start with the prompt above in a blank chat. You can use it without installing anything.</li>
+        <li><strong>One rule everywhere.</strong> <a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions">Custom Instructions</a> suit a preference like “Use Australian spelling” across chats.</li>
+        <li><strong>One ongoing project.</strong> <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt">ChatGPT Projects</a> keep related examples and instructions together. Put a client’s house style there if it belongs only to that work.</li>
+        <li><strong>A voice you can take with you.</strong> Ask Write Like Me for <code>MY_WRITING_PATTERN.md</code>. Review each preference, keep only the ones you approve and attach the file in a new ChatGPT or Claude chat. There is no automatic sync.</li>
+      </ul>
+      <p><strong>Try the same notes twice.</strong> Ask for one version using your usual prompt and one with the profile. Keep the draft that needs fewer edits to the facts, point of view and phrasing. If the first works, a profile may be unnecessary.</p>
       <p><a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Open Write Like Me in ChatGPT</a> · <Link href="/test/#quick-start">Setup and Claude instructions</Link> · <Link href="/privacy/">Privacy</Link></p>
       <p>Writing about a job application? <a href="https://hoplittlebunny.github.io/career-centre/is-this-job-worth-applying-for.html">Check what your CV can support with Career Centre</a>.</p>
     </main>

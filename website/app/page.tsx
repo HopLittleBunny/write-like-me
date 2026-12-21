@@ -56,7 +56,7 @@ export default function Home() {
               </div>
               <p>
                 Write Like Me by HopLittleBunny is a free, open-source writing skill by Amit Sharma for ChatGPT and Claude. Start with one piece of your English writing or two short answers. Your AI provider’s plan limits apply.
-                {" "}<Link href="/write-in-my-voice/" style={{textDecoration: "underline"}}>See how to turn rough notes into a LinkedIn post.</Link>
+                {" "}<Link href="/write-in-my-voice/" style={{textDecoration: "underline"}}>Build a prompt for a LinkedIn post or work email.</Link>
               </p>
             </div>
             <div className="steps-grid">

@@ -104,3 +104,13 @@ test("the ChatGPT quick start identifies the public plugin and works without a p
   assert.match(visible, /plugins_6a69d210819081919ced6e297b365bb5/);
   assert.doesNotMatch(visible, /\[Add your notes\]/);
 });
+
+test("voice builder exposes a usable example, official listing and comparison without JavaScript", async () => {
+  const raw = await readFile(new URL("../out/write-in-my-voice/index.html", import.meta.url), "utf8");
+  const visible = raw.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  assert.ok(visible.includes('id="voice-prompt"'));
+  assert.ok(visible.includes("Use my sample for style only"));
+  assert.ok(visible.includes("Write Like Me — Voice Pattern"));
+  assert.ok(visible.includes("ChatGPT Projects"));
+  assert.ok(visible.includes("plugins_6a69d210819081919ced6e297b365bb5"));
+});

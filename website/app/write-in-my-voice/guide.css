@@ -9,3 +9,12 @@
 .voice-guide .inkCopy { display: block; min-height: 44px; background: #113537; color: white; padding: .6rem 1.2rem; border-radius: 2rem; cursor: pointer; }
 
 .voice-guide h2[id] { scroll-margin-top: 6rem; }
+
+.voice-builder details { border-block: 1px solid #d7cbb9; padding: .7rem 0; }
+.voice-builder summary, .voice-builder button:not(.inkCopy) { font: inherit; font-weight: 650; color: #153d3c; cursor: pointer; padding: .6rem 0; }
+.voice-builder label { display: block; margin: 1rem 0; font-weight: 650; }
+.voice-builder :is(textarea, select) { display: block; width: 100%; border: 1px solid #918777; background: #fffdf8; color: #112f30; border-radius: .45rem; margin-top: .4rem; padding: .7rem; font: inherit; font-weight: 400; font-size: 1rem; }
+.voice-builder textarea { resize: vertical; }
+.voice-builder button:not(.inkCopy) { background: transparent; border: 0; text-decoration: underline; }
+.voice-guide li + li { margin-top: .7rem; }
+.voice-guide ul { padding-left: 1.25rem; }
