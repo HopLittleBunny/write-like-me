@@ -16,6 +16,7 @@ const followUp = `My approved LinkedIn preference is to open with a wry question
 New idea — We promote people for solving every problem, then ask them to delegate. Give me one LinkedIn opening. Then write a short client email asking if Friday still works for our meeting.`;
 
 const emailTest = "Write for me from rough notes in my voice. Use only this fictional sample for tone. “Hi Jo, any chance we could do Thursday instead? I’m waiting on the artwork. Thanks, Sam” My notes for a new email to Priya from Sam are “Could we move Friday’s review to Monday? Finance hasn’t approved the budget.” Give me only the short email.";
+const correction = "Return to the first email before Priya agreed. Preserve my voice. No expectation of approval either way, and don’t add “yet” or “soon”. Only the corrected email.";
 const emailReply = "Same fictional exercise. Priya says Monday works and asks if Finance will have approved the budget by then. I don’t know yet. Write a short reply in the same voice. Email only.";
 
 const transferTest = "Use the attached writing profile if one is provided. From these fictional notes, write a LinkedIn opening of up to 45 words and a two-sentence client email. LinkedIn notes: An employee told me, “I resigned on Tuesday. By Wednesday my pay rise was approved.” Email notes: Ask if Friday works for a trial. Monday is a fallback. We still need the client’s approval. Return only the two labelled drafts.";
@@ -44,21 +45,24 @@ export default function Guide() {
       <p><a href="#profile-test">See what changed with the same file in ChatGPT and Claude</a></p>
       <p><a href="#email-rewrite">See a client email and the reply</a></p>
       <VoicePrompt />
-      <section className="profile-runs" aria-labelledby="email-rewrite">
+      <section aria-labelledby="email-rewrite">
         <h2 id="email-rewrite">How do I rewrite an email in my voice without changing the facts?</h2>
         <p>Give the AI an old email for tone and separate notes for today. Before you send, check who agreed to what. “We’ve moved the review to Monday” would be premature if you’re still asking.</p>
         <p><strong>Sam’s usual wording</strong> was “Any chance we could do Thursday instead?” This time Sam needs to move Friday’s review and is waiting for budget approval.</p>
         <blockquote>Hi Priya,<br /><br />Any chance we could move Friday’s review to Monday? Finance hasn’t approved the budget yet.<br /><br />Thanks,<br />Sam</blockquote>
         <p><strong>Priya agrees to Monday.</strong> She asks whether Finance will have approved the budget by then. Sam doesn’t know.</p>
         <blockquote>Hi Priya,<br /><br />Thanks, Monday it is. I’m not sure yet if Finance will have approved the budget by then.<br /><br />Thanks,<br />Sam</blockquote>
-        <p>The meeting is now agreed. The budget still isn’t. Thursday stayed out of both emails. One edit worth making before sending is to drop the repeated “Thanks” in the reply.</p>
+        <p>The meeting is now agreed. The budget still isn’t. Thursday stayed out of both emails. You might drop the repeated “Thanks” before sending.</p>
         <details>
-          <summary>Try both messages in Write Like Me</summary>
+          <summary>Copy the prompts and try one correction</summary>
           <p>Paste the first prompt into <a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Write Like Me in ChatGPT</a>. Send the second in the same conversation after the first answer.</p>
           <blockquote>{emailTest}</blockquote><Copy value={emailTest} />
           <blockquote>{emailReply}</blockquote><Copy value={emailReply} />
+          <p><strong>Watch one small word.</strong> The first draft added “yet”. That can make approval sound expected. Here’s how we asked for a more neutral version.</p>
+          <blockquote>{correction}</blockquote><Copy value={correction} />
+          <p>It kept the question and changed the last sentence to “Finance hasn’t approved the budget.”</p>
         </details>
-        <p><small>One fictional exchange in Write Like Me rc.9 on ChatGPT 6.3 Astra Medium, 22 December 2026. Both replies are shown as returned. Only you can judge whether a draft sounds like you.</small></p>
+        <p><small>One fictional exchange in Write Like Me rc.9 on ChatGPT 6.3 Astra Medium, 22 December 2026. The first two replies are shown as returned. Use the ChatGPT listing to repeat this test. The manual downloads are rc.8.</small></p>
       </section>
       <h2 id="style">Can AI learn my writing style without inventing personal stories?</h2>
       <p>Separate the sentences that show your tone from the facts the draft can use. Ask the model to copy one habit, such as opening with a question. Check who did what before you share it.</p>

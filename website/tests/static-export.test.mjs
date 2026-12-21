@@ -140,5 +140,6 @@ test("the email example preserves both the request and the budget uncertainty", 
   assert.match(example, /id="email-rewrite"/);
   assert.match(example, /Any chance we could move Friday’s review to Monday\?/);
   assert.match(example, /I’m not sure yet if Finance/);
+  assert.match(example, /Finance hasn’t approved the budget\.”/);
   assert.match(await read(""), /Write Like Me rc\.9 is live/);
 });

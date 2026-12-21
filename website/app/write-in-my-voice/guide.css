@@ -10,8 +10,8 @@
 
 .voice-guide h2[id] { scroll-margin-top: 6rem; }
 
-:is(.voice-builder, .profile-runs) details { border-block: 1px solid #d7cbb9; padding: .7rem 0; }
-:is(.voice-builder, .profile-runs) summary, .voice-builder button:not(.inkCopy) { font: inherit; font-weight: 650; color: #153d3c; cursor: pointer; padding: .6rem 0; }
+.voice-guide details { border-block: 1px solid #d7cbb9; padding: .7rem 0; }
+.voice-guide summary, .voice-builder button:not(.inkCopy) { font: inherit; font-weight: 650; color: #153d3c; cursor: pointer; padding: .6rem 0; }
 .voice-builder label { display: block; margin: 1rem 0; font-weight: 650; }
 .voice-builder :is(textarea, select) { display: block; width: 100%; border: 1px solid #918777; background: #fffdf8; color: #112f30; border-radius: .45rem; margin-top: .4rem; padding: .7rem; font: inherit; font-weight: 400; font-size: 1rem; }
 .voice-builder textarea { resize: vertical; }
