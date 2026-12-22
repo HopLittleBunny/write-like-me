@@ -7,7 +7,7 @@ import { withBasePath } from "./lib/paths";
 import { author, base, pageMetadata, repository } from "./lib/search";
 
 export const metadata = pageMetadata(
-  "/", "Write Like Me | Write in your own voice with ChatGPT",
+  "/", "Write Like Me — Voice Pattern by Amit Sharma | ChatGPT & Claude",
   "Turn rough notes into LinkedIn posts and emails in your own writing style. Try a free ChatGPT plugin by Amit Sharma and reuse your profile in Claude.",
 );
 
@@ -55,7 +55,7 @@ export default function Home() {
                 <h2>What makes a sentence sound like you?</h2>
               </div>
               <p>
-                Write Like Me by HopLittleBunny is a free, open-source writing skill by Amit Sharma for ChatGPT and Claude. Start with one piece of your English writing or two short answers. Your AI provider’s plan limits apply.
+                Look for Write Like Me — Voice Pattern by Amit Sharma in ChatGPT. The free, open-source skill is also available for Claude from HopLittleBunny. Start with one piece of your English writing or two short answers. Your AI provider’s plan limits apply.
                 {" "}<Link href="/write-in-my-voice/" style={{textDecoration: "underline"}}>Build a prompt for a LinkedIn post or work email.</Link>
               </p>
             </div>
