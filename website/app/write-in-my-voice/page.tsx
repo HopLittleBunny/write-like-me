@@ -82,7 +82,9 @@ export default function Guide() {
       <h2>How much writing do I need?</h2>
       <p>One English sample gives a tentative starting point. If you have nothing handy, ask for two short questions. Use your own words and remove private details. For a stronger pattern, add independent examples across topics.</p>
       <h2 id="portable-profile">How do I move my writing style between ChatGPT and Claude?</h2>
-      <p>Ask for your approved writing preferences in a Markdown file. Open it as plain text, remove private details and attach it in the other app. You can try this with a <a download href={withBasePath("/writing-profile-example.md")}>fictional writing profile</a> before sharing any of your own writing.</p>
+      <p>Keep one personal style guide and attach it in both apps. You can do this without connecting your inbox. For an email, a useful rule might be “Ask for the change in the first line, then give the reason. Leave the smiley for friends.”</p>
+      <p>To make the guide, give <a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Write Like Me by HopLittleBunny</a> a few anonymised emails you wrote. Ask “Which habits show up across these emails? Show me the examples before you add anything to my guide.”</p>
+      <p>Choose the rules you agree with and ask for <code>MY_WRITING_PATTERN.md</code>. Read it as plain text, remove private details and attach it in each chat. Changes won’t sync automatically. Try a <a download href={withBasePath("/writing-profile-example.md")}>fictional writing profile</a> first.</p>
       <h2 id="profile-test">What changed when I attached the file?</h2>
       <p>Both ChatGPT and Claude opened with the employee’s story without the file. With it, both led with a wry question. Claude asked “Why does a pay rise so often need a resignation letter as its supporting document?”</p>
       <p><strong>One edit I’d still make.</strong> ChatGPT asked “Would Friday work for the trial, or would Monday be better?” Monday was the fallback. I’d say “Would Friday work for the trial? If it doesn’t, we could try Monday, subject to your approval.”</p>
