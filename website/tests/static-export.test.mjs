@@ -150,3 +150,16 @@ test("the free email comparison links the two-turn test separately from the setu
   assert.match(html, /href="https:\/\/hoplittlebunny\.github\.io\/#writing-test"/);
   assert.match(html, /id="paste-examples"/);
 });
+
+test("the promise check separates the pasted guide from the installed plugin", async () => {
+  const html = (await readFile(new URL("../out/compare-writing-tools/index.html", import.meta.url), "utf8")).split("</main>")[0];
+  assert.ok(html.includes('id="no-promises"'));
+  assert.ok(html.includes("email-promises.txt") && html.includes("without plugins"));
+  const log = await readFile(new URL("../out/email-promises.txt", import.meta.url), "utf8");
+  const rows = log.split(/^Run \d+ · /m).slice(1);
+  for (const [group, promises] of [["Brief only",5], ["Sample guide",3], ["Guide plus rule",0]]) {
+    const trials = rows.filter(row => row.startsWith(group));
+    assert.equal(trials.length, 5);
+    assert.equal(trials.filter(row => row.includes("I’ll")).length, promises);
+  }
+});

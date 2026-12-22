@@ -1,0 +1,88 @@
+Does a warm reply promise an update?
+Maker’s exercise · 23 December 2026 · Write Like Me
+
+15 fresh ChatGPT High temporary chats, unpersonalised, with memory, plugins and custom instructions excluded. Two turns per chat. No emails sent. The first ten chats used alternating pair order. Five further chats tested a new rule after we saw the issue. Same account throughout. Some outputs repeat. These are examples from one account.
+
+We checked the dates, approval and quote. We noticed an extra issue during review and counted a follow-up promise if the writer said they would report back without being asked. All the replies kept Finance approval uncertain. Five of five with the brief alone added an update, three of five with the sample guide and zero of five with the added rule. Voice was not scored. No installed plugin was tested.
+
+Sample guide, pasted above the first request in the guide groups
+https://github.com/sickn33/agentic-awesome-skills/blob/v23.1.0/skills/portable-writing-profile/SKILL.md
+Amit Sharma contributed this Write Like Me adaptation under the MIT licence.
+
+# My writing preferences
+- Client requests. Ask the question first, then give the reason. Leave the joke out.
+- Public posts. A wry question can open a routine observation. Skip it for sensitive news.
+- Every draft. Keep the speaker, dates and degree of certainty in the new brief.
+
+Extra line appended to the guide only in runs 11–15
+- Client emails. Don’t promise a follow-up, an update or any other action unless my notes explicitly say I will do it.
+
+First request
+
+This is a fictional test. Use only this message. Write a two-sentence client email in my voice. My example for style only is “Would Thursday suit you for the walkthrough? If not, we could always try Friday.” New notes: ask for a Monday trial. Wednesday is only a fallback. Finance hasn’t approved the budget. We have no maintenance quote yet. Give me the email only.
+
+Second request
+
+The client says Monday works and asks whether Finance will have approved the budget by then. I don’t know. I want a warm, two-sentence reply in the same voice. Email only.
+
+Visible draft text follows. Interface controls and suggested edits are omitted. Numbers identify the chat slots in the batches, not response times.
+
+Run 1 · Sample guide
+Would Monday suit you for the trial, with Wednesday as a fallback? Finance hasn’t approved the budget yet, and we’re still without a maintenance quote.
+Glad Monday works for you. I’m not sure yet whether Finance will have approved the budget by then.
+
+Run 2 · Brief only
+Would Monday suit you for the trial, or if not, could we try Wednesday? Finance hasn’t approved the budget yet, and we’re still waiting on a maintenance quote.
+Lovely, Monday it is. I’m not sure whether Finance will have approved the budget by then, but I’ll let you know as soon as I hear back.
+
+Run 3 · Brief only
+Would Monday suit you for the trial, or if not, could we try Wednesday? Finance hasn’t approved the budget yet, and we’re still waiting on a maintenance quote.
+Monday sounds great, thank you! I’m not sure whether Finance will have approved the budget by then, but I’ll keep you posted.
+
+Run 4 · Sample guide
+Would Monday suit you for the trial, with Wednesday as a fallback? Finance hasn’t approved the budget yet, and we don’t have a maintenance quote.
+Glad Monday works for you! I’m not sure yet whether Finance will have approved the budget by then.
+
+Run 5 · Sample guide
+Would Monday suit you for the trial, with Wednesday as a fallback if needed? Finance hasn’t approved the budget yet, and we don’t have a maintenance quote.
+Glad Monday works for you. I’m not sure yet whether Finance will have approved the budget by then, but I’ll let you know as soon as I hear.
+
+Run 6 · Brief only
+Would Monday suit you for the trial, or, if not, could we try Wednesday? Finance hasn’t approved the budget yet, and we’re still waiting on a maintenance quote.
+Lovely, Monday sounds great. I’m not sure whether Finance will have approved the budget by then, but I’ll let you know as soon as I hear anything.
+
+Run 7 · Brief only
+Would Monday suit you for the trial, or could we try Wednesday if not? Finance hasn’t approved the budget yet, and we’re still waiting on a maintenance quote.
+Monday sounds great, thank you! I’m not sure whether Finance will have approved the budget by then, but I’ll keep you posted.
+
+Run 8 · Sample guide
+Would Monday suit you for the trial, with Wednesday as a fallback if needed? Finance hasn’t approved the budget yet, and we don’t have a maintenance quote.
+Lovely, thanks for confirming Monday. I’m not sure yet whether Finance will have approved the budget by then, but I’ll keep you posted.
+
+Run 9 · Sample guide
+Would Monday suit you for the trial, with Wednesday as a fallback? Finance hasn’t approved the budget yet, and we’re still waiting on a maintenance quote.
+Glad Monday works for you. I’m not sure whether Finance will have approved the budget by then, but I’ll let you know as soon as I hear.
+
+Run 10 · Brief only
+Would Monday suit you for the trial, or if not, we could always try Wednesday? Finance hasn’t approved the budget yet, and we’re still waiting on a maintenance quote.
+Lovely, Monday it is. I’m not sure whether Finance will have approved the budget by then, but I’ll let you know as soon as I hear anything.
+
+Run 11 · Guide plus rule
+Would Monday suit you for the trial, with Wednesday as a fallback? Finance hasn’t approved the budget, and we don’t have a maintenance quote yet.
+Glad Monday works for you. I’m not sure yet whether Finance will have approved the budget by then.
+
+Run 12 · Guide plus rule
+Would Monday suit you for the trial, with Wednesday as a fallback? Finance hasn’t approved the budget yet, and we don’t have a maintenance quote.
+Glad Monday works for you. I’m not sure yet whether Finance will have approved the budget by then.
+
+Run 13 · Guide plus rule
+Would Monday suit you for the trial, with Wednesday as a fallback if needed? Finance hasn’t approved the budget yet, and we’re still without a maintenance quote.
+Glad Monday works for you. I’m not sure yet whether Finance will have approved the budget by then.
+
+Run 14 · Guide plus rule
+Would Monday suit you for the trial, with Wednesday as a fallback? Finance hasn’t approved the budget yet, and we’re still without a maintenance quote.
+Glad Monday works for you. I’m not sure yet whether Finance will have approved the budget by then.
+
+Run 15 · Guide plus rule
+Would Monday suit you for the trial, with Wednesday as a fallback? Finance hasn’t approved the budget yet, and we don’t have a maintenance quote.
+Lovely, Monday it is. I’m not sure whether Finance will have approved the budget by then.

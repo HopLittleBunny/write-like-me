@@ -10,6 +10,8 @@ const path = "/compare-writing-tools/";
 export const metadata = pageMetadata(path, "ChatGPT Writing Style vs Write Like Me and other writing tools",
   "Compare writing from connected apps with a portable profile you can use in ChatGPT and Claude. Try the same email and LinkedIn post in each tool and check tone, dates and who made the decision.");
 
+const promiseRule = "Client emails. Don’t promise a follow-up, an update or any other action unless my notes explicitly say I will do it.";
+
 const brief = `Write for me from rough notes in my voice. Use this fictional writing sample for style only.
 “I wonder how often we call a meeting to find out why nobody has time to get any work done. :) We did it again on Thursday.”
 
@@ -23,7 +25,7 @@ export default function Compare() {
     <main className="voice-guide shell">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@type": "TechArticle", headline: title,
-        url: base + path, author, dateModified: "2026-12-22", description: metadata.description,
+        url: base + path, author, dateModified: "2026-12-23", description: metadata.description,
       }).replace(/</g, "\\u003c") }} />
       <span className="kicker">Write Like Me · Tool comparison</span>
       <h1>{title}</h1>
@@ -35,6 +37,12 @@ export default function Compare() {
       <p>Now say the client accepts Monday and asks if the budget will be approved by then. You don’t know. Does the reply promise approval anyway?</p>
       <p>In our <a href="https://hoplittlebunny.github.io/#writing-test">two-turn email test with Write Like Me rc.10</a>, the first emails matched word for word. Both replies kept the approval uncertain. Try <Link href="/write-in-my-voice/#profile-test">the free Write Like Me profile</Link> if you want to reuse your style across chats. Your provider’s plan and workspace settings still apply.</p>
       <p><small>Plan details checked 22 December 2026. For a separate test of what a client might expect to pay, see <a href="#paste-examples">the $840 setup quote</a>.</small></p>
+      <h2 id="no-promises">How do I stop AI adding promises to a client email?</h2>
+      <p>“I’ll keep you posted” sounds friendly. It also gives you a job you never agreed to do. Add this line to your writing preferences if you want to make that decision yourself.</p>
+      <blockquote>{promiseRule}</blockquote>
+      <Copy value={promiseRule} />
+      <p>In our fictional email test, all 15 replies kept the budget approval uncertain. Five of five replies with the brief alone still promised an update. With a sample style guide, three of five did. When we added the line above, none of the next five did.</p>
+      <p><small>23 December 2026 · We pasted the <a href="https://github.com/sickn33/agentic-awesome-skills/blob/v23.1.0/skills/portable-writing-profile/SKILL.md">sample guide we contributed to Agentic Awesome Skills</a> into temporary ChatGPT chats without plugins. We added the rule after spotting the issue. This small exercise can’t tell you how well a plugin matches your voice. <a href={withBasePath("/email-promises.txt")}>Read the prompts and all 30 drafts</a>.</small></p>
       <h2 id="writing-style">ChatGPT Writing Style or Write Like Me?</h2>
       <p>If your best examples are in work messages and you want ChatGPT to draw on them, check whether <a href="https://developers.openai.com/training/walkthroughs/write-in-your-voice">Reference my writing style</a> is available. You can choose sources such as Gmail or Slack. Check your workplace’s sharing rules first.</p>
       <p>If you prefer to pick individual samples without connecting your inbox, try <Link href="/write-in-my-voice/#email-rewrite">one email in Write Like Me</Link>. For example, you can keep “Any chance we could…” but leave the earlier email’s dates behind. To reuse the style in Claude, <Link href="/write-in-my-voice/#profile-test">review the Markdown profile and take it with you</Link>.</p>
