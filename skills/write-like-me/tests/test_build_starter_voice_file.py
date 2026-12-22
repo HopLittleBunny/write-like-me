@@ -13,6 +13,15 @@ SPEC.loader.exec_module(MODULE)
 
 
 class StarterVoiceFileTests(unittest.TestCase):
+    def test_first_use_portable_guard(self):
+        analysis = MODULE.analyze(["Please let me know if Friday works."])
+        guide = MODULE.render_voice_file(analysis, MODULE.confidence(1, analysis["word_count"]))
+        full = MODULE.render_voice_file(analysis, ("Emerging", "Test profile."))
+        for text in (guide, full, (SCRIPT.parents[1] / "references/output-contracts.md").read_text()):
+            self.assertIn("Keep who said or did what", text)
+            self.assertIn("promises or feedback", text)
+            self.assertIn("prior conversation", text)
+
     def test_sample_boundaries_are_not_paragraph_counts(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "answers.txt"

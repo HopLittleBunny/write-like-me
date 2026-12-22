@@ -1,6 +1,6 @@
 {
   "name": "write-like-me",
-  "version": "1.0.0-rc.9+codex.20261222095700",
+  "version": "1.0.0-rc.10+codex.20261222134406",
   "description": "Turn rough notes into emails, replies and LinkedIn posts in your own voice. Learn your writing style from examples and reuse preferences you approve.",
   "author": {
     "name": "Amit Sharma",
@@ -37,8 +37,8 @@
       "Detect"
     ],
     "defaultPrompt": [
-      "Write for me from rough notes in my voice.",
-      "Rewrite like me. Keep my facts and reasoning intact.",
+      "Write for me. Turn my rough notes into one email or LinkedIn post in my voice.",
+      "Rewrite like me. Keep who said what, the dates and any conditions intact.",
       "Finish my thought. Keep my opening unchanged."
     ],
     "websiteURL": "https://hoplittlebunny.github.io/write-like-me/",

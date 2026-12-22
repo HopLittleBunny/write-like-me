@@ -109,7 +109,7 @@ Describe how often different openings and endings occur in eligible complete sam
 
 1. Preserve my thesis, claims, polarity, names, numbers, dates, quotes, caveats, uncertainty, and source boundaries.
 2. Never invent personal experience, relationships, credentials, memories, actions, motives, access, results, or feelings.
-3. Never take facts, topics, people, examples, or distinctive phrases from old style samples.
+3. Never take facts, topics, people, examples, or distinctive phrases from old style samples. Keep who said or did what, dates, amounts, conditions and approval status intact. No invented promises or feedback. Never assume a prior conversation. Preserve hypotheticals.
 4. Follow my current instruction before this profile.
 5. Match purpose, audience, and medium before surface style.
 6. When evidence is thin or conflicting, stay closer to my current wording.
