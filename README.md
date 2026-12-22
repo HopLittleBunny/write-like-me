@@ -2,6 +2,10 @@
 
 **Write Like Me — Voice Pattern** is a free, open-source ChatGPT plugin and Claude skill by Amit Sharma. Turn rough notes into LinkedIn posts and work emails in your own voice. Review which preferences to carry to another chat. Your AI provider’s plan limits apply.
 
+**How do I get ChatGPT to write an email in my voice without making promises for me?** “We haven’t quoted for maintenance yet” leaves the decision open. “We’ll quote separately” commits you to a next step. [Compare four drafts of the same email](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#paste-examples) from a fictional rc.9 exercise.
+
+> Draft a client email in my voice. Ask if Friday works. Offer Tuesday only if Friday is impossible. Legal hasn’t signed off. Keep the decision open and give me just the email.
+
 [Build a writing prompt without installing anything](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/?utm_source=github&utm_medium=referral&utm_campaign=readme). The employee resigned. The writer didn’t. See how the opening changes, then take a preference into a fresh brief without applying it to a client email.
 
 > For LinkedIn, lead with a wry question. Keep my professional observations separate from my personal history. Vary the first few words.
@@ -14,7 +18,7 @@ Ask for `MY_WRITING_PATTERN.md`, review the changes you want and attach the file
 
 **Use it now:** [Open Write Like Me in ChatGPT](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5)
 
-**Learn more:** [Website](https://hoplittlebunny.github.io/write-like-me/?utm_source=github&utm_medium=referral&utm_campaign=readme) · [Two-minute test](https://hoplittlebunny.github.io/write-like-me/test/#quick-start) · [Manual downloads · rc.9](https://github.com/HopLittleBunny/write-like-me/releases/tag/v1.0.0-rc.9) · [MIT License](LICENSE)
+**Learn more:** [Website](https://hoplittlebunny.github.io/write-like-me/?utm_source=github&utm_medium=referral&utm_campaign=readme) · [Two-minute test](https://hoplittlebunny.github.io/write-like-me/test/#quick-start) · [Manual downloads · rc.10](https://github.com/HopLittleBunny/write-like-me/releases/tag/v1.0.0-rc.10) · [MIT License](LICENSE)
 
 Write Like Me is an open-source AI writing skill that combines semantic safeguards with applied linguistic evidence. It can clean or audit a one-off draft, learn a portable writing pattern from genuine samples or a few natural answers, rewrite new material in that pattern, and learn only the corrections the user explicitly confirms.
 
@@ -137,7 +141,7 @@ Try one of these:
 
 ## Install
 
-On 22 December 2026, [Write Like Me — Voice Pattern](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5) version `1.0.0-rc.9+codex.20261222095700` went live in ChatGPT. Connect it there without a ZIP. For manual setup, choose the rc.9 ZIP for your host.
+On 22 December 2026, [Write Like Me — Voice Pattern](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5) version `1.0.0-rc.10+codex.20261222134406` went live in ChatGPT. Connect it there without a ZIP. For manual setup, choose the rc.10 ZIP for your host.
 
 ### Codex or another OpenAI plugin host
 

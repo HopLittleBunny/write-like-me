@@ -32,7 +32,7 @@ def included(path: Path, *, package: str) -> bool:
         return False
     if path.suffix in {".pyc", ".pyo", ".zip"}:
         return False
-    if path.name == ".DS_Store":
+    if path.name in {".DS_Store", "design-qa.md"}:
         return False
     if package == "claude":
         allowed_roots = {"SKILL.md", "references", "scripts"}

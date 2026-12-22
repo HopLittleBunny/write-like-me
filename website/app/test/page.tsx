@@ -21,10 +21,10 @@ const quickStart = {
 };
 
 const claudeDownload = withBasePath(
-  "/downloads/write-like-me-claude-skill-1.0.0-rc.9+codex.20261222095700.zip",
+  "/downloads/write-like-me-claude-skill-1.0.0-rc.10+codex.20261222134406.zip",
 );
 const openaiDownload = withBasePath(
-  "/downloads/write-like-me-openai-plugin-1.0.0-rc.9+codex.20261222095700.zip",
+  "/downloads/write-like-me-openai-plugin-1.0.0-rc.10+codex.20261222134406.zip",
 );
 
 export default function TesterGuide() {

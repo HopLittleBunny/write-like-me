@@ -20,20 +20,20 @@ test("exports the homepage, tester guide and both release packages", async () =>
 
   for (const page of [home, guide]) {
     for (const format of ["claude-skill", "openai-plugin"]) {
-      assert.ok(page.includes("write-like-me-" + format + "-1.0.0-rc.9+codex.20261222095700.zip"));
+      assert.ok(page.includes("write-like-me-" + format + "-1.0.0-rc.10+codex.20261222134406.zip"));
     }
   }
 
   await Promise.all([
     access(
       new URL(
-        "../out/downloads/write-like-me-claude-skill-1.0.0-rc.9+codex.20261222095700.zip",
+        "../out/downloads/write-like-me-claude-skill-1.0.0-rc.10+codex.20261222134406.zip",
         import.meta.url,
       ),
     ),
     access(
       new URL(
-        "../out/downloads/write-like-me-openai-plugin-1.0.0-rc.9+codex.20261222095700.zip",
+        "../out/downloads/write-like-me-openai-plugin-1.0.0-rc.10+codex.20261222134406.zip",
         import.meta.url,
       ),
     ),
@@ -141,5 +141,5 @@ test("the email example preserves both the request and the budget uncertainty", 
   assert.match(example, /Any chance we could move Friday’s review to Monday\?/);
   assert.match(example, /I’m not sure yet if Finance/);
   assert.match(example, /Finance hasn’t approved the budget\.”/);
-  assert.match(await read(""), /Write Like Me rc\.9 is live/);
+  assert.match(await read(""), /Write Like Me rc\.10 is live/);
 });

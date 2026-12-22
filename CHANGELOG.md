@@ -1,5 +1,9 @@
 # Write Like Me changelog
 
+## ChatGPT and manual downloads · 1.0.0-rc.10 · 22 December 2026
+
+Start with rough notes and get a first draft before setting up a profile. The portable guide now calls out who did what, what is conditional and which promises were actually made. Check dates, attribution and commitments before sending.
+
 ## ChatGPT and manual downloads · 1.0.0-rc.9 · 22 December 2026
 
 [Write Like Me in ChatGPT](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5) now describes how to turn samples and notes into emails, replies and LinkedIn posts. Requests to fix typos alone are outside the voice workflow. [Try the two-message email example](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/#email-rewrite). The manual Claude skill and OpenAI plugin now use the same rc.9 writing instructions.

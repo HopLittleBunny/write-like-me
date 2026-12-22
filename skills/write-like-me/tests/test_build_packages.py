@@ -57,6 +57,7 @@ class BuildPackagesTests(unittest.TestCase):
             self.assertFalse(any("/node_modules/" in name for name in source_names))
             self.assertFalse(any(name.endswith(".zip") for name in source_names))
             self.assertNotIn("write-like-me/SOCIAL-LAUNCH.md", source_names)
+            self.assertFalse(MODULE.included(Path("design-qa.md"), package="source"))
             manifest = MODULE.public_manifest(result)
             self.assertEqual(
                 manifest["claude"]["file"],
