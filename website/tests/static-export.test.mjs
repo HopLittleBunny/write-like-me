@@ -143,3 +143,10 @@ test("the email example preserves both the request and the budget uncertainty", 
   assert.match(example, /Finance hasn’t approved the budget\.”/);
   assert.match(await read(""), /Write Like Me rc\.10 is live/);
 });
+
+test("the free email comparison links the two-turn test separately from the setup quote", async () => {
+  const html = (await readFile(new URL("../out/compare-writing-tools/index.html", import.meta.url), "utf8")).split("</main>")[0];
+  assert.match(html, /id="free-email"/);
+  assert.match(html, /href="https:\/\/hoplittlebunny\.github\.io\/#writing-test"/);
+  assert.match(html, /id="paste-examples"/);
+});

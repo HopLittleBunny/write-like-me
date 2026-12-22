@@ -28,7 +28,13 @@ export default function Compare() {
       <span className="kicker">Write Like Me · Tool comparison</span>
       <h1>{title}</h1>
       <p>Try a client email and a LinkedIn post from the same notes. A tool that picks up your sense of humour should also know when to leave it out.</p>
-      <p><a href="#samples">Read the actual drafts</a> · <a href="#brief">Try the same brief</a></p>
+      <p><a href="#free-email">Free email options</a> · <a href="#samples">Read the actual drafts</a> · <a href="#brief">Try the same brief</a></p>
+      <h2 id="free-email">Can I draft a client email in my voice for free?</h2>
+      <p>Try this in <a href="https://openai.com/chatgpt/pricing/">ChatGPT Free</a> or <a href="https://www.anthropic.com/pricing">Claude Free</a> with an anonymised example. Both have usage limits.</p>
+      <blockquote>Use my sample for tone only. Ask whether Monday suits for a trial. Offer Wednesday only if Monday doesn’t work. Finance hasn’t approved the budget. Keep it to two sentences.</blockquote>
+      <p>Now say the client accepts Monday and asks if the budget will be approved by then. You don’t know. Does the reply promise approval anyway?</p>
+      <p>In our <a href="https://hoplittlebunny.github.io/#writing-test">two-turn email test with Write Like Me rc.10</a>, the first emails matched word for word. Both replies kept the approval uncertain. Try <Link href="/write-in-my-voice/#profile-test">the free Write Like Me profile</Link> if you want to reuse your style across chats. Your provider’s plan and workspace settings still apply.</p>
+      <p><small>Plan details checked 22 December 2026. For a separate test of what a client might expect to pay, see <a href="#paste-examples">the $840 setup quote</a>.</small></p>
       <h2 id="writing-style">ChatGPT Writing Style or Write Like Me?</h2>
       <p>If your best examples are in work messages and you want ChatGPT to draw on them, check whether <a href="https://developers.openai.com/training/walkthroughs/write-in-your-voice">Reference my writing style</a> is available. You can choose sources such as Gmail or Slack. Check your workplace’s sharing rules first.</p>
       <p>If you prefer to pick individual samples without connecting your inbox, try <Link href="/write-in-my-voice/#email-rewrite">one email in Write Like Me</Link>. For example, you can keep “Any chance we could…” but leave the earlier email’s dates behind. To reuse the style in Claude, <Link href="/write-in-my-voice/#profile-test">review the Markdown profile and take it with you</Link>.</p>
