@@ -6,8 +6,8 @@ import "../write-in-my-voice/guide.css";
 
 const title = "Which AI writing tool sounds like you?";
 const path = "/compare-writing-tools/";
-export const metadata = pageMetadata(path, "Write Like Me vs Grammarly, Humanizer and ChatGPT Projects",
-  "Compare four ways to write in your own voice. Try the same email and LinkedIn post in each tool and check tone, dates and who made the decision.");
+export const metadata = pageMetadata(path, "ChatGPT Writing Style vs Write Like Me and other writing tools",
+  "Compare writing from connected apps with a portable profile you can use in ChatGPT and Claude. Try the same email and LinkedIn post in each tool and check tone, dates and who made the decision.");
 
 const brief = `Write for me from rough notes in my voice. Use this fictional writing sample for style only.
 “I wonder how often we call a meeting to find out why nobody has time to get any work done. :) We did it again on Thursday.”
@@ -28,7 +28,10 @@ export default function Compare() {
       <h1>{title}</h1>
       <p>Try a client email and a LinkedIn post from the same notes. A tool that picks up your sense of humour should also know when to leave it out.</p>
       <p><a href="#samples">Read the actual drafts</a> · <a href="#brief">Try the same brief</a></p>
-      <h2>Which would I use?</h2>
+      <h2 id="writing-style">ChatGPT Writing Style or Write Like Me?</h2>
+      <p>If your best examples are in work messages and you want ChatGPT to draw on them, check whether <a href="https://developers.openai.com/training/walkthroughs/write-in-your-voice">Reference my writing style</a> is available. You can choose sources such as Gmail or Slack. Check your workplace’s sharing rules first.</p>
+      <p>If you prefer to pick individual samples without connecting your inbox, try <Link href="/write-in-my-voice/#email-rewrite">one email in Write Like Me</Link>. For example, you can keep “Any chance we could…” but leave the earlier email’s dates behind. To reuse the style in Claude, <Link href="/write-in-my-voice/#profile-test">review the Markdown profile and take it with you</Link>.</p>
+      <h2>Which other tools fit the job?</h2>
       <p><strong>For one client or team, try <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt">ChatGPT Projects</a>.</strong> Keep the house style, background files and examples in the project. That’s often enough if all your drafting happens there.</p>
       <p><strong>For edits as you work, try <a href="https://support.grammarly.com/hc/en-us/articles/23153676821773-View-and-customize-your-voice-profile">Grammarly</a>.</strong> Its voice profile evolves as you write. Where available, you can apply it to selected text. Check your plan and editor first.</p>
       <p><strong>For an existing draft full of stock phrases, try <a href="https://github.com/blader/humanizer">Humanizer</a>.</strong> This open-source skill looks for recurring AI writing patterns. Start here when you already have the argument and want a cleaner edit.</p>

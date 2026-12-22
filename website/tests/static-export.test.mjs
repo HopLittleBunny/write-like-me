@@ -20,20 +20,20 @@ test("exports the homepage, tester guide and both release packages", async () =>
 
   for (const page of [home, guide]) {
     for (const format of ["claude-skill", "openai-plugin"]) {
-      assert.ok(page.includes("write-like-me-" + format + "-1.0.0-rc.8+codex.20261217010300.zip"));
+      assert.ok(page.includes("write-like-me-" + format + "-1.0.0-rc.9+codex.20261222095700.zip"));
     }
   }
 
   await Promise.all([
     access(
       new URL(
-        "../out/downloads/write-like-me-claude-skill-1.0.0-rc.8+codex.20261217010300.zip",
+        "../out/downloads/write-like-me-claude-skill-1.0.0-rc.9+codex.20261222095700.zip",
         import.meta.url,
       ),
     ),
     access(
       new URL(
-        "../out/downloads/write-like-me-openai-plugin-1.0.0-rc.8+codex.20261217010300.zip",
+        "../out/downloads/write-like-me-openai-plugin-1.0.0-rc.9+codex.20261222095700.zip",
         import.meta.url,
       ),
     ),

@@ -36,10 +36,10 @@ const product = {
 };
 
 const claudeDownload = withBasePath(
-  "/downloads/write-like-me-claude-skill-1.0.0-rc.8+codex.20261217010300.zip",
+  "/downloads/write-like-me-claude-skill-1.0.0-rc.9+codex.20261222095700.zip",
 );
 const openaiDownload = withBasePath(
-  "/downloads/write-like-me-openai-plugin-1.0.0-rc.8+codex.20261217010300.zip",
+  "/downloads/write-like-me-openai-plugin-1.0.0-rc.9+codex.20261222095700.zip",
 );
 export default function Home() {
   return (
@@ -142,7 +142,7 @@ export default function Home() {
               <p>
                 Using ChatGPT? <Link href="/test/#quick-start" style={{textDecoration: "underline"}}>Try the official plugin with a sample email.</Link>{" "}
                 Write Like Me rc.9 is live in <a href={product.mainEntity.sameAs} style={{textDecoration: "underline"}}>ChatGPT</a>. You can connect it there without downloading anything.
-                For manual setup, keep the rc.8 ZIP intact. Claude and ChatGPT Skills use the Agent Skill package. Codex uses the OpenAI plugin package.
+                For manual setup, keep the rc.9 ZIP intact. Claude and ChatGPT Skills use the Agent Skill package. Codex uses the OpenAI plugin package.
               </p>
             </div>
             <div className="download-grid">
@@ -163,7 +163,7 @@ export default function Home() {
                 >
                   Download Claude Skill <span aria-hidden="true">↓</span>
                 </a>
-                <small>ZIP · v1.0.0-rc.8</small>
+                <small>ZIP · v1.0.0-rc.9</small>
               </article>
               <article className="download-card">
                 <div className="platform-mark openai-mark">O</div>
@@ -182,7 +182,7 @@ export default function Home() {
                 >
                   Download Agent Skill <span aria-hidden="true">↓</span>
                 </a>
-                <small>ZIP · v1.0.0-rc.8</small>
+                <small>ZIP · v1.0.0-rc.9</small>
               </article>
               <article className="download-card">
                 <div className="platform-mark codex-mark">X</div>
@@ -201,7 +201,7 @@ export default function Home() {
                 >
                   Download OpenAI Plugin <span aria-hidden="true">↓</span>
                 </a>
-                <small>ZIP · v1.0.0-rc.8</small>
+                <small>ZIP · v1.0.0-rc.9</small>
               </article>
             </div>
             <div className="guide-callout">

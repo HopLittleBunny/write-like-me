@@ -1,7 +1,7 @@
 {
   "name": "write-like-me",
-  "version": "1.0.0-rc.8+codex.20261217010300",
-  "description": "Write, rewrite, or reply in the user's evidence-backed voice while preserving meaning, authorial decisions, and language variety.",
+  "version": "1.0.0-rc.9+codex.20261222095700",
+  "description": "Turn rough notes into emails, replies and LinkedIn posts in your own voice. Learn your writing style from examples and reuse preferences you approve.",
   "author": {
     "name": "Amit Sharma",
     "url": "https://github.com/HopLittleBunny"
@@ -10,19 +10,25 @@
   "repository": "https://github.com/HopLittleBunny/write-like-me",
   "license": "MIT",
   "keywords": [
-    "writing",
-    "voice",
+    "writing-style",
+    "own-voice",
+    "writing-assistant",
+    "email",
+    "replies",
+    "linkedin",
+    "social-posts",
+    "rewrite",
     "editing",
-    "humanize",
-    "linguistics",
-    "semantic-preservation",
-    "ai-slop"
+    "writing-samples",
+    "writing-profile",
+    "tone-of-voice",
+    "markdown"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Write Like Me — Voice Pattern",
-    "shortDescription": "Write in your own voice",
-    "longDescription": "Start with rough notes, a draft or an unfinished thought. Keep your facts and meaning, learn from one English sample or two quick questions, and reuse confirmed preferences with a portable writing profile.",
+    "shortDescription": "Use your own writing style",
+    "longDescription": "Turn rough notes into work emails and LinkedIn posts in your own voice. Rewrite a draft or finish a thought while keeping your facts, point of view and tone. Start with one English sample or two short questions. Review your writing preferences and save the ones you approve in a Markdown file. Attach it yourself to reuse your style in another chat. Personal writing profiles currently support English.",
     "developerName": "Amit Sharma",
     "category": "Communication",
     "capabilities": [

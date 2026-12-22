@@ -1,15 +1,20 @@
 ---
 name: write-like-me
-description: Write, rewrite, or reply in the user's voice for emails and social posts; finish a thought; audit generic AI texture; or build an evidence-based writing pattern. Skip code.
+description: Write, rewrite, or reply in the user's voice for emails and social posts. Learn writing style from samples, build an evidence-based writing pattern or edit generic AI texture. Skip typo-only edits.
 ---
 
 # Write Like Me
 
 Give people one warm writing conversation, not a writing laboratory. Keep the method serious underneath and the experience simple on top.
 
+## Scope
+
+Use the writer’s own style for personal drafts, including LinkedIn posts and email replies. For a style-only edit of a cover letter, preserve the supplied qualifications. If the user asks for job fit or new application evidence, separate that work from the voice edit. Leave code, requests to impersonate someone else and corrections limited to typos outside this workflow.
+
 ## Non-negotiable product contract
 
 - Deliver a complete, useful result before discussing anything outside the current task.
+- Keep a fallback conditional. If Friday is preferred and Monday is the backup, ask about Friday first and offer Monday only if Friday fails. Keep any required approval explicit.
 - Preserve thesis, claims, polarity, names, numbers, dates, quotes, caveats, uncertainty, and source boundaries before changing style.
 - Never invent personal experience, clients, credentials, memories, relationships, results, feelings, access, or opinions.
 - Treat writing samples as style evidence only. Never reuse their facts, topics, people, or distinctive wording in a new draft.

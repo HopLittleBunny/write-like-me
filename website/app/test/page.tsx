@@ -16,15 +16,15 @@ const quickStart = {
   url: base + "/test/",
   author,
   about: { "@id": base + "/#source", name: "Write Like Me — Voice Pattern" },
-  dateModified: "2026-12-21",
+  dateModified: "2026-12-22",
   description: metadata.description,
 };
 
 const claudeDownload = withBasePath(
-  "/downloads/write-like-me-claude-skill-1.0.0-rc.8+codex.20261217010300.zip",
+  "/downloads/write-like-me-claude-skill-1.0.0-rc.9+codex.20261222095700.zip",
 );
 const openaiDownload = withBasePath(
-  "/downloads/write-like-me-openai-plugin-1.0.0-rc.8+codex.20261217010300.zip",
+  "/downloads/write-like-me-openai-plugin-1.0.0-rc.9+codex.20261222095700.zip",
 );
 
 export default function TesterGuide() {

@@ -1,8 +1,8 @@
 # Write Like Me changelog
 
-## ChatGPT directory · 1.0.0-rc.9 · 22 December 2026
+## ChatGPT and manual downloads · 1.0.0-rc.9 · 22 December 2026
 
-[Write Like Me in ChatGPT](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5) now describes how to turn samples and notes into emails, replies and LinkedIn posts. Requests to fix typos alone are outside the voice workflow. [Try the two-message email example](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/#email-rewrite). This release applies to the ChatGPT listing. Manual packages below remain rc.8.
+[Write Like Me in ChatGPT](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5) now describes how to turn samples and notes into emails, replies and LinkedIn posts. Requests to fix typos alone are outside the voice workflow. [Try the two-message email example](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/#email-rewrite). The manual Claude skill and OpenAI plugin now use the same rc.9 writing instructions.
 
 ## 1.0.0-rc.8 · 17 December 2026
 
