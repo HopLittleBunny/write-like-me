@@ -90,6 +90,7 @@ export default function TesterGuide() {
                   <Copy value={sample} />
                 </div>
                 <p><strong>Check the result.</strong> It should ask about Friday, keep Monday open and leave Thursday out. Thursday belonged to the sample.</p>
+                <p><a href="https://hoplittlebunny.github.io/#writing-test">Try a client email and a follow-up.</a> Can you keep the same voice when the client asks for a promise you can’t make?</p>
                 <p><strong>Can’t find the plugin?</strong> In ChatGPT’s Plugins directory, search for “Write Like Me” and check the developer name. If access is unavailable, try the prompt in a blank chat. That tests the brief alone. <Link href="/write-in-my-voice/#portable-profile">Try a reusable writing profile.</Link></p>
               </section>
 

@@ -65,8 +65,8 @@ export default function Home() {
                 <div className="step-icon">M</div>
                 <h3>Keep your meaning</h3>
                 <p>
-                  Keep the facts, names and numbers you supplied. A possibility
-                  should still sound like a possibility.
+                  A tentative date should still sound tentative.{" "}
+                  <a href="https://hoplittlebunny.github.io/#writing-test" style={{textDecoration: "underline"}}>Try a client email exchange.</a>
                 </p>
               </article>
               <article className="step-card featured">
