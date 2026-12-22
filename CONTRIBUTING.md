@@ -2,6 +2,8 @@
 
 Thank you for helping make Write Like Me more accurate, useful, and honest.
 
+For a first test, use [Whose story is it?](website/public/whose-story.md) to check whether a draft keeps a quote or an imagined situation separate from the writer’s own life. Share only invented examples in public issues.
+
 ## Ground rules
 
 - Preserve meaning before optimising style.

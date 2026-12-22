@@ -71,7 +71,7 @@ export default function Guide() {
       <h2 id="point-of-view">How do I stop AI turning an example into my experience?</h2>
       <p>“When I resigned, my employer offered me a pay rise” changes who the story happened to. An opening like this keeps the observation intact.</p>
       <blockquote>I wonder if the most important document to carry into a salary negotiation is a resignation letter.</blockquote>
-      <p>Check who each “I” refers to. <a href="https://hoplittlebunny.github.io/#writing-review">Try a fresh topic and see if the AI invents a job you never held.</a> <Link href="/#examples">Compare the wry, direct and warm versions.</Link></p>
+      <p><a download href={withBasePath("/whose-story.md")}>Download the speaker worksheet</a> to separate your experiences from quotes and imagined examples. <a href="https://hoplittlebunny.github.io/#writing-review">Try a fresh topic and see if the AI invents a job you never held.</a> <Link href="/#examples">Compare the wry, direct and warm versions.</Link></p>
       <p><strong>Try the employee’s voice.</strong> “Imagine what goes through an employee’s mind. ‘All I’ve done since yesterday is resign and suddenly I’m indispensable!’” The first person now belongs to the employee.</p>
       <h2>What should the next draft remember?</h2>
       <p>Suppose you like the question, but every post now starts with “I wonder”. Tell Write Like Me which part to keep. Review the suggested rule before saving it. Try this example in a fresh chat to see what carries over.</p>
