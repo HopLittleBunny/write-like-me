@@ -59,7 +59,7 @@ export default function Opening({ download }: { download: string }) {
   const [title, prompt] = sample
     ? [
         `Try a ${examples[voice][0].toLowerCase()} opening`,
-        `Use this line for tone only: “${examples[voice][1]}” Write just two lines for LinkedIn on why we promote our best problem solver, then ask them to delegate. No personal story or pay references.`,
+        `Use this line for tone only: “${examples[voice][1]}” My notes: We promote our best problem solver, then ask them to delegate. Write two lines for LinkedIn. Use only facts from my notes. Don’t add numbers, timeframes, events or personal experience.`,
       ]
     : starters[mode];
   const ref = useRef<HTMLDialogElement>(null);
@@ -187,7 +187,7 @@ export default function Opening({ download }: { download: string }) {
         </form>
         <h2 id="starter">{title}</h2>
         {sample
-          ? "Copy the example, open ChatGPT, then paste and send."
+          ? "Copy the example. Open ChatGPT and choose “Try in chat”. Paste after the starter and send."
           : "Copy this starter into Write Like Me and add your text."}
         <p>{prompt}</p>
         <Copy key={mode} value={prompt} />
