@@ -200,6 +200,16 @@
   text-decoration: double underline #e32818 0.05em;
   text-underline-offset: 0.24em;
 }
+.toneActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: auto;
+  font: 600 16px Arial;
+}
+.toneActions button {
+  min-height: 44px;
+}
 .inkCopy {
   font: 600 16px Arial;
   margin: auto 0 0 auto;
@@ -260,6 +270,16 @@
 }
 .promptBox .launch {
   float: right;
+}
+@media (max-width: 480px) {
+  .promptBox {
+    padding: 18px;
+  }
+  .promptBox p {
+    font-size: 18px;
+    margin: 12px 0;
+    padding: 12px;
+  }
 }
 @media (max-width: 850px) {
   .mast {

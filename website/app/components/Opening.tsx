@@ -55,6 +55,13 @@ export function Copy({ value }: { value: string }) {
 export default function Opening({ download }: { download: string }) {
   const [voice, setVoice] = useState(0),
     [mode, setMode] = useState(0);
+  const sample = mode === starters.length;
+  const [title, prompt] = sample
+    ? [
+        `Try a ${examples[voice][0].toLowerCase()} opening`,
+        `Use this line for tone only: “${examples[voice][1]}” Write just two lines for LinkedIn on why we promote our best problem solver, then ask them to delegate. No personal story or pay references.`,
+      ]
+    : starters[mode];
   const ref = useRef<HTMLDialogElement>(null);
   return (
     <div className="ink">
@@ -137,7 +144,18 @@ export default function Opening({ download }: { download: string }) {
               examples[voice][1]
             )}
           </p>
-          <Copy key={voice} value={examples[voice][1]} />
+          <div className="toneActions">
+            <button
+              aria-haspopup="dialog"
+              onClick={() => {
+                setMode(starters.length);
+                ref.current?.showModal();
+              }}
+            >
+              Try this tone →
+            </button>
+            <Copy key={voice} value={examples[voice][1]} />
+          </div>
         </section>
         <div className="start">
           <a className="launch" href={chat}>
@@ -167,9 +185,12 @@ export default function Opening({ download }: { download: string }) {
         <form method="dialog">
           <button aria-label="Close">×</button>
         </form>
-        <h2 id="starter">{starters[mode][0]}</h2>Copy this starter into Write
-        Like Me and add your text.<p>{starters[mode][1]}</p>
-        <Copy key={mode} value={starters[mode][1]} />
+        <h2 id="starter">{title}</h2>
+        {sample
+          ? "Copy the example, open ChatGPT, then paste and send."
+          : "Copy this starter into Write Like Me and add your text."}
+        <p>{prompt}</p>
+        <Copy key={mode} value={prompt} />
         <a className="launch" href={chat}>
           Open in ChatGPT ↗
         </a>
