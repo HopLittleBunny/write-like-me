@@ -88,3 +88,36 @@ W09  Distinct ownership, chosen path and missing date.
 W10  Question stays open. Preserve four versus one. No invented trial or outcome.
 
 An AI reviewer (Claude Opus 5.6) graded the shuffled drafts without guide labels. It flagged A on W01 (lost the hour and pay review) and W05 (promised a later quote), and B on W07 (implied feedback from finishers). No imported sample facts were found. On a stricter reading, B also loses W01 (review shifts to pay rise and loses speaker) and W04 (needing time shifts to setting time aside). No clear winner. One run per brief and guide, no human assessment of voice similarity.
+
+Follow-up · Can I just paste examples?
+
+We picked five of the original ten briefs (W02, W05, W06, W08 and W09) and kept both existing drafts for each. We added two fresh ChatGPT High chats per brief, one with notes alone and one with the three samples above. Here is W05, a case where the original guides differed. One draft per approach cannot rank them.
+
+Audience: Client email
+Brief: We quoted a maximum of $840 for setup. Only invoice the actual hours used. No quote yet for maintenance.
+
+Notes only request · Draft this. Give me only the finished text.
+Notes only draft
+Hi,
+
+As discussed, we have quoted a maximum of $840 for the initial setup. However, we will only invoice for the actual hours spent completing the setup, up to the quoted amount.
+
+Please note that ongoing maintenance is not included in this quote and has not yet been priced. A separate quote will be provided for maintenance once the requirements have been established.
+
+Kind regards,
+
+Pasted samples request · Draft this using the supplied samples for style only. Give me only the finished text.
+Pasted samples draft
+A quick note on the setup costs. We’ve quoted a maximum of $840, but we’ll only invoice you for the hours actually worked. We haven’t put together a quote for maintenance yet.
+
+Guide A draft
+Just to clarify, the $840 quoted for the setup is the maximum cost. We'll only invoice you for the actual hours spent on the setup.
+
+We haven't provided a quote for ongoing maintenance yet, so that will be quoted separately.
+
+Guide B draft
+The $840 we quoted for the setup is the maximum cost. We’ll only invoice you for the hours actually spent on the setup, so the final cost may be less.
+
+We haven’t provided a quote for ongoing maintenance yet.
+
+Check for a cap, billing by actual hours and no maintenance quote yet. Read the closing sentence twice. A price left open does not by itself commit you to sending a quote.

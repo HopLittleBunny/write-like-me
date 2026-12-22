@@ -49,6 +49,10 @@ export default function Compare() {
       <p><strong>My check before sending</strong> · Underline any promise or claim about someone else. Can you point to it in your notes?</p>
       <p><a href={withBasePath("/writing-guide-test.txt")}>Try both guides with the ten briefs and answer key</a></p>
       <p><small>Maker’s test, 22 December 2026. I used ChatGPT High with the same three samples and supplied rc.9 instructions manually for one guide. Each fresh chat got just one guide and one task. Claude Opus 5.6 reviewed the drafts with labels hidden. This small test leaves voice similarity and installed plugin behaviour open.</small></p>
+      <h2 id="paste-examples">Do I need a writing profile or can I just paste examples?</h2>
+      <p>For one email, try pasting a few examples with your notes. A reusable guide saves you copying those emails into every new chat.</p>
+      <p>In a follow-up test, a client needed to know that setup was capped at $840 and maintenance had no quote yet. Pasting examples and using the Write Like Me guide both kept that distinction. The plain guide added “so that will be quoted separately”. Would you want to make that promise?</p>
+      <p><small>One fictional email, four drafts. <a href={withBasePath("/writing-guide-test.txt")}>Read all four versions and try the exercise</a>. This checks what the email commits you to. Only you can judge which sounds like you.</small></p>
       <h2 id="samples">One brief, two sample outputs</h2>
       <p>Would the client know what Friday was for? Would you say “morning” twice in one sentence? Those were the edits I’d make after trying this brief on 22 December 2026.</p>
       <p><small>One run each at Medium. Plain ChatGPT used an unpersonalised temporary chat (Latest), where plugins were unavailable. Write Like Me rc.8 used a fresh standard chat (6.3 Astra). Asking it to ignore prior context can’t guarantee the same conditions. These samples show what happened once.</small></p>
