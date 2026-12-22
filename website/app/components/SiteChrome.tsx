@@ -64,7 +64,9 @@ export function SiteFooter() {
             <span className="brand-mark" aria-hidden="true">
               W
             </span>
-            <span>Write Like Me by HopLittleBunny</span>
+            <span>
+              Write Like Me by <a href="https://hoplittlebunny.github.io/">HopLittleBunny</a>
+            </span>
           </div>
           <p>Keep the meaning. Keep the facts. Sound more like yourself.</p>
         </div>

@@ -812,6 +812,11 @@ code {
   align-items: start;
 }
 
+.footer-brand a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .footer-brand .brand-mark {
   background: var(--paper);
   color: var(--ink);
