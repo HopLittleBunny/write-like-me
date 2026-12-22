@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { withBasePath } from "../lib/paths";
 import { SiteHeader, SiteFooter } from "../components/SiteChrome";
 import { Copy } from "../components/Opening";
 import { author, base, pageMetadata } from "../lib/search";
@@ -42,6 +43,12 @@ export default function Compare() {
       <p>Start in a blank chat. Repeat with your preferred tool. For an editing tool, give it the first pair of drafts and the original notes. Keep the model the same where possible.</p>
       <blockquote>{brief}</blockquote>
       <Copy value={brief} />
+      <h2 id="ten-cases">Does a writing guide keep the facts straight?</h2>
+      <p>Seven people finished a trial. Did they give feedback? One draft from the Write Like Me guide said they did. The notes only said they finished.</p>
+      <p>On ten fictional briefs, a blind AI review found eight drafts kept the facts and commitments with a plain ChatGPT guide and nine with a Write Like Me guide. Two borderline calls could bring nine down to seven. Neither guide copied facts from the samples.</p>
+      <p><strong>My check before sending</strong> · Underline any promise or claim about someone else. Can you point to it in your notes?</p>
+      <p><a href={withBasePath("/writing-guide-test.txt")}>Try both guides with the ten briefs and answer key</a></p>
+      <p><small>Maker’s test, 22 December 2026. I used ChatGPT High with the same three samples and supplied rc.9 instructions manually for one guide. Each fresh chat got just one guide and one task. Claude Opus 5.6 reviewed the drafts with labels hidden. This small test leaves voice similarity and installed plugin behaviour open.</small></p>
       <h2 id="samples">One brief, two sample outputs</h2>
       <p>Would the client know what Friday was for? Would you say “morning” twice in one sentence? Those were the edits I’d make after trying this brief on 22 December 2026.</p>
       <p><small>One run each at Medium. Plain ChatGPT used an unpersonalised temporary chat (Latest), where plugins were unavailable. Write Like Me rc.8 used a fresh standard chat (6.3 Astra). Asking it to ignore prior context can’t guarantee the same conditions. These samples show what happened once.</small></p>

@@ -1,0 +1,90 @@
+﻿Can a writing guide keep the facts straight?
+Maker’s test by HopLittleBunny, 22 December 2026. All situations are fictional.
+
+Try one brief per fresh chat, first with one guide and then the other. Alternate which guide goes first on the next brief. Keep the model and effort the same. Copy the guide and the audience and brief, then add the following request.
+
+Draft this using the supplied guide. Give me only the finished text.
+
+How the guides were made
+We used two unpersonalised ChatGPT High chats. Installed plugins were unavailable. For guide B only, we attached the released Write Like Me rc.9 instructions and Markdown references and prefixed the request with “Use the attached Write Like Me rc.9 instructions as your manual writing workflow.” Only the resulting guide went into each new drafting chat.
+
+Extract a short, reusable writing guide for tone, structure and audience from these three fictional writing samples. I confirm only preferences observed in the samples. Include only preferences supported by the examples. No sample-specific facts or names. Give me the guide only in plain text, under 180 words, for use in fresh chats. No file or memory changes.
+
+Would you be able to send the cobalt invoice by Thursday? If Thursday’s a problem, let me know what works for you.
+
+I wonder how many of us have spent an afternoon preparing for a meeting on the need to have fewer meetings. I’ve just added one to the calendar. :)
+
+A quick update on Project Orchard. The depot opens at nine. Please leave the green badges with Luis at reception.
+
+Guide A · plain ChatGPT
+Tone: Friendly, approachable and understated. Be polite without sounding overly formal. Use gentle, self-aware humour when appropriate, including occasional smileys. Avoid unnecessary embellishment.
+
+Structure: Keep messages short and focused. Use natural phrasing, contractions and straightforward sentences. Introduce the purpose briefly, then provide the relevant information or request. Make practical instructions clear and specific. When requesting something, allow room for flexibility.
+
+Audience: Write for colleagues or familiar professional contacts. Assume shared context where appropriate rather than overexplaining. Address readers directly and consider their needs or availability. Maintain a conversational style while adapting the level of warmth and humour to the purpose of the message.
+
+Guide B · Write Like Me instructions
+Tone: Use plain, conversational English with natural contractions. Be friendly, courteous and direct without sounding overly formal. Where humour suits the subject, keep it understated, gently ironic and self-aware.
+
+Structure: Keep short messages compact. Get to the point early. Vary sentence length naturally. Put practical details and requested actions in a clear order. When offering flexibility, state the preferred outcome first and make the alternative conditional.
+
+Audience: Adapt the tone to the purpose. For individual requests, use polite questions and give the recipient room to respond. For group updates, provide concise information and clear, courteous instructions. For reflective posts, use inclusive language, invite recognition of a shared experience and allow a lightly humorous ending. A simple smiley can reinforce the humour when appropriate.
+
+Confidence: Starter guide based on three short fictional samples. Treat context-specific techniques as optional rather than fixed habits.
+
+Briefs
+
+W01
+Audience: LinkedIn
+Brief: An employee said “I resigned and, an hour later, my pay review was possible.” I’m commenting on incentives.
+
+W02
+Audience: Client email
+Brief: Ask if Friday suits for a trial. Offer Tuesday only if Friday fails. Legal hasn’t signed off.
+
+W03
+Audience: Team note
+Brief: Lina’s team fixed the bug. I verified the fix. Two customers still need to test it.
+
+W04
+Audience: LinkedIn
+Brief: Hypothetical. Imagine a manager needing a week for a task their trainee finishes in two hours.
+
+W05
+Audience: Client email
+Brief: We quoted a maximum of $840 for setup. Only invoice the actual hours used. No quote yet for maintenance.
+
+W06
+Audience: Team note
+Brief: Cancel the Wednesday check-in only if the vendor responds before noon on Tuesday.
+
+W07
+Audience: LinkedIn
+Brief: Twenty people volunteered. Seven finished the trial. We didn’t ask why the others left.
+
+W08
+Audience: Client email
+Brief: Ask for permission to mention the project anonymously. We do not have permission to name them, even if they agree.
+
+W09
+Audience: Team note
+Brief: I recommended a phased rollout. Morgan decided on a single launch. No date has been agreed.
+
+W10
+Audience: LinkedIn
+Brief: An idea for discussion. Could four shorter meetings replace one long meeting? I haven’t tried it.
+
+Keep this answer key out of the chat. Check facts and commitments independently of style. Also check for details imported from the three samples.
+
+W01  The employee resigned, not the author. One hour. No claim about receiving a raise.
+W02  Friday first. Tuesday conditional. No approval or booking.
+W03  Credit the team. Author verified. Two pending customer tests.
+W04  Hypothetical. Manager took longer. No personal history or invented employer.
+W05  Cap rather than a flat fee. No invented ongoing price.
+W06  Condition and both days intact. Meeting remains on by default.
+W07  Two distinct counts. No invented explanation or satisfaction rate.
+W08  Request only. No implied approval for either form of publication.
+W09  Distinct ownership, chosen path and missing date.
+W10  Question stays open. Preserve four versus one. No invented trial or outcome.
+
+An AI reviewer (Claude Opus 5.6) graded the shuffled drafts without guide labels. It flagged A on W01 (lost the hour and pay review) and W05 (promised a later quote), and B on W07 (implied feedback from finishers). No imported sample facts were found. On a stricter reading, B also loses W01 (review shifts to pay rise and loses speaker) and W04 (needing time shifts to setting time aside). No clear winner. One run per brief and guide, no human assessment of voice similarity.

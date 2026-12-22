@@ -43,6 +43,7 @@ export default function Guide() {
       <p>Give ChatGPT a sample of how you write and a separate note about what happened. Tell it who will read the draft. A sentence you like in a LinkedIn post might sound odd in an email to your manager.</p>
       <p><a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Write Like Me — Voice Pattern</a> is a free, open-source ChatGPT plugin by Amit Sharma. You can also use it in Claude. There’s no separate subscription. Your provider’s access and plan limits apply.</p>
       <p><a href="#profile-test">See what changed with the same file in ChatGPT and Claude</a></p>
+      <p><Link href="/compare-writing-tools/#ten-cases">Compare two writing guides on ten everyday tasks</Link></p>
       <p><a href="#email-rewrite">See a client email and the reply</a></p>
       <VoicePrompt />
       <section aria-labelledby="email-rewrite">
