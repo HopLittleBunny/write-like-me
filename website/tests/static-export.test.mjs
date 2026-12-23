@@ -119,6 +119,9 @@ test("readers can reproduce the profile test and see the controls without JavaSc
   const raw = await readFile(new URL("../out/write-in-my-voice/index.html", import.meta.url), "utf8");
   const html = raw.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
   assert.ok(html.includes('id="profile-test"'));
+  assert.ok(html.includes('id="approved-edits"'));
+  assert.ok(html.includes("Keep the greeting") && html.includes("only for client emails"));
+  assert.ok(html.includes("compare-writing-tools/#no-promises"));
   assert.ok(html.includes("Monday is a fallback"));
   assert.ok(html.includes("installed skill"));
   assert.ok(html.includes("Do not invoke any installed skills or tools."));

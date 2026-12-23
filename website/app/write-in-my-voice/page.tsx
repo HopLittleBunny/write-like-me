@@ -27,7 +27,7 @@ const article = {
   headline: "How do I get ChatGPT to write in my own voice?",
   url: base + "/write-in-my-voice/",
   author,
-  dateModified: "2026-12-22",
+  dateModified: "2026-12-23",
   image: base + "/writing-example.jpg",
   description: metadata.description,
   about: { "@type": "SoftwareSourceCode", "@id": base + "/#source", name: "Write Like Me", codeRepository: repository },
@@ -44,7 +44,7 @@ export default function Guide() {
       <p><a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Write Like Me — Voice Pattern</a> is a free, open-source ChatGPT plugin by Amit Sharma. You can also use it in Claude. There’s no separate subscription. Your provider’s access and plan limits apply.</p>
       <p><a href="#profile-test">See what changed with the same file in ChatGPT and Claude</a></p>
       <p><Link href="/compare-writing-tools/#ten-cases">Compare two writing guides on ten everyday tasks</Link></p>
-      <p><a href="#email-rewrite">See a client email and the reply</a></p>
+      <p><a href="#email-rewrite">See a client email and the reply</a> · <a href="#approved-edits">Choose which edits to keep</a></p>
       <VoicePrompt />
       <section aria-labelledby="email-rewrite">
         <h2 id="email-rewrite">How do I rewrite an email in my voice without changing the facts?</h2>
@@ -86,6 +86,14 @@ export default function Guide() {
       <p>Keep one personal style guide and attach it in both apps. You can do this without connecting your inbox. For an email, a useful rule might be “Ask for the change in the first line, then give the reason. Leave the smiley for friends.”</p>
       <p>To make the guide, give <a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Write Like Me by HopLittleBunny</a> a few anonymised emails you wrote. Ask “Which habits show up across these emails? Show me the examples before you add anything to my guide.”</p>
       <p>Choose the rules you agree with and ask for <code>MY_WRITING_PATTERN.md</code>. Read it as plain text, remove private details and attach it in each chat. Changes won’t sync automatically. Try a <a download href={withBasePath("/writing-profile-example.md")}>fictional writing profile</a> first.</p>
+      <h2 id="approved-edits">How can I teach AI which edits to keep?</h2>
+      <p>Imagine you often end client emails with “I’ll keep you posted.” You like the warmth, but this time you have no update to offer. Which part should carry over to the next email?</p>
+      <p><strong>Draft</strong> · “Glad Monday works for you. I’m not sure whether Finance will have approved the budget by then, but I’ll keep you posted.”</p>
+      <p><strong>Your correction</strong> · “Keep the greeting. Drop the promise. Remember this only for client emails. Don’t offer an update unless my notes say I will.”</p>
+      <p>Check that the rule in <code>MY_WRITING_PATTERN.md</code> applies to client emails. Leave out Monday, Finance and the recipient. Attach the file in a new chat and try another brief.</p>
+      <p><strong>New brief</strong> · “Lee can meet on Friday. The venue is undecided.”</p>
+      <blockquote>Glad Friday works for you, Lee. We haven’t settled on a venue yet.</blockquote>
+      <p><small>This is a fictional illustration. In a separate <Link href="/compare-writing-tools/#no-promises">test of 15 replies</Link>, we checked what changed when we added an explicit rule to a sample guide.</small></p>
       <h2 id="profile-test">What changed when I attached the file?</h2>
       <p>Both ChatGPT and Claude opened with the employee’s story without the file. With it, both led with a wry question. Claude asked “Why does a pay rise so often need a resignation letter as its supporting document?”</p>
       <p><strong>One edit I’d still make.</strong> ChatGPT asked “Would Friday work for the trial, or would Monday be better?” Monday was the fallback. I’d say “Would Friday work for the trial? If it doesn’t, we could try Monday, subject to your approval.”</p>
