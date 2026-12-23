@@ -1,0 +1,41 @@
+name: Share a fictional email comparison
+description: Report a Write Like Me test, including ties, failures or an inconclusive result.
+title: "[Test] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Editor worksheet](https://hoplittlebunny.github.io/exercises/writing-blind.txt) · You can keep the results private. This form creates a **public issue**. Use only invented text. Leave out names, contact details, documents, screenshots and chat links. Use private security reporting for vulnerabilities.
+  - type: input
+    id: setup
+    attributes:
+      label: What did you test?
+      description: Date, model, plugin version if known, settings and order. Note any uncertainty about activation.
+    validations:
+      required: true
+  - type: textarea
+    id: case-details
+    attributes:
+      label: Fictional case and expected answer
+      description: Summarise the brief, voice habit and limits on commitments you chose before seeing the replies.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened?
+      description: Include any added promises, corrections, ties or missed steps. State which output used the plugin and whether the comparison was blind or a single run.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Optional scores and limitations
+      description: Give six marks per reader per output in worksheet order. Note disagreements, critical errors, incomplete runs, time taken and any affiliation.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public sharing
+      options:
+        - label: I used fictional details only and understand that this report will be public.
+          required: true
