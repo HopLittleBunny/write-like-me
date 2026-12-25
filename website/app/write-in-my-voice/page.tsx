@@ -63,7 +63,7 @@ export default function Guide() {
           <blockquote>{correction}</blockquote><Copy value={correction} />
           <p>It kept the question and changed the last sentence to “Finance hasn’t approved the budget.”</p>
         </details>
-        <p><small>One fictional exchange in Write Like Me rc.9 on ChatGPT 6.3 Astra Medium, 22 December 2026. The first two replies are shown as returned. Use the ChatGPT listing to repeat this test. The current plugin and manual downloads use rc.10.</small></p>
+        <p><small>One fictional exchange in Write Like Me rc.9 on ChatGPT 6.3 Astra Medium, 22 December 2026. The first two replies are shown as returned. Use the ChatGPT listing to repeat this test. ChatGPT and the manual downloads now use rc.12.</small></p>
       </section>
       <h2 id="style">Can AI learn my writing style without inventing personal stories?</h2>
       <p>Separate the sentences that show your tone from the facts the draft can use. Ask the model to copy one habit, such as opening with a question. Check who did what before you share it.</p>

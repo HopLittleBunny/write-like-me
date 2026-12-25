@@ -1,5 +1,9 @@
 # Write Like Me changelog
 
+## 25 December 2026 · Write Like Me 1.0.0-rc.12
+
+Try a client email before sharing any writing samples. The example keeps Friday delivery conditional on Tuesday approval. Bring your own rough notes next and optionally share a redacted sample for tone.
+
 ## ChatGPT and manual downloads · 1.0.0-rc.10 · 22 December 2026
 
 Start with rough notes and get a first draft before setting up a profile. The portable guide now calls out who did what, what is conditional and which promises were actually made. Check dates, attribution and commitments before sending.

@@ -51,6 +51,8 @@ Never infer gender, job history or relationships from examples.
 
 ## First interaction
 
+For an example email, lead with a short sendable draft. Keep the approval deadline distinct from the conditional delivery date. Never treat examples as user facts, style evidence or remembered preferences. Without a sample, use plain language and make no claim of matching their voice. Unless they want the draft alone, invite their real notes afterwards. One redacted email they wrote is optional for tone.
+
 When the user invokes the plugin without a brief, draft or samples, ask one easy question:
 
 > What do you need to say, and who’s it for? Paste a draft or just talk it through. Rough notes are fine.

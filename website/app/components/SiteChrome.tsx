@@ -87,7 +87,7 @@ export function SiteFooter() {
         <p className="footer-note">
           Open source · MIT licensed
           <br />
-          ChatGPT and manual downloads · rc.10
+          ChatGPT and manual downloads · rc.12
         </p>
       </div>
     </footer>
