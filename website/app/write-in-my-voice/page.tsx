@@ -93,7 +93,7 @@ export default function Guide() {
       <p>Check that the rule in <code>MY_WRITING_PATTERN.md</code> applies to client emails. Leave out Monday, Finance and the recipient. Attach the file in a new chat and try another brief.</p>
       <p><strong>New brief</strong> · “Lee can meet on Friday. The venue is undecided.”</p>
       <blockquote>Glad Friday works for you, Lee. We haven’t settled on a venue yet.</blockquote>
-      <p><small>This is a fictional illustration. In a separate <Link href="/compare-writing-tools/#no-promises">test of 15 replies</Link>, we checked what changed when we added an explicit rule to a sample guide.</small></p>
+      <p><small>This is a fictional illustration. In a separate <Link href="/compare-writing-tools/#no-promises">email test</Link>, we checked whether one line could prevent an unwanted promise, with and without a style guide.</small></p>
       <h2 id="profile-test">What changed when I attached the file?</h2>
       <p>Both ChatGPT and Claude opened with the employee’s story without the file. With it, both led with a wry question. Claude asked “Why does a pay rise so often need a resignation letter as its supporting document?”</p>
       <p><strong>One edit I’d still make.</strong> ChatGPT asked “Would Friday work for the trial, or would Monday be better?” Monday was the fallback. I’d say “Would Friday work for the trial? If it doesn’t, we could try Monday, subject to your approval.”</p>

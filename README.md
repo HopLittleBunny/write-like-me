@@ -6,6 +6,8 @@
 
 > Draft a client email in my voice. Ask if Friday works. Offer Tuesday only if Friday is impossible. Legal hasn’t signed off. Keep the decision open and give me just the email.
 
+**Can a single instruction stop an unwanted promise?** In one fictional email exchange, five of five replies volunteered an update. With one explicit rule alone, zero of five did. [Read both rounds and try the rule](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#no-promises). We tested pasted instructions in ChatGPT on different days, without plugins. We did not score voice.
+
 [Build a writing prompt without installing anything](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/?utm_source=github&utm_medium=referral&utm_campaign=readme). The employee resigned. The writer didn’t. See how the opening changes, then take a preference into a fresh brief without applying it to a client email.
 
 > For LinkedIn, lead with a wry question. Keep my professional observations separate from my personal history. Vary the first few words.

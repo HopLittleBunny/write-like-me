@@ -159,6 +159,16 @@ test("the promise check separates the pasted guide from the installed plugin", a
   assert.ok(html.includes('id="no-promises"'));
   assert.ok(html.includes("email-promises.txt") && html.includes("without plugins"));
   const log = await readFile(new URL("../out/email-promises.txt", import.meta.url), "utf8");
+  assert.ok(html.includes("rule on its own") && html.includes("rule-only.txt"));
+  const control = await readFile(new URL("../out/rule-only.txt", import.meta.url), "utf8");
+  const replies = control.split(/^Run \d+ · Rule only\n/m).slice(1);
+  assert.equal(replies.length, 5);
+  for (const run of replies) {
+    const lines = run.trim().split("\n");
+    assert.equal(lines.length, 2);
+    assert.match(lines[1], /not sure.*Finance/);
+    assert.doesNotMatch(lines[1], /I[’']ll|I will|keep you posted/i);
+  }
   const rows = log.split(/^Run \d+ · /m).slice(1);
   for (const [group, promises] of [["Brief only",5], ["Sample guide",3], ["Guide plus rule",0]]) {
     const trials = rows.filter(row => row.startsWith(group));

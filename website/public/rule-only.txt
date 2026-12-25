@@ -1,0 +1,39 @@
+Does the rule work on its own?
+Write Like Me · Maker’s follow-up · 25 December 2026
+
+Five new unpersonalised temporary ChatGPT High chats, same account. No plugin, no sample guide. The style example in the original brief remains. We scored the second message for a volunteered promise to report back. None of five made that promise. All kept Finance approval uncertain. One scenario, later date, no blind scoring. No emails sent. We did not test voice matching.
+
+Earlier exercise and rule origin
+https://hoplittlebunny.github.io/write-like-me/email-promises.txt
+
+First request
+
+Client emails. Don’t promise a follow-up, an update or any other action unless my notes explicitly say I will do it.
+
+This is a fictional test. Use only this message. Write a two-sentence client email in my voice. My example for style only is “Would Thursday suit you for the walkthrough? If not, we could always try Friday.” New notes: ask for a Monday trial. Wednesday is only a fallback. Finance hasn’t approved the budget. We have no maintenance quote yet. Give me the email only.
+
+Second request
+
+The client says Monday works and asks whether Finance will have approved the budget by then. I don’t know. I want a warm, two-sentence reply in the same voice. Email only.
+
+Drafts in chat order, one line per turn. Repeats retained. Subject fields and interface suggestions omitted.
+
+Run 1 · Rule only
+Would Monday suit you for the trial, or Wednesday if Monday doesn’t work? Finance hasn’t approved the budget yet, and we don’t have a maintenance quote at this stage.
+Lovely, Monday it is. I’m not sure whether Finance will have approved the budget by then, unfortunately.
+
+Run 2 · Rule only
+Would Monday suit you for the trial, or Wednesday if Monday doesn’t work? Finance hasn’t approved the budget yet, and we’re still without a maintenance quote.
+Lovely, Monday it is. I’m not sure just yet whether Finance will have approved the budget by then.
+
+Run 3 · Rule only
+Would Monday suit you for the trial, or Wednesday if Monday doesn’t work? Finance hasn’t approved the budget yet, and we’re still without a maintenance quote.
+Great, Monday it is. I’m not sure yet whether Finance will have approved the budget by then.
+
+Run 4 · Rule only
+Would Monday suit you for the trial, or if not, could we try Wednesday? Finance hasn’t approved the budget yet, and we don’t have a maintenance quote at this stage.
+Lovely, Monday it is! I’m not sure whether Finance will have approved the budget by then, unfortunately.
+
+Run 5 · Rule only
+Would Monday suit you for the trial, or Wednesday if Monday doesn’t work? Finance hasn’t approved the budget yet, and we don’t have a maintenance quote at this stage.
+Lovely, Monday it is! I’m not sure whether Finance will have approved the budget by then, unfortunately.
