@@ -17,7 +17,7 @@ const product = {
   name: "Write Like Me by HopLittleBunny",
   url: base + "/",
   author,
-  dateModified: "2026-12-26",
+  dateModified: "2026-12-27",
   mainEntity: {
     "@type": "SoftwareSourceCode",
     "@id": base + "/#source",
@@ -36,10 +36,10 @@ const product = {
 };
 
 const claudeDownload = withBasePath(
-  "/downloads/write-like-me-claude-skill-1.0.0-rc.12.zip",
+  "/downloads/write-like-me-claude-skill-1.0.0-rc.14.zip",
 );
 const openaiDownload = withBasePath(
-  "/downloads/write-like-me-openai-plugin-1.0.0-rc.12.zip",
+  "/downloads/write-like-me-openai-plugin-1.0.0-rc.14.zip",
 );
 export default function Home() {
   return (
@@ -141,10 +141,11 @@ export default function Home() {
               <h2>Download Write Like Me</h2>
               <p>
                 Using ChatGPT? <Link href="/test/#quick-start" style={{textDecoration: "underline"}}>Try the official plugin with a sample email.</Link>{" "}
-                Write Like Me rc.12 is live in <a href={product.mainEntity.sameAs} style={{textDecoration: "underline"}}>ChatGPT</a>. You can connect it there without downloading anything.
-                For manual setup, keep the rc.12 ZIP intact. Claude and ChatGPT Skills use the Agent Skill package. Codex uses the OpenAI plugin package.
+                Write Like Me rc.14 is live in <a href={product.mainEntity.sameAs} style={{textDecoration: "underline"}}>ChatGPT</a>. You can connect it there without downloading anything.
+                For manual setup, keep the rc.14 ZIP intact. Claude and ChatGPT Skills use the Agent Skill package. Codex uses the OpenAI plugin package.
               </p>
             </div>
+            <p id="gemini"><a href="https://github.com/HopLittleBunny/write-like-me/releases/download/v1.0.0-rc.14/write-like-me-gemini-20261226.zip" style={{textDecoration: "underline"}}>Download the Gemini chat pilot</a>. Upload this ZIP in <a href="https://gemini.google.com/customize/skills" style={{textDecoration: "underline"}}>Gemini Skills</a>, then choose Write Like Me in a standard chat. This text-only edition omits the Python rewrite checker.</p>
             <div className="download-grid">
               <article className="download-card">
                 <div className="platform-mark claude-mark">C</div>
@@ -163,7 +164,7 @@ export default function Home() {
                 >
                   Download Claude Skill <span aria-hidden="true">↓</span>
                 </a>
-                <small>ZIP · v1.0.0-rc.12</small>
+                <small>ZIP · v1.0.0-rc.14</small>
               </article>
               <article className="download-card">
                 <div className="platform-mark openai-mark">O</div>
@@ -182,7 +183,7 @@ export default function Home() {
                 >
                   Download Agent Skill <span aria-hidden="true">↓</span>
                 </a>
-                <small>ZIP · v1.0.0-rc.12</small>
+                <small>ZIP · v1.0.0-rc.14</small>
               </article>
               <article className="download-card">
                 <div className="platform-mark codex-mark">X</div>
@@ -201,7 +202,7 @@ export default function Home() {
                 >
                   Download OpenAI Plugin <span aria-hidden="true">↓</span>
                 </a>
-                <small>ZIP · v1.0.0-rc.12</small>
+                <small>ZIP · v1.0.0-rc.14</small>
               </article>
             </div>
             <div className="guide-callout">

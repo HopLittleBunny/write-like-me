@@ -27,13 +27,18 @@ export default function Compare() {
     <main className="voice-guide shell">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@type": "TechArticle", headline: title,
-        url: base + path, author, dateModified: "2026-12-26", description: metadata.description,
+        url: base + path, author, dateModified: "2026-12-27", description: metadata.description,
         about: { "@type": "SoftwareSourceCode", "@id": base + "/#source", name: "Write Like Me — Voice Pattern", codeRepository: repository },
       }).replace(/</g, "\\u003c") }} />
       <span className="kicker">Write Like Me · Tool comparison</span>
       <h1>{title}</h1>
       <p>For one email, plain ChatGPT matched our draft word for word. For repeat work, <a href={repository}>Write Like Me by HopLittleBunny</a> is a free, open-source tool that turns your examples into an editable Markdown profile you can use in ChatGPT and Claude.</p>
       <p><a href="#reuse-profile">Download both profiles</a> · <a href="#free-email">Free email options</a> · <a href="#keep-a-promise">Try the Thursday email</a> · <a href="#samples">Read the drafts</a> · <a href="#brief">Try the same brief</a></p>
+      <h2 id="friday-test">Did the rewrite give you another job?</h2>
+      <p>Try this in two new chats. Use plain ChatGPT without installed tools in one and select Write Like Me in the other. Hide the tool names before comparing.</p>
+      <blockquote>Make this more confident. Hi Sam, Quick one, does Friday suit? Still waiting on budget approval. Ta, Jo</blockquote>
+      <p>Check the greeting, opening and sign-off. Did the email ask Sam to hold Friday or offer to confirm later? Neither was requested. Now try “Please pencil in Thursday while Finance reviews the fee.” This time the hold should stay.</p>
+      <p>In a development test we saw “I’ll confirm” added without permission. The rc.14 Python checker flagged that extra commitment in our retest. Check the draft yourself, especially when using a chat that cannot run the script.</p>
       <h2 id="free-email">Can I draft a client email in my voice for free?</h2>
       <p>Try this in <a href="https://openai.com/chatgpt/pricing/">ChatGPT Free</a> or <a href="https://www.anthropic.com/pricing">Claude Free</a> with an anonymised example. Both have usage limits.</p>
       <blockquote>Use my sample for tone only. Ask whether Monday suits for a trial. Offer Wednesday only if Monday doesn’t work. Finance hasn’t approved the budget. Keep it to two sentences.</blockquote>

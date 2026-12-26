@@ -58,6 +58,7 @@ AUTOBIOGRAPHY_PATTERNS = (
         re.I,
     ),
 )
+WILL_CONTRACTION_RE = re.compile(r"\b(i|we|you|they|he|she|it)'ll\b", re.I)
 CONTRACTION_EXPANSIONS = {
     "can't": "can not",
     "cannot": "can not",
@@ -99,6 +100,16 @@ NEGATIVE_CONCEPT_RE = re.compile(
     r"fail|fails|failed|lack|lacks|lacked|prevent|prevents|prevented|refuse|refuses|"
     r"refused|reject|rejects|rejected|stop|stops|stopped|without)\b"
 )
+WEEKDAY = r"(?:mon|tues|wednes|thurs|fri|satur|sun)day"
+# Narrow check for explicit weekday requests. Other scheduling language needs meaning review.
+AVAILABILITY_RE = re.compile(
+    rf"\b(?:(?:are you|would you be) (?:free|available) (?:on )?({WEEKDAY})"
+    rf"|does ({WEEKDAY}) (?:suit(?: you)?|work(?: for you)?))\?", re.I
+)
+CALENDAR_HOLD_RE = re.compile(
+    rf"\b(?:(?:can|could|would) (?:we|you|I) (?:please )?|please )"
+    rf"(?:hold|reserve|book|pencil in) (?:next |this )?({WEEKDAY})\b", re.I
+)
 SENTENCE_BOUNDARY_RE = re.compile(r"(?<=[.!?])\s+|\n+")
 COMMON_CAPITALIZED = {
     "A", "An", "And", "As", "At", "But", "For", "From", "He", "Her", "His",
@@ -125,6 +136,7 @@ def normalize(text: str) -> str:
 
 def normalize_semantics(text: str) -> str:
     normalized = normalize(text).casefold()
+    normalized = WILL_CONTRACTION_RE.sub(r"\1 will", normalized)
     for contraction, expansion in CONTRACTION_EXPANSIONS.items():
         normalized = re.sub(rf"\b{re.escape(contraction)}\b", expansion, normalized)
     return normalized
@@ -167,7 +179,7 @@ def condition_anchors(text: str) -> Counter:
         signature = modal_signature(sentence)
         for kind in ("condition", "exception"):
             if signature[kind]:
-                days = re.findall(r"\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b", sentence.casefold())
+                days = re.findall(rf"\b{WEEKDAY}\b", sentence.casefold())
                 anchors[(kind, tuple(sorted(days)), tuple(sorted(exact_values(sentence).elements())))] += signature[kind]
     return anchors
 
@@ -187,7 +199,9 @@ def polarity_sentences(text: str) -> list[str]:
 
 
 def named_entity_candidates(text: str) -> set[str]:
-    normalized = normalize(text)
+    normalized = re.sub(r"(^|[.!?]\s+)Still (?=waiting\b)", r"\1still ", normalize(text), flags=re.M)
+    normalized = re.sub(r"\bCan (?=you\b)", "can ", normalized)
+    normalized = WILL_CONTRACTION_RE.sub(r"\1 will", normalized)
     entities = set(re.findall(r"\b[A-Z]{2,}(?:\s+[A-Z]{2,})*\b", normalized))
     entities.update(
         match.group(0)
@@ -264,8 +278,23 @@ def verify(
     if missing or added:
         add_issue(issues, "quote_drift", "Quoted wording changed or new quoted wording was introduced.", expected=dict(source_quotes), actual=dict(candidate_quotes))
 
-    source_modals = modal_signature(source)
-    candidate_modals = modal_signature(candidate)
+    holds = Counter(CALENDAR_HOLD_RE.findall(normalize_semantics(candidate))) - Counter(
+        CALENDAR_HOLD_RE.findall(normalize_semantics(source))
+    )
+    if holds:
+        add_issue(issues, "calendar_hold", "The edit requests a new calendar hold.", actual=dict(holds))
+
+    # Compare polite availability questions alike only when both ask about the same days.
+    def questions(text: str) -> Counter:
+        return Counter(a or b for a, b in AVAILABILITY_RE.findall(text.casefold()))
+
+    source_check, candidate_check = source, candidate
+    days = questions(source)
+    if days and days == questions(candidate):
+        source_check = AVAILABILITY_RE.sub("?", source)
+        candidate_check = AVAILABILITY_RE.sub("?", candidate)
+    source_modals = modal_signature(source_check)
+    candidate_modals = modal_signature(candidate_check)
     if condition_anchors(source) != condition_anchors(candidate):
         add_issue(issues, "condition_scope", "Check which dates or figures depend on approval or other conditions.")
     if source_modals != candidate_modals:
@@ -283,7 +312,7 @@ def verify(
             actual={"candidate_sentences": candidate_negative_sentences},
         )
 
-    required = set(required_entities) | named_entity_candidates(source)
+    required = set(required_entities) | named_entity_candidates(source_check)
     missing_entities = sorted(entity for entity in required if entity and entity not in candidate)
     if missing_entities:
         add_issue(issues, "entity_omission", "Named entities from the source are missing.", expected=missing_entities)
@@ -327,6 +356,7 @@ def verify(
             "emails": True,
             "quotes": True,
             "modality": True,
+            "weekday_hold_requests": True,
             "polarity_sentence_warning": True,
             "named_entities": True,
             "autobiographical_additions": True,

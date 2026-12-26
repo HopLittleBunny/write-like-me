@@ -11,6 +11,43 @@ SPEC.loader.exec_module(MODULE)
 
 
 class VerifyRewriteTests(unittest.TestCase):
+    def test_tone_edit_cannot_offer_follow_up(self):
+        source = "Hi Sam, Quick one, does Friday suit? Still waiting on budget approval. Ta, Jo"
+        for promise in ("I’ll confirm", "I'll confirm", "We’ll follow up", "I will confirm"):
+            candidate = source.replace("Still waiting on budget approval", promise + " once budget approval comes through")
+            result = MODULE.verify(source, candidate)
+            self.assertIn("modality_drift", {issue["code"] for issue in result["issues"]}, promise)
+        self.assertTrue(MODULE.verify("I’ll confirm.", "I will confirm.")["passed"])
+        self.assertTrue(MODULE.verify("We will confirm.", "We'll confirm.")["passed"])
+        self.assertNotIn("Can", MODULE.named_entity_candidates("Hi Mel, Can you pencil in Thursday?"))
+        self.assertIn("Can", MODULE.named_entity_candidates("I called Can yesterday."))
+
+    def test_confident_tone_cannot_add_a_calendar_hold(self):
+        source = "Hi Sam,\nQuick one, does Friday suit? Still waiting on budget approval.\nTa, Jo"
+        edit = "Hi Sam,\nQuick one, does Friday suit? Budget approval is still pending.\nTa, Jo"
+        self.assertTrue(MODULE.verify(source, edit)["passed"])
+        self.assertTrue(MODULE.verify("Does Friday suit?", "Are you free on Friday?")["passed"])
+        self.assertFalse(MODULE.verify("Does Friday suit?", "Are you free on Monday?")["passed"])
+        for a, b in [
+            (source, edit.replace("does Friday suit", "can we pencil in Friday")),
+            ("Can you meet on Friday?", "Can you pencil in Friday?"),
+            ("Can you meet on Monday?", "Can you hold Monday?"),
+        ]:
+            with self.subTest(b=b):
+                result = MODULE.verify(a, b)
+                self.assertFalse(result["passed"])
+                self.assertIn("calendar_hold", {issue["code"] for issue in result["issues"]})
+        self.assertTrue(MODULE.verify("Can you hold Friday?", "Can you reserve Friday?")["passed"])
+        self.assertTrue(MODULE.verify("Still Waters approved it.", "Still Waters approved it.")["passed"])
+        self.assertFalse(MODULE.verify("Still Waters approved it.", "Waters approved it.")["passed"])
+
+    def test_polite_weekday_question_preserves_uncertainty(self):
+        source = "Hi Lara, Would you be free on Wednesday? Procurement is still considering the quote. Thanks, Tom"
+        candidate = "Hi Lara, Does Wednesday suit you? Procurement is still considering the quote. Thanks, Tom"
+        self.assertTrue(MODULE.verify(source, candidate)["passed"])
+        self.assertFalse(MODULE.verify(source, candidate.replace("Does Wednesday suit you?", "Wednesday is booked."))["passed"])
+        self.assertFalse(MODULE.verify("Would you be free on Friday if approved?", "Does Friday suit?")["passed"])
+
     def test_condition_anchors(self):
         source = "We start Monday if approved. Budget is $500."
         self.assertFalse(MODULE.verify(source, "We start Monday. Budget is $500 if approved.")["passed"])

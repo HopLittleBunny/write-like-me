@@ -1,5 +1,9 @@
 # Write Like Me changelog
 
+## 27 December 2026 · Write Like Me 1.0.0-rc.14
+
+A fictional email starter shows how to use a writing sample. Tone edits preserve the difference between asking about availability and requesting a hold. The rewrite checker recognises contracted commitments such as “I’ll confirm”. Review the final wording before sending. The Gemini chat pilot is a separate instruction-only download.
+
 ## 25 December 2026 · Write Like Me 1.0.0-rc.12
 
 Try a client email before sharing any writing samples. The example keeps Friday delivery conditional on Tuesday approval. Bring your own rough notes next and optionally share a redacted sample for tone.
