@@ -26,7 +26,15 @@ For your own voice, share one English sample you wrote or answer two short quest
 
 [Download the Write Like Me profile](https://hoplittlebunny.github.io/write-like-me/jo-write-like-me.md) · [Download the plain ChatGPT profile](https://hoplittlebunny.github.io/write-like-me/jo-plain-chatgpt.md). Attach one file to a new chat and try a change for this email only. Review it before carrying a preference into your next draft.
 
-[Can AI draft a client email in my voice without making promises?](website/public/three-emails.txt) Plain ChatGPT and Write Like Me drafted the same email in this test. We also tested both profiles across ten fresh chats. Each kept the right sign-off for six of six emails. [Read the profiles and try the recipient test](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#reuse-profile).
+### Can ChatGPT learn my writing style without copying facts from my emails?
+
+We gave plain ChatGPT and Write Like Me rc.12 the same three fictional emails. The new brief asked Jo to offer draft figures while finance was still reviewing the budget. Both wrote the same email, including this line.
+
+> The revised budget’s with finance. Would you like the draft figures? It hasn’t been approved yet.
+
+The question and the short sentences match Jo’s samples. The budget came from the new brief. Neither draft promised to send anything. [Read the inputs and both replies](website/public/three-emails.txt) or [try one correction in a fresh chat](https://hoplittlebunny.github.io/write-like-me/test/#reuse-rule).
+
+In a separate test across ten fresh chats, each profile kept the right sign-off for six of six emails. [Read the profiles and try the recipient test](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#reuse-profile).
 
 [Try the Thursday email test](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#keep-a-promise). Would your client expect the photos on Thursday if you wrote “I might send” instead of “I’ll send”?
 
