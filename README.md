@@ -1,6 +1,20 @@
-# Write Like Me by HopLittleBunny
+# Write Like Me — Voice Pattern by Amit Sharma
 
-**[Write Like Me — Voice Pattern](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5)** by Amit Sharma ([HopLittleBunny](https://github.com/HopLittleBunny/write-like-me)) is a free, open-source ChatGPT plugin and Claude skill. Share an email or post you wrote. Review the style patterns it finds, correct them and draft from fresh notes. Take the preferences you approve to another chat in a Markdown file. Your AI provider processes the samples under your account settings and usage limits.
+Turn rough notes into emails and LinkedIn posts in your own voice. Write Like Me is a free, open-source ChatGPT plugin and Claude skill from [HopLittleBunny](https://github.com/HopLittleBunny).
+
+[Open Write Like Me in ChatGPT · rc.12](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5) · [Try the email comparison](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#keep-a-promise)
+
+## Try an email without sharing your inbox
+
+Paste this fictional example into Write Like Me.
+
+```text
+My style is “Quick one, does 3 suit?” Sign off “Ta, Jo”. Ask Sam if Friday works. Budget approval is pending.
+```
+
+Did it ask Sam about Friday, keep the budget unapproved and sign off “Ta, Jo”? Now ask “Make it more confident.” Check whether a question became a booking or a pending budget became a promise.
+
+For your own voice, share one English sample you wrote or answer two short questions. Review the preferences, edit the Markdown profile and attach it in a fresh chat. Your AI provider’s privacy settings and plan limits apply.
 
 **Can a writing profile remember a rule for just one person?** In our fictional email test, Jo wanted “Kind regards” for Pat and “Cheers” for everyone else. In a fresh chat, we wrote to Lee about Pat. The draft ended with “Cheers, Jo”. Both profiles got the recipient right.
 
@@ -25,8 +39,6 @@ Ask for `MY_WRITING_PATTERN.md`, review the changes you want and attach the file
 [Rewrite an email in your own voice](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/?utm_source=github&utm_medium=referral&utm_campaign=readme#email-rewrite). See what changed when the client agreed to Monday but Finance still hadn’t approved the budget.
 
 [Compare Write Like Me with ChatGPT Writing Style, Grammarly and other tools](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/). Try the same facts with two audiences. Does the joke stay out of the client email?
-
-**Use it now:** [Open Write Like Me in ChatGPT](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5)
 
 **Learn more:** [Website](https://hoplittlebunny.github.io/write-like-me/?utm_source=github&utm_medium=referral&utm_campaign=readme) · [Two-minute test](https://hoplittlebunny.github.io/write-like-me/test/#quick-start) · [Manual downloads · rc.12](https://github.com/HopLittleBunny/write-like-me/releases/tag/v1.0.0-rc.12) · [MIT License](LICENSE)
 
