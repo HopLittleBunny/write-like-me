@@ -9,6 +9,9 @@ test("exports the homepage, tester guide and both release packages", async () =>
   ]);
 
   assert.match(home, /replace any prefilled question/);
+  assert.match(home, /id="pricing"/);
+  assert.ok(home.includes('href="https://github.com/HopLittleBunny/write-like-me">HopLittleBunny/write-like-me</a>'));
+  assert.match(home, /no subscription, per-message fee or usage markup/);
   assert.match(home, /Your thoughts/);
   assert.match(home, /Your voice/);
   assert.match(home, /Finish my thought/);

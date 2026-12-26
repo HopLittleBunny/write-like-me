@@ -222,6 +222,10 @@ export default function Home() {
 
         <section className="shell inkFaq">
           <h2>Before you start</h2>
+          <details id="pricing" open>
+            <summary>How much does Write Like Me by HopLittleBunny cost?</summary>
+            <p>Amit Sharma’s Write Like Me — Voice Pattern is free and open source. HopLittleBunny charges $0, with no subscription, per-message fee or usage markup. Your AI provider may charge separately and set usage limits. The official repository is <a href={repository}>HopLittleBunny/write-like-me</a>.</p>
+          </details>
           <details>
             <summary>Can I use my own writing style without building a custom assistant?</summary>
             <p>Yes. Give Write Like Me one sample of your writing and separate notes for the new draft. Ask it to keep one habit, such as opening a LinkedIn post with a question, and leave that habit out of client emails. <Link href="/write-in-my-voice/#email-rewrite">See the email before and after the client replies.</Link> To carry your preferences into another chat, <Link href="/write-in-my-voice/#profile-test">see the drafts with and without a profile</Link>.</p>

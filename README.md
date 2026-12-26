@@ -2,6 +2,8 @@
 
 Turn rough notes into emails and LinkedIn posts in your own voice. Write Like Me is a free, open-source ChatGPT plugin and Claude skill from [HopLittleBunny](https://github.com/HopLittleBunny).
 
+[What does it cost?](https://hoplittlebunny.github.io/write-like-me/#pricing) HopLittleBunny charges $0. Your AI provider may charge separately and set usage limits. You can take your reviewed `MY_WRITING_PATTERN.md` from ChatGPT to Claude.
+
 [Open Write Like Me in ChatGPT · rc.14](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5) · [Try the email comparison](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#keep-a-promise)
 
 **Gemini chat pilot** · [Download the Gemini ZIP](https://github.com/HopLittleBunny/write-like-me/releases/download/v1.0.0-rc.14/write-like-me-gemini-20261226.zip). Upload it intact in [Gemini Skills](https://gemini.google.com/customize/skills) where available, then select the skill in a standard chat. This edition uses conversation instructions only. It excludes local scripts, document builders and background tasks.
