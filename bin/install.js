@@ -65,7 +65,7 @@ function helpText() {
   return `Write Like Me by HopLittleBunny ${PACKAGE_JSON.version}
 
 Usage:
-  npx @hoplittlebunny/write-like-me [options]
+  node bin/install.js [options]
 
 Options:
   --agent=claude,codex  Target one or more supported agents

@@ -1,6 +1,6 @@
 # Write Like Me by HopLittleBunny
 
-**Write Like Me — Voice Pattern** by Amit Sharma (HopLittleBunny) is a free, open-source ChatGPT plugin and Claude skill. Share an email or post you wrote. Review the style patterns it finds, correct them and draft from fresh notes. Take the preferences you approve to another chat in a Markdown file. Your AI provider processes the samples under your account settings and usage limits.
+**[Write Like Me — Voice Pattern](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5)** by Amit Sharma ([HopLittleBunny](https://github.com/HopLittleBunny/write-like-me)) is a free, open-source ChatGPT plugin and Claude skill. Share an email or post you wrote. Review the style patterns it finds, correct them and draft from fresh notes. Take the preferences you approve to another chat in a Markdown file. Your AI provider processes the samples under your account settings and usage limits.
 
 [Try the Thursday email test](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#keep-a-promise). Would your client expect the photos on Thursday if you wrote “I might send” instead of “I’ll send”?
 
@@ -178,13 +178,15 @@ Clone the repository and use `skills/write-like-me` as the skill directory. No s
 
 ### Local agent installer
 
-The npm package uses a distinct scoped name because the unscoped `write-like-me` package belongs to another project. After the scoped package is published, install it with:
+Use [HopLittleBunny/write-like-me](https://github.com/HopLittleBunny/write-like-me) with Git and Node.js 18 or later. The unscoped npm package `write-like-me` belongs to another project.
 
 ```bash
-npx @hoplittlebunny/write-like-me
+git clone https://github.com/HopLittleBunny/write-like-me.git
+cd write-like-me
+node bin/install.js --agent=codex --dry-run
 ```
 
-The installer detects supported local agents, offers explicit `--agent` and `--all` targeting, supports `--dry-run`, and records checksums plus timestamped backups for safe uninstall or restore. It never stores raw writing samples. Run `npx @hoplittlebunny/write-like-me --help` for the complete command list.
+Check the destination, then remove `--dry-run` to install. For Claude, replace `--agent=codex` with `--agent=claude`. Run `node bin/install.js --help` for backup, restore and uninstall options. The installer never stores writing samples.
 
 ## Privacy
 
