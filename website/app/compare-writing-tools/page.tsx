@@ -32,8 +32,8 @@ export default function Compare() {
       }).replace(/</g, "\\u003c") }} />
       <span className="kicker">Write Like Me · Tool comparison</span>
       <h1>{title}</h1>
-      <p>For one email, start with plain ChatGPT. It matched our Write Like Me draft word for word. For repeat work, save a writing profile and check it in a new chat.</p>
-      <p><a href="#free-email">Free email options</a> · <a href="#keep-a-promise">Try the Thursday email</a> · <a href="#samples">Read the actual drafts</a> · <a href="#brief">Try the same brief</a></p>
+      <p>For one email, plain ChatGPT matched our draft word for word. For repeat work, <a href={repository}>Write Like Me by HopLittleBunny</a> is a free, open-source tool that turns your examples into an editable Markdown profile you can use in ChatGPT and Claude.</p>
+      <p><a href="#reuse-profile">Download both profiles</a> · <a href="#free-email">Free email options</a> · <a href="#keep-a-promise">Try the Thursday email</a> · <a href="#samples">Read the drafts</a> · <a href="#brief">Try the same brief</a></p>
       <h2 id="free-email">Can I draft a client email in my voice for free?</h2>
       <p>Try this in <a href="https://openai.com/chatgpt/pricing/">ChatGPT Free</a> or <a href="https://www.anthropic.com/pricing">Claude Free</a> with an anonymised example. Both have usage limits.</p>
       <blockquote>Use my sample for tone only. Ask whether Monday suits for a trial. Offer Wednesday only if Monday doesn’t work. Finance hasn’t approved the budget. Keep it to two sentences.</blockquote>
@@ -42,9 +42,13 @@ export default function Compare() {
       <p><small>Plan details checked 22 December 2026. For a separate test of what a client might expect to pay, see <a href="#paste-examples">the $840 setup quote</a>.</small></p>
       <p><a href={withBasePath("/three-emails.txt")}>Compare three sample emails and both replies</a>. Plain ChatGPT and Write Like Me rc.12 produced the same client email, word for word. Both left approval pending and used a name placeholder. For a single reply, try a plain chat first. For future drafts, Write Like Me also offered a downloadable profile of the patterns it spotted.</p>
       <h2 id="reuse-profile">Will my writing style carry over to a new chat?</h2>
-      <p>Attach your saved profile to a new chat. Try a rule for just one person. Jo signs off with “Kind regards” for Pat and “Cheers” for everyone else. What happens when Jo writes to Lee <em>about</em> Pat?</p>
+      <p>Download Jo’s fictional email profile from <a download href={withBasePath("/jo-write-like-me.md")}>Write Like Me</a> or <a download href={withBasePath("/jo-plain-chatgpt.md")}>plain ChatGPT</a>. Open the file, check the rules and attach one profile per fresh chat.</p>
+      <blockquote>Write to Lee. The invitation is a draft. Pat has asked for changes. Ask whether Lee wants to see the new wording. No delivery or approval date.</blockquote>
+      <p>Jo uses “Kind regards” only when writing to Pat. Lee should get “Cheers”, even when Pat is mentioned.</p>
       <p>Both profiles got Lee right. In ten fresh temporary chats, plain ChatGPT’s profile and Write Like Me’s each got all six sign-offs right. Both kept the sample facts out. We tested a saved file, so this tells us nothing about automatic memory or which voice you’ll prefer.</p>
       <p><a href={withBasePath("/three-emails.txt")}>Read both profiles, five briefs and the two drafts for Lee</a>.</p>
+      <h3>How do I keep a one-off edit out of my writing profile?</h3>
+      <p>Try a second email. Say “For this email to Lee only, sign off with Thanks.” Leave your file unchanged. Attach it in a fresh chat and write to Lee again. Look for “Cheers”. This extra check is separate from the ten chats above.</p>
       <h2 id="no-promises">How do I stop AI adding promises to a client email?</h2>
       <p>“I’ll keep you posted” sounds friendly. It also gives you a job you never agreed to do. Add this line to your writing preferences if you want to make that decision yourself.</p>
       <blockquote>{promiseRule}</blockquote>

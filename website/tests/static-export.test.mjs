@@ -183,3 +183,15 @@ test("email comparison links to the exported evidence under the deployment path"
   assert.ok(html.includes(`href="${base}/three-emails.txt"`));
   await access(new URL("../out/three-emails.txt", import.meta.url));
 });
+
+test("both downloadable voice profiles match the published experiment", async () => {
+  const read = file => readFile(new URL("../out/" + file, import.meta.url), "utf8");
+  const html = await read("compare-writing-tools/index.html");
+  const evidence = await read("three-emails.txt");
+  const base = process.env.GITHUB_PAGES === "true" ? "/write-like-me" : (process.env.NEXT_PUBLIC_BASE_PATH ?? "");
+  for (const name of ["jo-write-like-me.md", "jo-plain-chatgpt.md"]) {
+    assert.ok(html.includes(`href="${base}/${name}"`));
+    const profile = (await read(name)).trim();
+    assert.ok(profile.startsWith("# Jo’s email writing profile") && evidence.includes(profile));
+  }
+});
