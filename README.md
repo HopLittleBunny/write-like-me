@@ -16,6 +16,8 @@ My style is “Quick one, does 3 suit?” Sign off “Ta, Jo”. Ask Sam if Frid
 
 Did it ask Sam about Friday, keep the budget unapproved and sign off “Ta, Jo”? Now ask “Make it more confident.” Check whether a question became a booking or a pending budget became a promise.
 
+[Test Write Like Me against plain ChatGPT](website/public/blind-comparison.txt). Ask for a tentative hold on Thursday. Does the rewrite now keep the commitment you actually made?
+
 For your own voice, share one English sample you wrote or answer two short questions. Review the preferences, edit the Markdown profile and attach it in a fresh chat. Your AI provider’s privacy settings and plan limits apply.
 
 **Can a writing profile remember a rule for just one person?** In our fictional email test, Jo wanted “Kind regards” for Pat and “Cheers” for everyone else. In a fresh chat, we wrote to Lee about Pat. The draft ended with “Cheers, Jo”. Both profiles got the recipient right.
