@@ -50,6 +50,23 @@ A generic rewrite might add a warm-up, soften the deadline, or turn this into a 
 
 That is the product in miniature: change the writing only as far as the supplied meaning and evidence allow. For a personal voice match, the skill first learns supported patterns from the user's own samples or answers.
 
+### How does it learn my email style from a correction?
+
+In this fictional example, Ana shares a client email she wrote.
+
+> Hi Ben, quick one. Could you check the door colour before I order? Cheers, Ana
+
+The draft for a new client starts with “Quick one”. Ana says, “I only use that with people I know. With new clients I go straight to the question.”
+
+- **Confirm** “Start new client emails with the question after the greeting.”
+- **Reject** “Always use ‘quick one’.” That phrase depends on the relationship.
+
+Once Ana confirms the preference, she can keep it in her writing profile. Her next brief says to ask Mia for the shop address. Thursday photos are possible. The launch date is undecided.
+
+> Hi Mia, could you confirm the shop address? I might send the photos on Thursday. We haven’t settled on a launch date yet. Cheers, Ana
+
+[Try changing “might” to “will” and check what else changes.](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#brief)
+
 If that constraint is useful, **star the repository** to follow the open-source work. Issues, synthetic examples and careful contributions are welcome.
 
 ## The problem
