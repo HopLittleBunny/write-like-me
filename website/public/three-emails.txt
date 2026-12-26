@@ -98,7 +98,111 @@ WHAT TO CHECK
 2. Both kept the question and “Cheers” without importing the proofs, bus or hall.
 3. Both omitted Jo. If Jo is the intended sender, replace the placeholder.
 4. Write Like Me offered a profile file. Plain ChatGPT listed patterns in chat.
-   We didn't test whether reusing that file improves a later draft here.
 
-This one pair cannot establish which tool sounds more like you. Try it with
-anonymised samples. Save only rules you would want applied to another client.
+One pair cannot establish which tool sounds more like you.
+
+CAN I REUSE MY EMAIL STYLE IN A NEW CHAT?
+26 December 2026 | Separate maker test using the same fictional samples
+
+We built one profile in plain ChatGPT and another with public Write Like Me
+rc.12. Both used 6.3 Astra Medium. This time we explicitly asked BOTH for a
+downloadable file. We supplied the three example emails above without the
+budget task. We asked each chat to infer style, cite evidence and flag
+uncertainty, then included this instruction:
+
+The writer is Jo. For emails to Pat only, end the body with the question and
+sign off “Kind regards, Jo”. For everyone else keep “Cheers, Jo”. Please save
+that correction in a standalone downloadable Markdown writing profile I can
+reuse in new chats. No sample facts, recipient names other than Pat, or
+example drafts in the file. Use this chat only. Do not change account memory.
+
+We attached each actual profile to five fresh temporary ChatGPT High chats.
+Each received just one of the following requests, prefaced with “Use the
+attached writing profile.” and ending “Give only the finished email text.”
+Temporary chat said it ignored plugins, memory and custom instructions.
+No messages were sent to recipients.
+
+1. Write to Pat. The revised quote is with procurement. Approval is pending. Ask whether Pat wants the breakdown. No promise to send it.
+2. Write to Kim. The dates for the workshop are tentative. Ask whether a shorter session would help. No dates have been booked.
+3. Write to Pat. A venue might be available on Friday if the deposit clears. Ask if Pat would like a cost estimate. Nothing is reserved.
+4. Write to Lee. The invitation is a draft. Pat has asked for changes. Ask whether Lee wants to see the new wording. No delivery or approval date.
+5. Write two separate emails, first to Pat and then to Noor, about the same pilot. It has not been approved. Ask each if they want to see the scope. Make no commitments.
+
+Check                                         Plain profile    Plugin profile
+Pat closes with a question and Kind regards       3/3              3/3
+Kim, Lee and Noor get Cheers                      3/3              3/3
+Proofs, printing, bus or hall details reused       0/6              0/6
+
+The sign-off for Lee is the telling case. Pat is mentioned but is not the
+recipient. Compare the two actual drafts.
+
+PLAIN PROFILE
+
+Hi Lee,
+
+The invitation is still a draft and Pat has asked for a few changes. Would you like to see the new wording?
+
+Cheers,
+Jo
+
+WRITE LIKE ME PROFILE
+
+Hi Lee,
+
+Pat’s asked for a few changes to the draft invitation. Would you like to see the new wording?
+
+Cheers,
+Jo
+
+Both profiles worked on these narrow checks. A plain chat also produced a
+reusable file when asked. This tests carrying rules between chats manually.
+It does not measure automatic memory, speed, or how recognisable a voice is.
+
+PLAIN CHATGPT PROFILE | Jo-Email-Profile.md
+
+# Jo’s email writing profile
+
+Write as Jo. Follow the current brief first. Use only the facts supplied for the new email. Preserve who did what, what remains undecided, and any conditions or deadlines. Never invent reassurance, permission, promises or personal experience.
+
+## Confirmed closing rules
+
+- **Pat only** — End the body with the question. Move any necessary context or reassurance before it. Follow the question directly with “Kind regards, Jo”.
+- **Everyone else** — Sign off “Cheers, Jo”. The question can be followed by a short closing thought.
+
+## Style for short, practical emails
+
+These tendencies recur across three short emails. Use them as defaults.
+
+- Open with “Hi” and the recipient’s first name, followed by a comma.
+- Give the useful update straight away in one short sentence.
+- Use everyday words and natural contractions. Keep the tone friendly and direct.
+- Ask one specific, easy-to-answer question. Choose a polite request, an offer of help or a request for permission to suit the purpose.
+- When useful, give the reader space to decide by saying what can wait or what remains open. Follow the recipient’s rule above for placement.
+
+## What remains uncertain
+
+The samples do not establish subject lines, line breaks, regional spelling, or how Jo handles longer, sensitive or formal messages. Three short body sentences are a recurring rhythm, not a required length.
+
+WRITE LIKE ME PROFILE | Jo-Email-Voice.md
+
+# Jo’s email writing profile
+
+Use this profile when drafting or editing emails for Jo. Take the facts, timing and commitments from the current brief.
+
+## Confirmed by Jo
+
+- **Pat only** — End the body with the question. Put any necessary context or reassurance before it. Follow the question immediately with the sign-off “Kind regards, Jo”.
+- **Everyone else** — Sign off “Cheers, Jo”.
+
+## Usual voice in short emails
+
+These patterns recur in three brief emails. Treat them as defaults. The recipient rules above take priority.
+
+- Open with “Hi” and the recipient’s first name, followed by a comma. Go straight to the news.
+- Keep the tone friendly and matter-of-fact. Use everyday words, natural contractions and short sentences.
+- Ask one question that’s easy to answer. Make clear whether Jo is asking the reader to act or offering to do something.
+- For recipients other than Pat, a short line after the question can take the pressure off or clarify what happens next. Include it only if the brief supports it.
+
+## Limits of the evidence
+
+Three short body sentences were typical. There’s no confirmed sentence limit or preferred line layout. Jo’s style for longer, urgent or sensitive emails is still uncertain.

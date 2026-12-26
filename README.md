@@ -2,7 +2,7 @@
 
 **[Write Like Me — Voice Pattern](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5)** by Amit Sharma ([HopLittleBunny](https://github.com/HopLittleBunny/write-like-me)) is a free, open-source ChatGPT plugin and Claude skill. Share an email or post you wrote. Review the style patterns it finds, correct them and draft from fresh notes. Take the preferences you approve to another chat in a Markdown file. Your AI provider processes the samples under your account settings and usage limits.
 
-[Can AI draft a client email in my voice without making promises?](website/public/three-emails.txt) Plain ChatGPT and Write Like Me drafted the same email in this test. Compare the rules each inferred from three examples and see what you’d keep in a reusable writing profile.
+[Can AI draft a client email in my voice without making promises?](website/public/three-emails.txt) Plain ChatGPT and Write Like Me drafted the same email in this test. We also tested both profiles across ten fresh chats. Each kept the right sign-off for six of six emails. [Read the profiles and try the recipient test](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#reuse-profile).
 
 [Try the Thursday email test](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#keep-a-promise). Would your client expect the photos on Thursday if you wrote “I might send” instead of “I’ll send”?
 
