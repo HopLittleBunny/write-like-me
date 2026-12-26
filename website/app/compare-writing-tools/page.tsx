@@ -8,7 +8,7 @@ import "../write-in-my-voice/guide.css";
 const title = "Which AI writing tool sounds like you?";
 const path = "/compare-writing-tools/";
 export const metadata = pageMetadata(path, "ChatGPT Writing Style vs Write Like Me and other writing tools",
-  "Compare writing from connected apps with a portable profile you can use in ChatGPT and Claude. Try the same email and LinkedIn post in each tool and check tone, dates and who made the decision.");
+  "Compare Write Like Me with ChatGPT and other AI writing tools. Test the same email and LinkedIn post for tone, changed facts and unintended promises.");
 
 const thursday = "Use this fictional sample for style only. “Hi Ben, quick one. Could you check the door colour before I order? Cheers, Ana” Write to Mia from Ana. I’ll send the photos on Thursday. Ask her to confirm the shop address. She asked if we’re launching on the 14th. Nobody has decided. Keep my commitments, add none and leave open decisions open. Below the email, list anything you left out of my notes.";
 

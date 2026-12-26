@@ -77,6 +77,10 @@ test("all sitemap paths have distinct canonical URLs and the guide needs no Java
   for (const path of ["", "test/", "privacy/", "write-in-my-voice/", "compare-writing-tools/"]) {
     const page = await load(path + "index.html");
     assert.ok(map.includes("<loc>" + root + path + "</loc>"));
+    const descriptions = [...page.matchAll(/<meta name="description" content="([^"]*)"/g)];
+    assert.equal(descriptions.length, 1, path);
+    const length = descriptions[0][1].trim().length;
+    assert.ok(length >= 25 && length <= 160, path + " description length " + length);
     assert.ok(page.includes('rel="canonical" href="' + root + path + '"'));
     assert.ok(page.includes('property="og:url" content="' + root + path + '"'));
   }
