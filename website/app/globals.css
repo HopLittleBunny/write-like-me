@@ -985,6 +985,12 @@ code {
   margin-top: 1em;
 }
 
+#reuse-rule {
+  margin: 2rem 0 .65rem;
+  scroll-margin-top: 110px;
+  font: bold clamp(24px, 3vw, 32px)/1.1 Georgia, serif;
+}
+
 .quick-start-grid p {
   margin: 16px 0 0;
   font-size: 14px;

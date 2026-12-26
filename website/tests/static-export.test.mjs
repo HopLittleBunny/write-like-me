@@ -20,6 +20,8 @@ test("exports the homepage, tester guide and both release packages", async () =>
   assert.match(home, /Download Agent Skill/);
   assert.match(home, /Download OpenAI Plugin/);
   assert.match(guide, /Two-minute quick start/);
+  assert.match(guide, /id="reuse-rule"/);
+  assert.match(guide, /Leave out dates, names and meeting details/);
   assert.match(guide, /Share anonymous feedback/);
 
   for (const page of [home, guide]) {

@@ -9,6 +9,7 @@ import { author, base, pageMetadata } from "../lib/search";
 export const metadata = pageMetadata("/test/", "How to use Write Like Me in ChatGPT and Claude", "Test one paragraph, build your writing pattern and reuse it in a fresh chat. Includes setup and a two-minute check.");
 
 const sample = "Write Like Me, turn these notes into a short client email. My usual tone is ‘Could we move this to Thursday? No worries if that’s tricky.’ Today’s facts only — Friday might work, Monday is the fallback. Ask which suits them. Nothing is booked.";
+const correction = "In client emails, ask the question first. Keep tentative plans tentative. Revise the email, then suggest one reusable rule for me to review. Leave out dates, names and meeting details. Don’t save anything.";
 const quickStart = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
@@ -90,6 +91,14 @@ export default function TesterGuide() {
                   <Copy value={sample} />
                 </div>
                 <p><strong>Check the result.</strong> It should ask about Friday, keep Monday open and leave Thursday out. Thursday belonged to the sample.</p>
+                <h3 id="reuse-rule">What would you change?</h3>
+                <p>Give it one correction in the same chat. Try this one or replace it with your own.</p>
+                <div className="prompt-card prompt-dark">
+                  <span>Second draft</span>
+                  <p>{correction}</p>
+                  <Copy value={correction} />
+                </div>
+                <p>Keep the rule only if it sounds like you. Try it in a fresh chat with “Ask if they can review a proposal next week.” Check that Friday and Monday stay out of the draft. You can add the rule to <Link href="/write-in-my-voice/#portable-profile">your writing profile</Link>.</p>
                 <p><a href="https://hoplittlebunny.github.io/#writing-test">Try a client email and a follow-up.</a> Can you keep the same voice when the client asks for a promise you can’t make?</p>
                 <p><strong>Can’t find the plugin?</strong> In ChatGPT’s Plugins directory, search for “Write Like Me — Voice Pattern” and check that the developer is Amit Sharma. If access is unavailable, try the prompt in a blank chat. That tests the brief alone. <Link href="/write-in-my-voice/#portable-profile">Try a reusable writing profile.</Link></p>
               </section>
