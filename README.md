@@ -2,6 +2,10 @@
 
 **[Write Like Me — Voice Pattern](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5)** by Amit Sharma ([HopLittleBunny](https://github.com/HopLittleBunny/write-like-me)) is a free, open-source ChatGPT plugin and Claude skill. Share an email or post you wrote. Review the style patterns it finds, correct them and draft from fresh notes. Take the preferences you approve to another chat in a Markdown file. Your AI provider processes the samples under your account settings and usage limits.
 
+**Can a writing profile remember a rule for just one person?** In our fictional email test, Jo wanted “Kind regards” for Pat and “Cheers” for everyone else. In a fresh chat, we wrote to Lee about Pat. The draft ended with “Cheers, Jo”. Both profiles got the recipient right.
+
+[Download the Write Like Me profile](https://hoplittlebunny.github.io/write-like-me/jo-write-like-me.md) · [Download the plain ChatGPT profile](https://hoplittlebunny.github.io/write-like-me/jo-plain-chatgpt.md). Attach one file to a new chat and try a change for this email only. Review it before carrying a preference into your next draft.
+
 [Can AI draft a client email in my voice without making promises?](website/public/three-emails.txt) Plain ChatGPT and Write Like Me drafted the same email in this test. We also tested both profiles across ten fresh chats. Each kept the right sign-off for six of six emails. [Read the profiles and try the recipient test](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#reuse-profile).
 
 [Try the Thursday email test](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#keep-a-promise). Would your client expect the photos on Thursday if you wrote “I might send” instead of “I’ll send”?
@@ -163,6 +167,13 @@ Try one of these:
 > The wording is polished, but the structure still feels generic. Rethink it using only the decisions and evidence I supplied. Do not invent a stronger opinion.
 
 ## Install
+
+**Using the open-source Skills CLI?** Preview the available skill from GitHub before installing. Review the files first and use a supported agent. The CLI is optional.
+
+```sh
+npx skills@1.12.2 add HopLittleBunny/write-like-me --list
+npx skills@1.12.2 add HopLittleBunny/write-like-me --skill write-like-me
+```
 
 Open [Write Like Me — Voice Pattern](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5) in ChatGPT. For manual setup, choose the rc.12 ZIP for your host. Try “Friday delivery possible if approved by Tuesday. Ask for approval.” Check that Friday stays conditional.
 
