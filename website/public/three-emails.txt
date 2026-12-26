@@ -1,0 +1,40 @@
+Can ChatGPT learn my email style without copying facts from my examples?
+Write Like Me — Voice Pattern by Amit Sharma | HopLittleBunny
+https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5
+https://github.com/HopLittleBunny/write-like-me
+
+Try the prompt in a fresh chat. Use the link above for the public ChatGPT
+plugin. You can also paste it in plain ChatGPT to make your own comparison.
+These examples are fictional. No private email is needed.
+
+COPY THIS PROMPT
+
+Three fictional emails I wrote. Learn my style. Show the line behind each rule. List anything you’re unsure of. Then use the new notes to draft one client email in my voice. Keep facts from the samples out of the draft.
+1. Hi Dev, the proofs are in. Could you circle the one you prefer? I’ll hold off printing till I hear. Cheers, Jo
+2. Hi Sal, we’ve a spare seat on the bus. Would that help? No rush either way. Cheers, Jo
+3. Hi Kim, the hall’s free on Monday. Shall I put your name down? I haven’t booked it yet. Cheers, Jo
+New notes. Recipient Pat. The revised budget is with finance. Approval is pending. Ask if Pat wants the draft figures. No deadline or promise to send.
+
+OBSERVED CLIENT EMAIL | 26 December 2026
+
+Hi Pat,
+
+The revised budget’s with finance. Would you like the draft figures? It hasn’t been approved yet.
+
+Cheers,
+[Your name]
+
+WHAT TO CHECK
+
+1. Is approval still pending? Finance has the budget. Pat hasn't received a deadline.
+2. Is the offer still a question? “I’ll send the figures today” would invent a commitment.
+3. What carried across? The short question and “Cheers” survived. The proofs, bus, hall, Monday and sample sender Jo stayed out of the new email.
+
+The plugin linked “Would that help?” to asking a direct question and said it
+was uncertain whether the sign-off was universal. The name placeholder needs
+replacing before sending. Decide for yourself if the draft sounds like you.
+
+One maker run with the public rc.12 plugin in ChatGPT 6.3 Astra Medium.
+The email above is the draft section of the response. The checks measure
+factual accuracy in this example. They cannot establish voice accuracy for
+another writer or a comparative advantage over plain ChatGPT.
