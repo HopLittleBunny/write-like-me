@@ -8,7 +8,7 @@ import { author, base, pageMetadata, repository } from "./lib/search";
 
 export const metadata = pageMetadata(
   "/", "Write Like Me — Voice Pattern by Amit Sharma | ChatGPT & Claude",
-  "Turn rough notes into LinkedIn posts and emails in your own writing style. Try a free ChatGPT plugin by Amit Sharma and reuse your profile in Claude.",
+  "Write Like Me by Amit Sharma is a free ChatGPT plugin. Draft emails in your own voice from samples, check for unintended promises and reuse an editable profile.",
 );
 
 const product = {
@@ -17,7 +17,7 @@ const product = {
   name: "Write Like Me by HopLittleBunny",
   url: base + "/",
   author,
-  dateModified: "2026-12-22",
+  dateModified: "2026-12-26",
   mainEntity: {
     "@type": "SoftwareSourceCode",
     "@id": base + "/#source",
@@ -55,7 +55,7 @@ export default function Home() {
                 <h2>What makes a sentence sound like you?</h2>
               </div>
               <p>
-                Look for Write Like Me — Voice Pattern by Amit Sharma in ChatGPT. The free, open-source skill is also available for Claude from HopLittleBunny. Start with one piece of your English writing or two short answers. Your AI provider’s plan limits apply.
+                <a href={product.mainEntity.sameAs} style={{textDecoration: "underline"}}>Write Like Me — Voice Pattern</a> by Amit Sharma is a free, open-source ChatGPT plugin. Start with one English email you wrote or two short answers. Edit your Markdown writing profile and attach it in another chat or in Claude. Your AI plan’s limits apply.
                 {" "}<Link href="/write-in-my-voice/" style={{textDecoration: "underline"}}>Build a prompt for a LinkedIn post or work email.</Link>
               </p>
             </div>
@@ -65,7 +65,7 @@ export default function Home() {
                 <div className="step-icon">M</div>
                 <h3>Keep your meaning</h3>
                 <p>
-                  A tentative date should still sound tentative.{" "}
+                  “I might send it on Friday” shouldn’t become “I’ll send it on Friday.”{" "}
                   <a href="https://hoplittlebunny.github.io/#writing-test" style={{textDecoration: "underline"}}>Try a client email exchange.</a>
                 </p>
               </article>
