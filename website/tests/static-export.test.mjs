@@ -8,6 +8,7 @@ test("exports the homepage, tester guide and both release packages", async () =>
     readFile(new URL("../out/test/index.html", import.meta.url), "utf8"),
   ]);
 
+  assert.match(home, /replace any prefilled question/);
   assert.match(home, /Your thoughts/);
   assert.match(home, /Your voice/);
   assert.match(home, /Finish my thought/);
@@ -180,8 +181,10 @@ test("the promise check separates the pasted guide from the installed plugin", a
 test("email comparison links to the exported evidence under the deployment path", async () => {
   const html = await readFile(new URL("../out/compare-writing-tools/index.html", import.meta.url), "utf8");
   const base = process.env.GITHUB_PAGES === "true" ? "/write-like-me" : (process.env.NEXT_PUBLIC_BASE_PATH ?? "");
-  assert.ok(html.includes(`href="${base}/three-emails.txt"`));
-  await access(new URL("../out/three-emails.txt", import.meta.url));
+  for (const name of ["three-emails.txt", "blind-comparison.txt"]) {
+    assert.ok(html.includes(`href="${base}/${name}"`));
+    await access(new URL("../out/" + name, import.meta.url));
+  }
 });
 
 test("both downloadable voice profiles match the published experiment", async () => {

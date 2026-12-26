@@ -25,7 +25,7 @@ const starters = [
   ],
   [
     "Rewrite like me",
-    "Rewrite this draft in my voice. Keep the facts, my point of view and any uncertainty intact. Here’s my draft…",
+    "Rewrite this draft in my voice. Keep the facts, my point of view and any uncertainty intact. Preserve my commitments without adding any. Here’s my draft…",
   ],
   [
     "Finish my thought",
@@ -186,9 +186,8 @@ export default function Opening({ download }: { download: string }) {
           <button aria-label="Close">×</button>
         </form>
         <h2 id="starter">{title}</h2>
-        {sample
-          ? "Copy the example. Open ChatGPT and choose “Try in chat”. Paste after the starter and send."
-          : "Copy this starter into Write Like Me and add your text."}
+        Copy the prompt and choose “Try in chat”. Keep Write Like Me selected and replace any prefilled question.{" "}
+        {sample ? "Check that the post uses only the facts in the notes." : "Add your text before sending."}
         <p>{prompt}</p>
         <Copy key={mode} value={prompt} />
         <a className="launch" href={chat}>

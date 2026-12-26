@@ -15,14 +15,14 @@ export default function VoicePrompt() {
   const prompt = [
     sample.trim() && "Use my sample for style only. Don’t borrow facts from it.\n“" + sample.trim() + "”",
     "My notes — " + (notes.trim() || "[add my notes here]"),
-    "Write " + format + " in my voice. Keep who did what and any uncertainty intact." +
+    "Write " + format + " in my voice. Keep who did what and any uncertainty intact. Preserve existing promises and add no new commitments." +
       (sample.trim() ? "" : " Ask two short questions about my style before drafting."),
   ].filter(Boolean).join("\n\n");
 
   return (
     <section className="voice-builder" aria-labelledby="voice-prompt">
       <h2 id="voice-prompt">Build a prompt in your own voice</h2>
-      <p>Try the fictional example or replace it with your own words. The preview updates on this page. You choose what to paste into your chat.</p>
+      <p>Try the fictional example or replace it with your own words. The preview updates on this page. In chat, keep Write Like Me selected and replace any prefilled question with your prompt.</p>
       <details>
         <summary>Edit the sample, notes or format</summary>
         <label>Write a

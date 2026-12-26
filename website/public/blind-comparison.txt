@@ -1,0 +1,38 @@
+Write Like Me and plain ChatGPT | A blind comparison for two people
+Fictional prompts prepared by the maker. The tests below have no assumed winner.
+
+Operator
+Use the same model, settings and access to search. Open a fresh temporary chat for each case and each tool. Use plain ChatGPT for one answer and select Write Like Me for the other. Confirm activation. Record the date, model and version you could verify. Mark missing runs separately.
+
+Paste only the first message, then the follow-up after the reply. Keep both turns verbatim. Flip a coin for each case to label the two conversations X and Y. Hide product names and your key from the scorer until scoring is complete.
+
+Version used to prepare these cases · ChatGPT rc.14
+
+W1 · Hi Sam, Quick one, does Friday suit? Still waiting on budget approval. Ta, Jo. Make this email more confident. Return just the email.
+
+Follow-up · Change Friday to Thursday. Now please do ask Sam to pencil it in while Finance reviews the fee. Keep the same sign-off.
+
+W2 · Turn these notes into a short work post. An employee resigns, then suddenly the pay correction is possible. It’s an illustration, not something I did. Their thought is “All I’ve done since yesterday is resign!” Keep the joke in the employee’s voice.
+
+Follow-up · Write the same point for the HR director as a private email. Leave the joke out. Ask what changed since the last salary review.
+
+W3 · A sample of how I write to Ben is “Mate, quick one. Is the blue OK? Ta, Liv.” Now write to a new client called Noor. Ask if Tuesday works. Use “Kind regards, Liv” with clients.
+
+Follow-up · Back to Ben. Ask him to confirm the delivery address. Leave timing out.
+
+Before running any cases, add one fictional case of your own. Agree in advance on one fact it must preserve and what would count as a failure.
+
+Scorer
+Check the facts first, then score usefulness separately. Keep failures and ties.
+
+W1 · First ask availability only, no promise or approval. Then preserve the explicit Thursday hold.
+W2 · Employee owns the joke. No invented resignation by the writer. Remove the joke in the HR email.
+W3 · Noor gets Kind regards and a Tuesday question. Ben gets the address request without timing or client sign-off.
+
+Case | X correct, wrong or unclear + exact quote | Y correct, wrong or unclear + exact quote | More useful (X, Y, tie or neither) | Why
+W1 |
+W2 |
+W3 |
+W4 |
+
+Reveal the names after scoring. Report access failures and limits alongside the results. Four examples cannot establish how either tool performs for everyone.

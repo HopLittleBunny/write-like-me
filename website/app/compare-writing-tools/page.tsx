@@ -34,6 +34,7 @@ export default function Compare() {
       <h1>{title}</h1>
       <p>For one email, plain ChatGPT matched our draft word for word. For repeat work, <a href={repository}>Write Like Me by HopLittleBunny</a> is a free, open-source tool that turns your examples into an editable Markdown profile you can use in ChatGPT and Claude.</p>
       <p><a href="#reuse-profile">Download both profiles</a> · <a href="#free-email">Free email options</a> · <a href="#keep-a-promise">Try the Thursday email</a> · <a href="#samples">Read the drafts</a> · <a href="#brief">Try the same brief</a></p>
+      <p><a href={withBasePath("/blind-comparison.txt")}>Test a promise, a personal story and a change of audience</a> in a blind comparison with plain ChatGPT. Includes a score sheet.</p>
       <h2 id="friday-test">Did the rewrite give you another job?</h2>
       <p>Try this in two new chats. Use plain ChatGPT without installed tools in one and select Write Like Me in the other. Hide the tool names before comparing.</p>
       <blockquote>Make this more confident. Hi Sam, Quick one, does Friday suit? Still waiting on budget approval. Ta, Jo</blockquote>
