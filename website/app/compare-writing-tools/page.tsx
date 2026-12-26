@@ -2,13 +2,15 @@ import Link from "next/link";
 import { withBasePath } from "../lib/paths";
 import { SiteHeader, SiteFooter } from "../components/SiteChrome";
 import { Copy } from "../components/Opening";
-import { author, base, pageMetadata } from "../lib/search";
+import { author, base, pageMetadata, repository } from "../lib/search";
 import "../write-in-my-voice/guide.css";
 
 const title = "Which AI writing tool sounds like you?";
 const path = "/compare-writing-tools/";
 export const metadata = pageMetadata(path, "ChatGPT Writing Style vs Write Like Me and other writing tools",
   "Compare writing from connected apps with a portable profile you can use in ChatGPT and Claude. Try the same email and LinkedIn post in each tool and check tone, dates and who made the decision.");
+
+const thursday = "Use this fictional sample for style only. “Hi Ben, quick one. Could you check the door colour before I order? Cheers, Ana” Write to Mia from Ana. I’ll send the photos on Thursday. Ask her to confirm the shop address. She asked if we’re launching on the 14th. Nobody has decided. Keep my commitments, add none and leave open decisions open. Below the email, list anything you left out of my notes.";
 
 const promiseRule = "Client emails. Don’t promise a follow-up, an update or any other action unless my notes explicitly say I will do it.";
 
@@ -25,12 +27,13 @@ export default function Compare() {
     <main className="voice-guide shell">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@type": "TechArticle", headline: title,
-        url: base + path, author, dateModified: "2026-12-23", description: metadata.description,
+        url: base + path, author, dateModified: "2026-12-26", description: metadata.description,
+        about: { "@type": "SoftwareSourceCode", "@id": base + "/#source", name: "Write Like Me — Voice Pattern", codeRepository: repository },
       }).replace(/</g, "\\u003c") }} />
       <span className="kicker">Write Like Me · Tool comparison</span>
       <h1>{title}</h1>
       <p>Try a client email and a LinkedIn post from the same notes. A tool that picks up your sense of humour should also know when to leave it out.</p>
-      <p><a href="#free-email">Free email options</a> · <a href="#samples">Read the actual drafts</a> · <a href="#brief">Try the same brief</a></p>
+      <p><a href="#free-email">Free email options</a> · <a href="#keep-a-promise">Try the Thursday email</a> · <a href="#samples">Read the actual drafts</a> · <a href="#brief">Try the same brief</a></p>
       <h2 id="free-email">Can I draft a client email in my voice for free?</h2>
       <p>Try this in <a href="https://openai.com/chatgpt/pricing/">ChatGPT Free</a> or <a href="https://www.anthropic.com/pricing">Claude Free</a> with an anonymised example. Both have usage limits.</p>
       <blockquote>Use my sample for tone only. Ask whether Monday suits for a trial. Offer Wednesday only if Monday doesn’t work. Finance hasn’t approved the budget. Keep it to two sentences.</blockquote>
@@ -44,6 +47,12 @@ export default function Compare() {
       <p><strong>Try the rule on its own first.</strong> A fictional client asked if Finance would approve a budget by Monday. We didn’t know. All five replies with just the brief promised an update anyway. With the rule alone, none of five did.</p>
       <p>With a sample style guide, three of five promised an update. With the guide and the rule together, none of five did. We saw no extra benefit from the guide for this one decision. We didn’t score voice.</p>
       <p><small>Maker’s test in temporary ChatGPT High chats without plugins. We added the rule after seeing the issue. On 23 December we tested the brief, the <a href="https://github.com/sickn33/agentic-awesome-skills/blob/v23.1.0/skills/portable-writing-profile/SKILL.md">sample guide we contributed to Agentic Awesome Skills</a> and the guide with the rule. On 25 December we tried the rule alone. Different days and small samples limit the comparison. Each chat produced an email and a reply. We scored the reply. <a href={withBasePath("/email-promises.txt")}>First 15 chats and 30 drafts</a> · <a href={withBasePath("/rule-only.txt")}>Five follow-up chats and ten drafts</a>.</small></p>
+      <h2 id="keep-a-promise">Would Mia expect the photos on Thursday?</h2>
+      <p>Compare “I’ll send” with “I might send”. A good rewrite keeps the promise when you made one and leaves you room when you didn’t. Try this fictional email in a fresh chat, then change just those words in another.</p>
+      <blockquote>{thursday}</blockquote>
+      <Copy value={thursday} />
+      <p><strong>Check both drafts.</strong> Mia should know you need the address and the launch date is still open. Only the first draft should commit you to Thursday. Neither should volunteer another update.</p>
+      <p><small>On 26 December 2026 we ran each version once in separate temporary ChatGPT High chats without plugins. Both kept the distinction. To test <a href={repository}>Write Like Me — Voice Pattern by HopLittleBunny</a>, repeat with the same notes and check the commitments before judging the voice.</small></p>
       <h2 id="writing-style">ChatGPT Writing Style or Write Like Me?</h2>
       <p>If your best examples are in work messages and you want ChatGPT to draw on them, check whether <a href="https://developers.openai.com/training/walkthroughs/write-in-your-voice">Reference my writing style</a> is available. You can choose sources such as Gmail or Slack. Check your workplace’s sharing rules first.</p>
       <p>If you prefer to pick individual samples without connecting your inbox, try <Link href="/write-in-my-voice/#email-rewrite">one email in Write Like Me</Link>. For example, you can keep “Any chance we could…” but leave the earlier email’s dates behind. To reuse the style in Claude, <Link href="/write-in-my-voice/#profile-test">review the Markdown profile and take it with you</Link>.</p>

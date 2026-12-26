@@ -1,6 +1,8 @@
 # Write Like Me by HopLittleBunny
 
-**Write Like Me — Voice Pattern** is a free, open-source ChatGPT plugin and Claude skill by Amit Sharma. Turn rough notes into LinkedIn posts and work emails in your own voice. Review which preferences to carry to another chat. Your AI provider’s plan limits apply.
+**Write Like Me — Voice Pattern** by Amit Sharma (HopLittleBunny) is a free, open-source ChatGPT plugin and Claude skill. Share an email or post you wrote. Review the style patterns it finds, correct them and draft from fresh notes. Take the preferences you approve to another chat in a Markdown file. Your AI provider processes the samples under your account settings and usage limits.
+
+[Try the Thursday email test](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#keep-a-promise). Would your client expect the photos on Thursday if you wrote “I might send” instead of “I’ll send”?
 
 **How do I get ChatGPT to write an email in my voice without making promises for me?** “We haven’t quoted for maintenance yet” leaves the decision open. “We’ll quote separately” commits you to a next step. [Compare four drafts of the same email](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#paste-examples) from a fictional rc.9 exercise.
 
