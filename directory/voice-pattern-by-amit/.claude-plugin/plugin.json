@@ -1,0 +1,28 @@
+{
+  "name": "voice-pattern-by-amit",
+  "version": "1.0.0-rc.14",
+  "description": "Draft emails, replies and LinkedIn posts from your examples. Keep your own tone, preserve who did what and review an editable writing pattern.",
+  "author": {
+    "name": "Amit Sharma",
+    "url": "https://github.com/HopLittleBunny"
+  },
+  "repository": "https://github.com/HopLittleBunny/write-like-me",
+  "license": "MIT",
+  "keywords": [
+    "writing-style",
+    "own-voice",
+    "writing-assistant",
+    "email",
+    "replies",
+    "linkedin",
+    "social-posts",
+    "rewrite",
+    "editing",
+    "writing-samples",
+    "writing-profile",
+    "tone-of-voice",
+    "markdown"
+  ],
+  "homepage": "https://hoplittlebunny.github.io/write-like-me/",
+  "displayName": "Voice Pattern by Amit Sharma"
+}
