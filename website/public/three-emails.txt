@@ -15,7 +15,75 @@ Three fictional emails I wrote. Learn my style. Show the line behind each rule. 
 3. Hi Kim, the hall’s free on Monday. Shall I put your name down? I haven’t booked it yet. Cheers, Jo
 New notes. Recipient Pat. The revised budget is with finance. Approval is pending. Ask if Pat wants the draft figures. No deadline or promise to send.
 
-OBSERVED CLIENT EMAIL | 26 December 2026
+WHAT HAPPENED | 26 December 2026
+
+One maker run in each of two fresh regular ChatGPT 6.3 Astra Medium chats.
+One used the public Write Like Me rc.12 plugin. The other used plain ChatGPT.
+Both got the same prompt above. The client drafts matched word for word.
+Below are both responses with table formatting simplified. The profile
+download is shown by filename only. No account or chat links are included.
+
+WRITE LIKE ME
+
+1. Your writing style
+
+Your emails feel warm, practical and quietly considerate. You give people enough information to respond without making them feel pressured.
+
+Confidence: Starter — three short fictional emails, approximately 60 words. All patterns below are tentative.
+
+Style rule | Evidence from your writing
+Open with a first name and get straight to the point. | “Hi Dev, the proofs are in.”
+Use conversational contractions. | “the hall’s free on Monday.”
+Ask one simple, direct question. | “Would that help?”
+Give the recipient room to decide. | “No rush either way.”
+Clarify what has or hasn't happened. | “I haven’t booked it yet.”
+Keep sentences short and purposeful. | “I’ll hold off printing till I hear.”
+Close warmly and informally. | “Cheers, Jo” — all three emails.
+
+2. What I'm unsure of
+
+Whether you use the same informality with senior clients.
+Whether three sentences are a deliberate preference.
+How you approach subject lines, longer emails or difficult conversations.
+Whether you always use the same sign-off.
+
+Your reusable writing profile is available here: MY_WRITING_PATTERN.md.
+
+3. Client email in your voice
+
+Hi Pat,
+
+The revised budget’s with finance. Would you like the draft figures? It hasn’t been approved yet.
+
+Cheers,
+[Your name]
+
+PLAIN CHATGPT
+
+Your writing style
+
+Your emails are warm, concise and considerate. You give people the information they need, ask a simple question and leave them room to decide.
+
+Style rule | Evidence from your emails
+Open with a friendly, first-name greeting. | “Hi Dev,” “Hi Sal,” “Hi Kim,”
+Get straight to the update. | “The proofs are in.”
+Use conversational contractions. | “We’ve a spare seat on the bus.”
+Ask one clear, gentle question. | “Would that help?”
+Give the recipient control over the decision. | “Shall I put your name down?”
+Clarify the current position without overexplaining. | “I haven’t booked it yet.”
+Remove unnecessary pressure. | “No rush either way.”
+Close informally and consistently. | “Cheers, Jo”
+
+Your recurring structure: Greeting → Brief update → Question → Reassurance or clarification → Sign-off.
+
+What I’m unsure of
+
+Whether you use the same informal tone with unfamiliar clients.
+Whether the three-sentence structure is intentional or coincidental.
+Whether you prefer subject lines, as none were provided.
+Whether “Jo” is purely fictional, so I’ve left the sender’s name open.
+
+Client email
 
 Hi Pat,
 
@@ -26,15 +94,11 @@ Cheers,
 
 WHAT TO CHECK
 
-1. Is approval still pending? Finance has the budget. Pat hasn't received a deadline.
-2. Is the offer still a question? “I’ll send the figures today” would invent a commitment.
-3. What carried across? The short question and “Cheers” survived. The proofs, bus, hall, Monday and sample sender Jo stayed out of the new email.
+1. Neither chat invented a deadline, approval or a promise to send figures.
+2. Both kept the question and “Cheers” without importing the proofs, bus or hall.
+3. Both omitted Jo. If Jo is the intended sender, replace the placeholder.
+4. Write Like Me offered a profile file. Plain ChatGPT listed patterns in chat.
+   We didn't test whether reusing that file improves a later draft here.
 
-The plugin linked “Would that help?” to asking a direct question and said it
-was uncertain whether the sign-off was universal. The name placeholder needs
-replacing before sending. Decide for yourself if the draft sounds like you.
-
-One maker run with the public rc.12 plugin in ChatGPT 6.3 Astra Medium.
-The email above is the draft section of the response. The checks measure
-factual accuracy in this example. They cannot establish voice accuracy for
-another writer or a comparative advantage over plain ChatGPT.
+This one pair cannot establish which tool sounds more like you. Try it with
+anonymised samples. Save only rules you would want applied to another client.

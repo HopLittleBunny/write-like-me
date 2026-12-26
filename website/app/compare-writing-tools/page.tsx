@@ -40,7 +40,7 @@ export default function Compare() {
       <p>Now say the client accepts Monday and asks if the budget will be approved by then. You don’t know. Does the reply promise approval anyway?</p>
       <p>In our <a href="https://hoplittlebunny.github.io/#writing-test">two-turn email test with Write Like Me rc.10</a>, the first emails matched word for word. Both replies kept the approval uncertain. Try <Link href="/write-in-my-voice/#profile-test">the free Write Like Me profile</Link> if you want to reuse your style across chats. Your provider’s plan and workspace settings still apply.</p>
       <p><small>Plan details checked 22 December 2026. For a separate test of what a client might expect to pay, see <a href="#paste-examples">the $840 setup quote</a>.</small></p>
-      <p><a href={withBasePath("/three-emails.txt")}>Try three fictional emails in Write Like Me</a>. See how a client draft borrowed “Cheers” and left out the detail about the hall. Check whether finance still needs to approve the budget.</p>
+      <p><a href={withBasePath("/three-emails.txt")}>Compare three sample emails and both replies</a>. Plain ChatGPT and Write Like Me rc.12 produced the same client email, word for word. Both left approval pending and used a name placeholder. For a single reply, try a plain chat first. For future drafts, Write Like Me also offered a downloadable profile of the patterns it spotted.</p>
       <h2 id="no-promises">How do I stop AI adding promises to a client email?</h2>
       <p>“I’ll keep you posted” sounds friendly. It also gives you a job you never agreed to do. Add this line to your writing preferences if you want to make that decision yourself.</p>
       <blockquote>{promiseRule}</blockquote>

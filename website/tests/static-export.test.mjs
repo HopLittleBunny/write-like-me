@@ -176,3 +176,10 @@ test("the promise check separates the pasted guide from the installed plugin", a
     assert.equal(trials.filter(row => row.includes("I’ll")).length, promises);
   }
 });
+
+test("email comparison links to the exported evidence under the deployment path", async () => {
+  const html = await readFile(new URL("../out/compare-writing-tools/index.html", import.meta.url), "utf8");
+  const base = process.env.GITHUB_PAGES === "true" ? "/write-like-me" : (process.env.NEXT_PUBLIC_BASE_PATH ?? "");
+  assert.ok(html.includes(`href="${base}/three-emails.txt"`));
+  await access(new URL("../out/three-emails.txt", import.meta.url));
+});
