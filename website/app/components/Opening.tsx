@@ -32,7 +32,7 @@ const starters = [
     "Continue from my opening in the same voice and rhythm. Ask about anything you would have to invent. Here’s my opening…",
   ],
 ];
-export function Copy({ value }: { value: string }) {
+export function Copy({ value, sourceId }: { value: string; sourceId?: string }) {
   const [status, set] = useState("Copy");
   return (
     <button
@@ -42,7 +42,10 @@ export function Copy({ value }: { value: string }) {
           await navigator.clipboard.writeText(value);
           set("Copied ✓");
         } catch {
-          set("Select the text to copy");
+          const source = sourceId && document.getElementById(sourceId);
+          const selection = window.getSelection();
+          if (source && selection) selection.selectAllChildren(source);
+          set(selection?.toString() === value ? "Selected. Use Copy." : "Select the text to copy");
         }
         setTimeout(() => set("Copy"), 2500);
       }}
@@ -113,7 +116,7 @@ export default function Opening({ download }: { download: string }) {
             </svg>
           </h1>
           <p>
-            Turn rough notes into LinkedIn posts and emails in your own writing style. <Link href="/write-in-my-voice/#voice-prompt">Try a sample.</Link> <Link href="/write-in-my-voice/#portable-profile">Create a writing profile.</Link>
+            Turn rough notes into LinkedIn posts and emails in your own writing style. <Link href="/test/#quick-start">Try a client email.</Link> <Link href="/write-in-my-voice/#portable-profile">Create a writing profile.</Link>
           </p>
         </div>
         <section id="examples" className="sheet" aria-label="Writing examples">

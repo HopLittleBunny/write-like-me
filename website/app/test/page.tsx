@@ -18,7 +18,7 @@ const quickStart = {
   url: base + "/test/",
   author,
   about: { "@id": base + "/#source", name: "Write Like Me — Voice Pattern" },
-  dateModified: "2026-12-27",
+  dateModified: "2026-12-28",
   description: metadata.description,
 };
 
@@ -72,28 +72,20 @@ export default function TesterGuide() {
               <section className="guide-section quick-start-section" id="quick-start">
                 <span className="guide-step">Two-minute quick start</span>
                 <h2>Try one client email.</h2>
-                <div className="quick-start-grid">
-                  <div>
-                    <strong>1</strong>
-                    <p><a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Open Write Like Me — Voice Pattern</a> by Amit Sharma.</p>
-                  </div>
-                  <div>
-                    <strong>2</strong>
-                    <p>Select the plugin in a new chat. Check for Write Like Me in the message box before sending.</p>
-                  </div>
-                  <div>
-                    <strong>3</strong>
-                    <p>Replace any prefilled prompt with the example below. You can also try it in Claude.</p>
-                  </div>
-                </div>
+                <p>Copy the example, then open Write Like Me — Voice Pattern by Amit Sharma. No personal email needed.</p>
                 <div className="prompt-card prompt-dark">
                   <span>Fictional example</span>
-                  <p>{sample}</p>
-                  <Copy value={sample} />
+                  <p id="sample-email">{sample}</p>
+                  <div className="sample-actions">
+                    <Copy value={sample} sourceId="sample-email" />
+                    <a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5" target="_blank" rel="noopener">Open in ChatGPT ↗</a>
+                  </div>
                 </div>
-                <p><strong>Check the result.</strong> It should ask about Friday, keep Monday open and leave Thursday out. Thursday belonged to the sample.</p>
+                <p>Choose “Try in chat”. Check for Write Like Me in the message box. Replace any prefilled prompt with the example.</p>
+                <p><strong>Check the reply.</strong> “Could we do Friday? If that’s tricky, how about Monday?” Thursday belongs to the sample. Nothing is booked.</p>
+                <p><strong>Try your own.</strong> In a fresh chat, replace the example with one sentence you wrote and a separate note about what’s still undecided. Remove private details.</p>
                 <h3 id="reuse-rule">What would you change?</h3>
-                <p>Give it one correction in the same chat. Try this one or replace it with your own.</p>
+                <p>Back in the example chat, ask for a second draft and one preference to review.</p>
                 <div className="prompt-card prompt-dark">
                   <span>Second draft</span>
                   <p>{correction}</p>

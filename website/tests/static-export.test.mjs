@@ -123,6 +123,11 @@ test("the ChatGPT quick start identifies the public plugin and works without a p
   assert.match(visible, /Write Like Me — Voice Pattern/);
   assert.match(visible, /Amit Sharma/);
   assert.match(visible, /Friday might work/);
+  const quick = visible.split('id="quick-start"')[1].split('id="reuse-rule"')[0];
+  const link = quick.indexOf("plugins_6a69d210819081919ced6e297b365bb5");
+  assert.ok(quick.includes("Copy") && link > quick.indexOf("Copy"));
+  assert.match(quick, /Try your own/);
+  assert.match(quick, /nothing is booked/i);
   assert.match(visible, /plugins_6a69d210819081919ced6e297b365bb5/);
   assert.doesNotMatch(visible, /\[Add your notes\]/);
 });

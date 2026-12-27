@@ -17,7 +17,7 @@ const product = {
   name: "Write Like Me by HopLittleBunny",
   url: base + "/",
   author,
-  dateModified: "2026-12-27",
+  dateModified: "2026-12-28",
   mainEntity: {
     "@type": "SoftwareSourceCode",
     "@id": base + "/#source",
@@ -56,7 +56,7 @@ export default function Home() {
               </div>
               <p>
                 <a href={product.mainEntity.sameAs} style={{textDecoration: "underline"}}>Write Like Me — Voice Pattern</a> by Amit Sharma is a free, open-source ChatGPT plugin. Start with one English email you wrote or two short answers. Edit your Markdown writing profile and attach it in another chat or in Claude. Your AI plan’s limits apply.
-                {" "}<Link href="/write-in-my-voice/" style={{textDecoration: "underline"}}>Build a prompt for a LinkedIn post or work email.</Link>
+                {" "}<Link href="/write-in-my-voice/#voice-prompt" style={{textDecoration: "underline"}}>Build a prompt for a LinkedIn post or work email.</Link>
               </p>
             </div>
             <div className="steps-grid">
