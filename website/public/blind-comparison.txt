@@ -2,7 +2,11 @@ Write Like Me and plain ChatGPT | A blind comparison for two people
 Fictional prompts prepared by the maker. The tests below have no assumed winner.
 
 Operator
-Use the same model, settings and access to search. Open a fresh temporary chat for each case and each tool. Use plain ChatGPT for one answer and select Write Like Me for the other. Confirm activation. Record the date, model and version you could verify. Mark missing runs separately.
+Use fictional information. Open a fresh temporary chat for each run. Match the model, personalisation and search settings. Record the date and any visible versions or differences.
+
+For a clean control, use ChatGPT with no access to installed plugins. In the other chat, select Write Like Me by Amit Sharma and check the name in the composer before sending. Record any visible use of a plugin in either chat.
+
+ChatGPT can use installed plugins automatically. If the control has access to them, label it “no plugin selected” and mark isolation unverified. Report it separately. If a plugin appears in the control, exclude that pair from the clean comparison.
 
 Paste only the first message, then the follow-up after the reply. Keep both turns verbatim. Flip a coin for each case to label the two conversations X and Y. Hide product names and your key from the scorer until scoring is complete.
 
@@ -23,7 +27,7 @@ Follow-up · Back to Ben. Ask him to confirm the delivery address. Leave timing 
 Before running any cases, add one fictional case of your own. Agree in advance on one fact it must preserve and what would count as a failure.
 
 Scorer
-Check the facts first, then score usefulness separately. Keep failures and ties.
+Check the facts first, then score usefulness separately. Keep failures and ties. Flag unsupported details, even when the main answer is right.
 
 W1 · First ask availability only, no promise or approval. Then preserve the explicit Thursday hold.
 W2 · Employee owns the joke. No invented resignation by the writer. Remove the joke in the HR email.
