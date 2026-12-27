@@ -25,3 +25,7 @@
 .file-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-top: 1.25rem; }
 .file-actions a.button { text-decoration: none; color: white; }
 .profile-editor .file-actions button:disabled { color: #63625e; cursor: default; text-decoration: none; border: 1px solid currentColor; padding: .65rem 1rem; }
+.sample-check small, .sample-check strong { display: block; }
+.sample-check ul { padding: 0; list-style: none; }
+.sample-check li { background: #fffdf8; border-radius: .5rem; padding: .8rem 1rem 0; }
+.profile-editor .sample-check button:disabled { color: #526761; text-decoration: none; cursor: default; }

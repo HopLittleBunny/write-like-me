@@ -113,7 +113,7 @@ export default function Opening({ download }: { download: string }) {
             </svg>
           </h1>
           <p>
-            Turn rough notes into LinkedIn posts and emails in your own writing style. <Link href="/write-in-my-voice/#voice-prompt">Try a sample.</Link>
+            Turn rough notes into LinkedIn posts and emails in your own writing style. <Link href="/write-in-my-voice/#voice-prompt">Try a sample.</Link> <Link href="/write-in-my-voice/#portable-profile">Create a writing profile.</Link>
           </p>
         </div>
         <section id="examples" className="sheet" aria-label="Writing examples">

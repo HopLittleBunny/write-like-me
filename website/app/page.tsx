@@ -8,7 +8,7 @@ import { author, base, pageMetadata, repository } from "./lib/search";
 
 export const metadata = pageMetadata(
   "/", "Write Like Me — Voice Pattern by Amit Sharma | ChatGPT & Claude",
-  "Write Like Me by Amit Sharma is a free ChatGPT plugin. Draft emails in your own voice from samples, check for unintended promises and reuse an editable profile.",
+  "Write Like Me by Amit Sharma is a free ChatGPT plugin. Check a writing sample in your browser and save a reusable voice.md profile for ChatGPT and Claude.",
 );
 
 const product = {

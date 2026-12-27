@@ -102,6 +102,7 @@ test("the portable writing example is available with its manual transfer boundar
   const guide = await read("write-in-my-voice/index.html");
   assert.match(guide, /id="portable-profile"/);
   assert.match(guide, /id="profile-rule"/);
+  assert.match(guide, /Find habits in a writing sample/);
   assert.match(guide, /Download voice.md/);
   assert.match(guide, /id="profile-preview"/);
   const intro = guide.split("<h1>")[1].split('id="voice-prompt"')[0];
@@ -217,4 +218,20 @@ test("both downloadable voice profiles match the published experiment", async ()
     const profile = (await read(name)).trim();
     assert.ok(profile.startsWith("# Jo’s email writing profile") && evidence.includes(profile));
   }
+});
+
+test("a sample suggests only fixed style rules, never names or promises from the text", async () => {
+  const { observations } = await import("../app/write-in-my-voice/observations.mjs");
+  assert.deepEqual(observations("   "), []);
+  assert.deepEqual(observations("https://example.org/?mail=yes"), []);
+  assert.deepEqual(observations("The package arrived."), []);
+  const rows = observations("Could Sam run the trial on Tuesday?\n\nI’ll pay £200 if it’s ready.");
+  assert.equal(rows.length, 3);
+  assert.match(rows[0].rule, /question/i);
+  assert.match(rows[1].evidence, /2 contractions/);
+  assert.match(rows[2].evidence, /2 short paragraphs/);
+  assert.doesNotMatch(JSON.stringify(rows), /\bSam\b|Tuesday|£200|pay/i);
+  assert.equal(observations("I didn't know. What's next?").some(r => /open/i.test(r.rule)), false);
+  assert.equal(observations("It’s ready. I’m ready.").length, 1);
+  assert.equal(observations("Ready?").length, 0);
 });

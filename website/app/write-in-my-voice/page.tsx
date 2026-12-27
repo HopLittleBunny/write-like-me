@@ -9,7 +9,7 @@ import "./guide.css";
 
 export const metadata = pageMetadata(
   "/write-in-my-voice/", "Write in your own voice with ChatGPT | Write Like Me",
-  "Make a reusable writing style file for ChatGPT and Claude. Download a Markdown example and compare drafts with and without it.",
+  "Check an English sample in your browser. Choose the habits that sound like you and download a free voice.md writing profile for ChatGPT and Claude.",
 );
 
 const followUp = `My approved LinkedIn preference is to open with a wry question about what people do. Keep observations separate from my personal history. Vary the opening words. Leave this preference out of client emails.
@@ -43,7 +43,7 @@ export default function Guide() {
       <h1>How do I get ChatGPT to write in my own voice?</h1>
       <p>Give ChatGPT a sample of how you write and a separate note about what happened. Tell it who will read the draft. A sentence you like in a LinkedIn post might sound odd in an email to your manager.</p>
       <p><a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Write Like Me — Voice Pattern</a> is a free, open-source ChatGPT plugin by Amit Sharma. You can also use it in Claude. There’s no separate subscription. Your provider’s access and plan limits apply.</p>
-      <p>Want to keep your style across ChatGPT and Claude? <a href="#portable-profile">Make a reusable writing style file</a> from your own English samples. Review the rules and attach the Markdown file in each new chat.</p>
+      <p>Want to keep your style across ChatGPT and Claude? <a href="#portable-profile">Make a reusable writing style file</a> from a short English sample. Pick which rules to keep and download voice.md. The sample stays in your browser.</p>
       <p><a download href={withBasePath("/writing-profile-example.md")}>Download a fictional example (.md)</a> · <a href="#profile-test">Compare ChatGPT and Claude drafts with and without it</a></p>
       <p><a href="#email-rewrite">See a client email and the reply</a> · <a href="#approved-edits">Choose which edits to keep</a></p>
       <VoicePrompt />
