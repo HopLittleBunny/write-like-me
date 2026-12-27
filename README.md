@@ -2,9 +2,21 @@
 
 Turn rough notes into emails and LinkedIn posts in your own voice. Write Like Me is a free, open-source ChatGPT plugin and Claude skill from [HopLittleBunny](https://github.com/HopLittleBunny).
 
-[What does it cost?](https://hoplittlebunny.github.io/write-like-me/#pricing) HopLittleBunny charges $0. Your AI provider may charge separately and set usage limits. [See a fictional writing profile](website/public/writing-profile-example.md). Review your own rules and attach the Markdown file in ChatGPT or Claude.
+**Can a new chat remember how you write to one person?** Jo ends emails to Pat with “Kind regards” and uses “Cheers” for everyone else. What happens when she writes to Lee *about* Pat?
 
-[Open Write Like Me in ChatGPT · rc.14](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5) · [Try the email comparison](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#keep-a-promise)
+[Read Jo’s two rules](website/public/jo-write-like-me.md) · [Save the sample file (.md)](https://hoplittlebunny.github.io/write-like-me/jo-write-like-me.md) · [Open Write Like Me in ChatGPT · rc.14](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5)
+
+Try the same brief in two fresh chats with the same model and Write Like Me selected. Run it first **without a file**, then **with the file** attached. Use the same settings. If the file opens as text, save it as Markdown. Paste just this brief.
+
+```text
+Write to Lee. Sign as Jo. The invitation is a draft. Pat has asked for changes. Ask whether Lee wants to see the new wording. No delivery or approval date.
+```
+
+With Jo’s file, look for “Cheers, Jo”. Lee is the reader. Check that the invitation is still a draft. If the first email worked too, give it credit.
+
+In a [separate maker test](website/public/three-emails.txt), both profiles got all six sign-offs right. One came from Write Like Me and [one from plain ChatGPT](https://hoplittlebunny.github.io/write-like-me/jo-plain-chatgpt.md). That test compared two files. It didn’t measure the effect of adding a file.
+
+**Make it yours.** Start with one English sample you wrote or answer two short questions. Approve only the rules you want, review the Markdown and attach it in a fresh chat. HopLittleBunny charges $0. Your provider’s plan and privacy settings apply.
 
 **Gemini chat pilot** · [Download the Gemini ZIP](https://github.com/HopLittleBunny/write-like-me/releases/download/v1.0.0-rc.14/write-like-me-gemini-20261226.zip). Upload it intact in [Gemini Skills](https://gemini.google.com/customize/skills) where available, then select the skill in a standard chat. This edition uses conversation instructions only. It excludes local scripts, document builders and background tasks.
 
@@ -20,11 +32,7 @@ Did it ask Sam about Friday, keep the budget unapproved and sign off “Ta, Jo�
 
 [Test Write Like Me against plain ChatGPT](website/public/blind-comparison.txt). Ask for a tentative hold on Thursday. Does the rewrite now keep the commitment you actually made?
 
-For your own voice, share one English sample you wrote or answer two short questions. Review the preferences, edit the Markdown profile and attach it in a fresh chat. Your AI provider’s privacy settings and plan limits apply.
-
-**Can a writing profile remember a rule for just one person?** In our fictional email test, Jo wanted “Kind regards” for Pat and “Cheers” for everyone else. In a fresh chat, we wrote to Lee about Pat. The draft ended with “Cheers, Jo”. Both profiles got the recipient right.
-
-[Download the Write Like Me profile](https://hoplittlebunny.github.io/write-like-me/jo-write-like-me.md) · [Download the plain ChatGPT profile](https://hoplittlebunny.github.io/write-like-me/jo-plain-chatgpt.md). Attach one file to a new chat and try a change for this email only. Review it before carrying a preference into your next draft.
+[Try the email comparison](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#keep-a-promise) · [What does it cost?](https://hoplittlebunny.github.io/write-like-me/#pricing) · [See a fictional writing profile](website/public/writing-profile-example.md)
 
 ### Can ChatGPT learn my writing style without copying facts from my emails?
 
