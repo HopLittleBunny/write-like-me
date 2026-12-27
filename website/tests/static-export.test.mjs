@@ -97,6 +97,10 @@ test("the portable writing example is available with its manual transfer boundar
   const read = file => readFile(new URL("../out/" + file, import.meta.url), "utf8");
   const guide = await read("write-in-my-voice/index.html");
   assert.match(guide, /id="portable-profile"/);
+  const intro = guide.split("<h1>")[1].split('id="voice-prompt"')[0];
+  assert.match(intro, /reusable writing style file/);
+  assert.match(intro, /href="[^"]*writing-profile-example\.md"/);
+  assert.match(intro, /href="#portable-profile"/);
   assert.match(guide, /writing-profile-example\.md/);
   assert.match(guide, /There is no automatic sync/);
   const sample = await read("writing-profile-example.md");

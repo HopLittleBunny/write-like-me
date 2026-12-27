@@ -8,7 +8,7 @@ import "./guide.css";
 
 export const metadata = pageMetadata(
   "/write-in-my-voice/", "Write in your own voice with ChatGPT | Write Like Me",
-  "Build a prompt from your own writing sample and rough notes. Draft a LinkedIn post or work email, then reuse your writing profile in ChatGPT and Claude.",
+  "Make a reusable writing style file for ChatGPT and Claude. Download a Markdown example and compare drafts with and without it.",
 );
 
 const followUp = `My approved LinkedIn preference is to open with a wry question about what people do. Keep observations separate from my personal history. Vary the opening words. Leave this preference out of client emails.
@@ -42,8 +42,8 @@ export default function Guide() {
       <h1>How do I get ChatGPT to write in my own voice?</h1>
       <p>Give ChatGPT a sample of how you write and a separate note about what happened. Tell it who will read the draft. A sentence you like in a LinkedIn post might sound odd in an email to your manager.</p>
       <p><a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Write Like Me — Voice Pattern</a> is a free, open-source ChatGPT plugin by Amit Sharma. You can also use it in Claude. There’s no separate subscription. Your provider’s access and plan limits apply.</p>
-      <p><a href="#profile-test">See what changed with the same file in ChatGPT and Claude</a></p>
-      <p><Link href="/compare-writing-tools/#ten-cases">Compare two writing guides on ten everyday tasks</Link></p>
+      <p>Want to keep your style across ChatGPT and Claude? <a href="#portable-profile">Make a reusable writing style file</a> from your own English samples. Review the rules and attach the Markdown file in each new chat.</p>
+      <p><a download href={withBasePath("/writing-profile-example.md")}>Download a fictional example (.md)</a> · <a href="#profile-test">Compare drafts with and without it</a></p>
       <p><a href="#email-rewrite">See a client email and the reply</a> · <a href="#approved-edits">Choose which edits to keep</a></p>
       <VoicePrompt />
       <section aria-labelledby="email-rewrite">
@@ -82,8 +82,8 @@ export default function Guide() {
       <p><strong>For the client</strong> the same writer might simply ask “Does Friday still work for our meeting?” That’s why it matters where you apply a correction.</p>
       <h2>How much writing do I need?</h2>
       <p>One English sample gives a tentative starting point. If you have nothing handy, ask for two short questions. Use your own words and remove private details. For a stronger pattern, add independent examples across topics.</p>
-      <h2 id="portable-profile">How do I move my writing style between ChatGPT and Claude?</h2>
-      <p>Keep one personal style guide and attach it in both apps. You can do this without connecting your inbox. For an email, a useful rule might be “Ask for the change in the first line, then give the reason. Leave the smiley for friends.”</p>
+      <h2 id="portable-profile">How do I make a writing style file for ChatGPT and Claude?</h2>
+      <p>Keep the file small enough to review. Give each rule a context. For example, “In client emails, ask for the change in the first line. In LinkedIn posts, I like to open with a question.” Leave names, dates and promises in the brief for each new draft.</p>
       <p>To make the guide, give <a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Write Like Me by HopLittleBunny</a> a few anonymised emails you wrote. Ask “Which habits show up across these emails? Show me the examples before you add anything to my guide.”</p>
       <p>Choose the rules you agree with and ask for <code>MY_WRITING_PATTERN.md</code>. Read it as plain text, remove private details and attach it in each chat. Changes won’t sync automatically. Try a <a download href={withBasePath("/writing-profile-example.md")}>fictional writing profile</a> first.</p>
       <h2 id="approved-edits">How can I teach AI which edits to keep?</h2>
@@ -94,6 +94,7 @@ export default function Guide() {
       <p><strong>New brief</strong> · “Lee can meet on Friday. The venue is undecided.”</p>
       <blockquote>Glad Friday works for you, Lee. We haven’t settled on a venue yet.</blockquote>
       <p><small>This is a fictional illustration. In a separate <Link href="/compare-writing-tools/#no-promises">email test</Link>, we checked whether one line could prevent an unwanted promise, with and without a style guide.</small></p>
+      <p><Link href="/compare-writing-tools/#ten-cases">Compare two writing guides on ten everyday tasks</Link></p>
       <h2 id="profile-test">What changed when I attached the file?</h2>
       <p>Both ChatGPT and Claude opened with the employee’s story without the file. With it, both led with a wry question. Claude asked “Why does a pay rise so often need a resignation letter as its supporting document?”</p>
       <p><strong>One edit I’d still make.</strong> ChatGPT asked “Would Friday work for the trial, or would Monday be better?” Monday was the fallback. I’d say “Would Friday work for the trial? If it doesn’t, we could try Monday, subject to your approval.”</p>
