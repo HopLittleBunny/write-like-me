@@ -83,7 +83,7 @@ export default function TesterGuide() {
                   </div>
                   <div>
                     <strong>3</strong>
-                    <p>Paste this example. You can also try it in Claude.</p>
+                    <p>Replace any prefilled prompt with the example below. You can also try it in Claude.</p>
                   </div>
                 </div>
                 <div className="prompt-card prompt-dark">
