@@ -21,6 +21,9 @@ test("exports the homepage, tester guide and both release packages", async () =>
   assert.match(home, /Download OpenAI Plugin/);
   assert.match(guide, /Two-minute quick start/);
   assert.match(guide, /id="reuse-rule"/);
+  assert.match(guide, /id="fresh-chat"/);
+  assert.match(guide, /Could you review the proposal next week/);
+  assert.match(guide, /paste the rule you approved/);
   assert.match(guide, /Leave out dates, names and meeting details/);
   assert.match(guide, /Share anonymous feedback/);
 

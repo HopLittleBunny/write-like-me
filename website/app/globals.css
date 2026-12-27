@@ -985,7 +985,8 @@ code {
   margin-top: 1em;
 }
 
-#reuse-rule {
+#reuse-rule,
+#fresh-chat {
   margin: 2rem 0 .65rem;
   scroll-margin-top: 110px;
   font: bold clamp(24px, 3vw, 32px)/1.1 Georgia, serif;

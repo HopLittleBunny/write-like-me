@@ -10,6 +10,7 @@ export const metadata = pageMetadata("/test/", "How to use Write Like Me in Chat
 
 const sample = "Write Like Me, turn these notes into a short client email. My usual tone is ‘Could we move this to Thursday? No worries if that’s tricky.’ Today’s facts only — Friday might work, Monday is the fallback. Ask which suits them. Nothing is booked.";
 const correction = "In client emails, ask the question first. Keep tentative plans tentative. Revise the email, then suggest one reusable rule for me to review. Leave out dates, names and meeting details. Don’t save anything.";
+const freshBrief = "Write a two-sentence client email. Ask if they can review the proposal next week. They haven’t agreed to a deadline. Use only these facts.";
 const quickStart = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
@@ -17,7 +18,7 @@ const quickStart = {
   url: base + "/test/",
   author,
   about: { "@id": base + "/#source", name: "Write Like Me — Voice Pattern" },
-  dateModified: "2026-12-22",
+  dateModified: "2026-12-27",
   description: metadata.description,
 };
 
@@ -78,7 +79,7 @@ export default function TesterGuide() {
                   </div>
                   <div>
                     <strong>2</strong>
-                    <p>Connect the plugin in ChatGPT, then select it in a new chat.</p>
+                    <p>Select the plugin in a new chat. Check for Write Like Me in the message box before sending.</p>
                   </div>
                   <div>
                     <strong>3</strong>
@@ -98,7 +99,14 @@ export default function TesterGuide() {
                   <p>{correction}</p>
                   <Copy value={correction} />
                 </div>
-                <p>Keep the rule only if it sounds like you. Try it in a fresh chat with “Ask if they can review a proposal next week.” Check that Friday and Monday stay out of the draft. You can add the rule to <Link href="/write-in-my-voice/#portable-profile">your writing profile</Link>.</p>
+                <h3 id="fresh-chat">Does it still sound like you in a new chat?</h3>
+                <p>Open a fresh chat with Write Like Me. With the request below, paste the rule you approved or attach <Link href="/write-in-my-voice/#portable-profile">your reviewed profile</Link>. Leave the first email behind.</p>
+                <div className="prompt-card prompt-dark">
+                  <span>New client email</span>
+                  <p>{freshBrief}</p>
+                  <Copy value={freshBrief} />
+                </div>
+                <p><strong>Check the opening.</strong> If you kept the question-first rule, “Could you review the proposal next week?” works. “Thanks for agreeing to review it by Friday” invents a promise and brings back a date from the previous email.</p>
                 <p><a href="https://hoplittlebunny.github.io/#writing-test">Try a client email and a follow-up.</a> Can you keep the same voice when the client asks for a promise you can’t make?</p>
                 <p><strong>Can’t find the plugin?</strong> In ChatGPT’s Plugins directory, search for “Write Like Me — Voice Pattern” and check that the developer is Amit Sharma. If access is unavailable, try the prompt in a blank chat. That tests the brief alone. <Link href="/write-in-my-voice/#portable-profile">Try a reusable writing profile.</Link></p>
               </section>
