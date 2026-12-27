@@ -4,6 +4,7 @@ import { Copy } from "../components/Opening";
 import { author, base, pageMetadata, repository } from "../lib/search";
 import { withBasePath } from "../lib/paths";
 import VoicePrompt from "./VoicePrompt";
+import VoiceFile from "./VoiceFile";
 import "./guide.css";
 
 export const metadata = pageMetadata(
@@ -43,7 +44,7 @@ export default function Guide() {
       <p>Give ChatGPT a sample of how you write and a separate note about what happened. Tell it who will read the draft. A sentence you like in a LinkedIn post might sound odd in an email to your manager.</p>
       <p><a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Write Like Me — Voice Pattern</a> is a free, open-source ChatGPT plugin by Amit Sharma. You can also use it in Claude. There’s no separate subscription. Your provider’s access and plan limits apply.</p>
       <p>Want to keep your style across ChatGPT and Claude? <a href="#portable-profile">Make a reusable writing style file</a> from your own English samples. Review the rules and attach the Markdown file in each new chat.</p>
-      <p><a download href={withBasePath("/writing-profile-example.md")}>Download a fictional example (.md)</a> · <a href="#profile-test">Compare drafts with and without it</a></p>
+      <p><a download href={withBasePath("/writing-profile-example.md")}>Download a fictional example (.md)</a> · <a href="#profile-test">Compare ChatGPT and Claude drafts with and without it</a></p>
       <p><a href="#email-rewrite">See a client email and the reply</a> · <a href="#approved-edits">Choose which edits to keep</a></p>
       <VoicePrompt />
       <section aria-labelledby="email-rewrite">
@@ -83,8 +84,9 @@ export default function Guide() {
       <h2>How much writing do I need?</h2>
       <p>One English sample gives a tentative starting point. If you have nothing handy, ask for two short questions. Use your own words and remove private details. For a stronger pattern, add independent examples across topics.</p>
       <h2 id="portable-profile">How do I make a writing style file for ChatGPT and Claude?</h2>
-      <p>Keep the file small enough to review. Give each rule a context. For example, “In client emails, ask for the change in the first line. In LinkedIn posts, I like to open with a question.” Leave names, dates and promises in the brief for each new draft.</p>
-      <p>To make the guide, give <a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Write Like Me by HopLittleBunny</a> a few anonymised emails you wrote. Ask “Which habits show up across these emails? Show me the examples before you add anything to my guide.”</p>
+      <p>Use the same Markdown file in both apps. Give each rule a context so the joke you like on LinkedIn stays out of a client email.</p>
+      <VoiceFile />
+      <p>To find patterns in your own writing, give <a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5">Write Like Me by HopLittleBunny</a> a few anonymised emails you wrote. Ask “Which habits show up across these emails? Show me the examples before you add anything to my guide.”</p>
       <p>Choose the rules you agree with and ask for <code>MY_WRITING_PATTERN.md</code>. Read it as plain text, remove private details and attach it in each chat. Changes won’t sync automatically. Try a <a download href={withBasePath("/writing-profile-example.md")}>fictional writing profile</a> first.</p>
       <h2 id="approved-edits">How can I teach AI which edits to keep?</h2>
       <p>Imagine you often end client emails with “I’ll keep you posted.” You like the warmth, but this time you have no update to offer. Which part should carry over to the next email?</p>

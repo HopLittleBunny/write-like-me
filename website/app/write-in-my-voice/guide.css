@@ -18,3 +18,10 @@
 .voice-builder button:not(.inkCopy) { background: transparent; border: 0; text-decoration: underline; }
 .voice-guide li + li { margin-top: .7rem; }
 .voice-guide ul { padding-left: 1.25rem; }
+
+.profile-editor { background: #f4eee4; padding: clamp(1rem, 4vw, 2rem); border-radius: 1rem; }
+.profile-editor h3 { margin: 0; font: bold 1.45rem/1.2 Georgia, serif; }
+.profile-editor pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.file-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-top: 1.25rem; }
+.file-actions a.button { text-decoration: none; color: white; }
+.profile-editor .file-actions button:disabled { color: #63625e; cursor: default; text-decoration: none; border: 1px solid currentColor; padding: .65rem 1rem; }

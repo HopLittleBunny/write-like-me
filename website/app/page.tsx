@@ -251,7 +251,7 @@ export default function Home() {
             <p>
               Review suggested changes before saving. Keep a copy of
               MY_WRITING_PATTERN.md and attach it when starting a fresh chat.{" "}
-              <Link href="/write-in-my-voice/#portable-profile">See a sample profile for ChatGPT and Claude.</Link>
+              <Link href="/write-in-my-voice/#portable-profile">Make a voice.md file for ChatGPT and Claude.</Link>
             </p>
           </details>
           <details>
