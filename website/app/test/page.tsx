@@ -81,7 +81,7 @@ export default function TesterGuide() {
                     <a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5" target="_blank" rel="noopener">Open in ChatGPT ↗</a>
                   </div>
                 </div>
-                <p>Choose “Try in chat”. Check for Write Like Me in the message box. Replace any prefilled prompt with the example.</p>
+                <p>Choose Connect and sign in if asked. Already connected? Choose “Try in chat”. Check that Write Like Me is selected. Replace any prefilled prompt with the example.</p>
                 <p><strong>Check the reply.</strong> “Could we do Friday? If that’s tricky, how about Monday?” Thursday belongs to the sample. Nothing is booked.</p>
                 <p><strong>Try your own.</strong> In a fresh chat, replace the example with one sentence you wrote and a separate note about what’s still undecided. Remove private details.</p>
                 <h3 id="reuse-rule">What would you change?</h3>

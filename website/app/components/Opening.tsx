@@ -37,14 +37,14 @@ export function Copy({ value, sourceId }: { value: string; sourceId?: string }) 
   return (
     <button
       className="inkCopy"
-      onClick={async () => {
+      onClick={async ({ currentTarget }) => {
         try {
           await navigator.clipboard.writeText(value);
           set("Copied ✓");
         } catch {
-          const source = sourceId && document.getElementById(sourceId);
+          const source = sourceId ? document.getElementById(sourceId) : currentTarget.previousElementSibling;
           const selection = window.getSelection();
-          if (source && selection) selection.selectAllChildren(source);
+          if (source?.textContent === value) selection?.selectAllChildren(source);
           set(selection?.toString() === value ? "Selected. Use Copy." : "Select the text to copy");
         }
         setTimeout(() => set("Copy"), 2500);
@@ -137,7 +137,7 @@ export default function Opening({ download }: { download: string }) {
               </button>
             ))}
           </div>
-          <p aria-live="polite">
+          <p id="opening-example" aria-live="polite">
             {voice === 0 ? (
               <>
                 I wonder if the most important document to carry into a salary
@@ -157,7 +157,7 @@ export default function Opening({ download }: { download: string }) {
             >
               Try this tone →
             </button>
-            <Copy key={voice} value={examples[voice][1]} />
+            <Copy key={voice} value={examples[voice][1]} sourceId="opening-example" />
           </div>
         </section>
         <div className="start">
@@ -189,7 +189,7 @@ export default function Opening({ download }: { download: string }) {
           <button aria-label="Close">×</button>
         </form>
         <h2 id="starter">{title}</h2>
-        Copy the prompt and choose “Try in chat”. Keep Write Like Me selected and replace any prefilled question.{" "}
+        Copy the prompt. In ChatGPT, choose Connect and sign in if asked. With Write Like Me selected, replace any prefilled question with the prompt.{" "}
         {sample ? "Check that the post uses only the facts in the notes." : "Add your text before sending."}
         <p>{prompt}</p>
         <Copy key={mode} value={prompt} />

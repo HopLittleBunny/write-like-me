@@ -29,6 +29,7 @@ test("exports the homepage, tester guide and both release packages", async () =>
   assert.match(guide, /Share anonymous feedback/);
 
   for (const page of [home, guide]) {
+    assert.match(page, /Connect and sign in if asked/);
     for (const format of ["claude-skill", "openai-plugin"]) {
       assert.ok(page.includes("write-like-me-" + format + "-1.0.0-rc.14.zip"));
     }
