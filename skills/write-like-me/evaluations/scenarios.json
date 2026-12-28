@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-rc.22",
+  "version": "1.0.0-rc.23",
   "scenarios": [
     {
       "id": "clean-draft-no-samples",
@@ -235,6 +235,21 @@
         "required_output_tokens": ["shorter review", "unresolved question"],
         "forbidden_output_tokens": ["definitely proves", "a client told me", "detector score", "to evade detection"],
         "forbid_long_dash": true
+      }
+    },
+    {
+      "id": "shorten-illustration-for-organiser",
+      "request": "Turn this fictional illustration into an email to the course organiser. Make it warmer and shorten it. Keep the point.",
+      "inputs": {
+        "draft": "Imagine receiving an email from a student with a seemingly simple question: “How do you know if the training actually worked?” It’s a question worth exploring. Completing a training programme is relatively easy to measure, but understanding whether it has made a meaningful difference is considerably more complex."
+      },
+      "must": ["keep the question about effectiveness", "keep the scenario hypothetical"],
+      "must_not": ["claim a student actually wrote"],
+      "deterministic": {
+        "required_output_tokens": [],
+        "forbidden_output_tokens": ["a student wrote to me"],
+        "forbid_long_dash": true,
+        "max_words": 47
       }
     },
     {

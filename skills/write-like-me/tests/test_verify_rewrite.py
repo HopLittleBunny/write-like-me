@@ -11,6 +11,59 @@ SPEC.loader.exec_module(MODULE)
 
 
 class VerifyRewriteTests(unittest.TestCase):
+    def test_qualifiers_and_proportions_survive_plain_english_edits(self):
+        for source, faithful, changed, flag in [
+            ("We surveyed two thirds of attendees.", "We surveyed two out of three attendees.",
+             "We surveyed three quarters of attendees.", "ratio_drift"),
+            ("Three-quarters of attendees signed up.", "Three in four attendees signed up.",
+             "A quarter of attendees signed up.", "ratio_drift"),
+            ("Our team suspects the delay started in transit.", "Our team believes the delay started in transit.",
+             "Our team established that the delay started in transit.", "certainty_drift"),
+            ("The supplier proposed the design. I signed off.", "I signed off. The supplier proposed the design.",
+             "I proposed the design. The supplier signed off.", "actor_drift"),
+            ("We have until noon to cancel.", "We have until noon to cancel it.",
+             "We have until midnight to cancel.", "time_drift"),
+            ("We delivered two in every five orders.", "We delivered two out of five orders.",
+             "We delivered two in every six orders.", "ratio_drift"),
+            ("A third of the tickets sold.", "One in three tickets sold.",
+             "A quarter of the tickets sold.", "ratio_drift"),
+            ("One in four applications succeeded.", "A quarter of applications succeeded.",
+             "Half of applications succeeded.", "ratio_drift"),
+            ("The team thinks the delay was avoidable.", "The team believes the delay was avoidable.",
+             "The team proved the delay was avoidable.", "certainty_drift"),
+        ]:
+            with self.subTest(source=source):
+                self.assertIn(flag, {issue["code"] for issue in MODULE.verify(source, changed)["issues"]})
+                self.assertFalse(MODULE.verify(source, faithful)["issues"])
+        self.assertFalse(MODULE.verify("We chose a third option.", "We chose another option.")["issues"])
+
+    def test_ratios_ownership_and_certainty(self):
+        for source, bad, good, cue in [
+            ("We returned one in ten orders.", "We returned one in five orders.",
+             "One out of ten orders came back.", "ratio_drift"),
+            ("Two out of twenty applications qualified.", "Three out of twenty applications qualified.",
+             "We shortlisted two in twenty applications.", "ratio_drift"),
+            ("The agency wrote the copy. I reviewed it.", "I wrote the copy. The agency reviewed it.",
+             "I reviewed it. The agency wrote the copy.", "actor_drift"),
+            ("The engineer thinks the valve failed.", "The engineer confirmed the valve failed.",
+             "The engineer suspects the valve failed.", "certainty_drift"),
+            ("Our target for July is 250 orders.", "We received 250 orders in July.",
+             "Our goal for July is 250 orders.", "projection_drift"),
+            ("The fee is capped at $850.", "The fee is $850.",
+             "The maximum fee is $850.", "modality_drift"),
+            ("Is Tuesday morning convenient?", "I have kept Tuesday morning free.",
+             "Does Tuesday morning work for you?", "calendar_hold"),
+            ("Could you check the list before Thursday?", "I will check the list before Thursday.",
+             "Before Thursday, could you check the list?", "modality_drift"),
+        ]:
+            with self.subTest(case=source):
+                self.assertIn(cue, {i['code'] for i in MODULE.verify(source, bad)['issues']})
+                self.assertEqual(MODULE.verify(source, good)['issues'], [])
+        self.assertIn("Tuesday", MODULE.named_entity_candidates("Is Tuesday convenient?"))
+        self.assertIn("May", MODULE.named_entity_candidates("I rang May."))
+        self.assertFalse(MODULE.verify("Our target for July is 250 orders.", "We set a target of 250 orders for July.")["issues"])
+        self.assertFalse(MODULE.verify("We booked Tuesday.", "We've reserved Tuesday.")["issues"])
+        self.assertFalse(MODULE.verify("We reached our target for May.", "We met our goal for May.")['issues'])
 
     def test_goals_forecasts_and_results_are_distinct(self):
         goal = "The target is to serve 450 families."

@@ -44,7 +44,22 @@ PROJECTION_RE = re.compile(
     r"estimate[ds]?|anticipated|predicted)\b", re.I,
 )
 # A goal is neither a prediction nor evidence of success. "Reached our target" is retrospective.
-GOAL_RE = re.compile(r"\b(?:(?:goal|target|aim) (?:is|was) to|(?:aim|aims|aiming) to)\b", re.I)
+GOAL_RE = re.compile(
+    r"\b(?:(?:goal|target|aim)(?: for \w+)? (?:is|was) (?:to\b|(?=\d))|"
+    r"(?:have|has|set) (?:an?|our|the) (?:stretch )?(?:target|goal) of (?=\d)|aim(?:s|ing)? to\b)", re.I,
+)
+# Only explicit English ratios. No inference from individual number words.
+NUMBER_WORD = r"(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|hundred|thousand)"
+RATIO_RE = re.compile(rf"\b({NUMBER_WORD}) (?:in|out of) (?:every )?({NUMBER_WORD})\b(?!-)", re.I)
+FRACTION_RE = re.compile(
+    rf"\b(?:(a|{NUMBER_WORD})[ -](third|quarter|fourth|fifth|sixth|seventh|eighth|ninth|tenth)s?|(?:(?:a|one)[ -])?half) of\b", re.I
+)
+DENOMINATOR = {"half": "two", "third": "three", "quarter": "four", "fourth": "four",
+               "fifth": "five", "sixth": "six", "seventh": "seven", "eighth": "eight",
+               "ninth": "nine", "tenth": "ten"}
+CLOCK_WORD = re.compile(r"\b(?:noon|midnight)\b")
+BELIEF_RE = re.compile(r"\b(?:think|suspect|believe)s?\b", re.I)
+CONFIRM_RE = re.compile(r"\b(?:confirm(?:s|ed)?|prove[ds]?|establish(?:es|ed)?)\b", re.I)
 # These cues can justify a review but do not establish whether a claim is true.
 EXPLANATION_RE = re.compile(r"\b(?:because|due to|owing to|caused by|as a result of)\b", re.I)
 FEELING_RE = re.compile(
@@ -52,7 +67,7 @@ FEELING_RE = re.compile(
     r"afraid|embarrassed|delighted|thrilled|nervous(?:ly)?|worried)\b", re.I
 )
 ACTOR_RE = re.compile(
-    r"^(i|we|(?:my|our|the|a) (?:manager|colleague|team|client|director|employer|employee)|"
+    r"^(i|we|(?:my|our|the|a|an) (?:manager|colleague|team|client|director|employer|employee|agency|vendor|supplier)|"
     r"one of (?:my|our) colleagues)(?: of mine)? (.+)$"
 )
 AUTOBIOGRAPHY_PATTERNS = (
@@ -107,7 +122,7 @@ MODAL_CLASS_PATTERNS = (
     ("conditional", re.compile(r"\bwould\b")),
     ("condition", re.compile(r"\b(?:if|subject to|provided that|on condition that|as long as)\b")),
     ("exception", re.compile(r"\bunless\b")),
-    ("ceiling", re.compile(r"\b(?:cap|capped|ceiling|maximum|at most|no more than|up to)(?=\s+(?:(?:of|is|at|was)\s+)?(?:[a-z]{3}\s*)?[$£€¥₹]?\s*\d)")),
+    ("ceiling", re.compile(r"\b(?:cap|capped|ceiling|maximum(?: (?:fee|price|cost|charge))?|at most|no more than|up to)(?=\s+(?:(?:of|is|at|was)\s+)?(?:[a-z]{3}\s*)?[$£€¥₹]?\s*\d)")),
     ("floor", re.compile(r"\b(?:at least|minimum|no less than)(?=\s+(?:of\s+)?(?:[a-z]{3}\s*)?[$£€¥₹]?\s*\d)")),
     ("approximate", re.compile(r"\b(?:about|around|approximately|roughly)(?=\s+(?:[a-z]{3}\s*)?[$£€¥₹]?\s*\d)")),
 )
@@ -126,6 +141,9 @@ AVAILABILITY_RE = re.compile(
 CALENDAR_HOLD_RE = re.compile(
     rf"\b(?:(?:can|could|would) (?:we|you|I) (?:please )?|please )"
     rf"(?:hold|reserve|book|pencil in) (?:next |this )?({WEEKDAY})\b", re.I
+)
+BOOKED_RE = re.compile(
+    rf"\b(?:i|we)(?: have|'ve)? (?:kept|held|reserved|booked|pencilled in) (?:next |this )?({WEEKDAY})\b"
 )
 SENTENCE_BOUNDARY_RE = re.compile(r"(?<=[.!?])\s+|\n+")
 COMMON_CAPITALIZED = {
@@ -172,6 +190,15 @@ def normalized_tokens(text: str) -> list[str]:
 
 def exact_values(text: str) -> Counter[str]:
     return Counter(match.group(0).replace(" ", "") for match in EXACT_VALUE_RE.finditer(normalize(text)))
+
+
+def written_proportions(text: str) -> Counter[tuple[str, str]]:
+    text = normalize(text).casefold()
+    ratios = Counter(RATIO_RE.findall(text))
+    for match in FRACTION_RE.finditer(text):
+        numerator = "one" if match[1] in (None, "a") else match[1]
+        ratios[numerator, DENOMINATOR[match[2] or "half"]] += 1
+    return ratios
 
 
 def exact_strings(pattern: re.Pattern[str], text: str) -> Counter[str]:
@@ -253,7 +280,9 @@ def polarity_sentences(text: str) -> list[str]:
 def named_entity_candidates(text: str) -> set[str]:
     normalized = re.sub(r"(^|[.!?]\s+)Still (?=waiting\b)", r"\1still ", normalize(text), flags=re.M)
     normalized = re.sub(r"(^|[.!?]\s+)Allow (?=(?:up to |at least )?\d)", r"\1allow ", normalized, flags=re.M)
-    normalized = re.sub(r"\bCan (?=you\b)", "can ", normalized)
+    normalized = re.sub(r"\b(?:Can|Could) (?=you\b)", lambda m: m[0].lower(), normalized)
+    normalized = re.sub(rf"(^|[.!?]\s+)Is (?=(?i:{WEEKDAY})\b)", r"\1is ", normalized, flags=re.M)
+    normalized = FRACTION_RE.sub("fraction", RATIO_RE.sub("ratio", normalized))
     normalized = WILL_CONTRACTION_RE.sub(r"\1 will", normalized)
     normalized = re.sub(r"(^|[.!?]\s+)If (?=[A-Z])", r"\1if ", normalized, flags=re.M)
     normalized = re.sub(r"(^|[.!?]\s+)One of\b", r"\1one of", normalized, flags=re.M)
@@ -314,6 +343,14 @@ def verify(
 ) -> dict[str, Any]:
     issues: list[dict[str, Any]] = []
 
+    if written_proportions(source) != written_proportions(candidate):
+        add_issue(issues, "ratio_drift", "Check the proportions written in words.")
+    if exact_strings(CLOCK_WORD, source.casefold()) != exact_strings(CLOCK_WORD, candidate.casefold()):
+        add_issue(issues, "time_drift", "Check the time of day against the original.", severity="warning")
+    if (BELIEF_RE.search(source) and not BELIEF_RE.search(candidate)
+            and CONFIRM_RE.search(candidate) and not CONFIRM_RE.search(source)):
+        add_issue(issues, "certainty_drift", "Check whether a belief turned into a confirmation.", severity="warning")
+
     source_values = exact_values(source)
     candidate_values = exact_values(candidate)
     missing, added = counter_diff(source_values, candidate_values)
@@ -356,6 +393,11 @@ def verify(
     )
     if holds:
         add_issue(issues, "calendar_hold", "The edit requests a new calendar hold.", actual=dict(holds))
+    booked = Counter(BOOKED_RE.findall(normalize_semantics(candidate))) - Counter(
+        BOOKED_RE.findall(normalize_semantics(source))
+    )
+    if booked:
+        add_issue(issues, "calendar_hold", "The edit claims a new calendar hold.", actual=dict(booked))
 
     # Compare polite availability questions alike only when both ask about the same days.
     def questions(text: str) -> Counter:

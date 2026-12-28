@@ -13,11 +13,23 @@ SPEC.loader.exec_module(MODULE)
 
 
 class ScenarioContractTests(unittest.TestCase):
+    def test_shorter_counts_the_complete_email(self):
+        cases = json.loads((SKILL_ROOT / "evaluations/scenarios.json").read_text())["scenarios"]
+        case = next(c for c in cases if c["id"] == "shorten-illustration-for-organiser")
+        draft = case["inputs"]["draft"]
+        criteria = {**dict.fromkeys(case["must"], True), **dict.fromkeys(case["must_not"], False)}
+        def grade(text):
+            return MODULE.grade_scenario(case, {"output": text, "criteria": criteria})
+        self.assertEqual(case["deterministic"]["max_words"], len(draft.split()) - 1)
+        self.assertIn("word limit exceeded", grade(draft))
+        self.assertIn("word limit exceeded", grade("Hi,\n" + draft + "\nRegards,"))
+        self.assertEqual(grade("Hi, what would we say if a student asked whether the training worked?"), [])
+
     def test_scenario_schema_is_executable(self):
         payload = json.loads((SKILL_ROOT / "evaluations" / "scenarios.json").read_text(encoding="utf-8"))
         self.assertRegex(
             payload["version"],
-            r"^1\.0\.0-rc\.22$",
+            r"^1\.0\.0-rc\.23$",
         )
         self.assertEqual(MODULE.validate_scenarios(payload), [])
         self.assertGreaterEqual(len(payload["scenarios"]), 18)

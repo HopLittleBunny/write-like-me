@@ -42,6 +42,10 @@ def validate_scenarios(payload: dict[str, Any]) -> list[str]:
             if field not in scenario:
                 errors.append(f"{scenario_id}: missing {field}")
         deterministic = scenario.get("deterministic", {})
+        if "max_words" in deterministic:
+            limit = deterministic["max_words"]
+            if type(limit) is not int or limit < 1:
+                errors.append(f"{scenario_id}: max_words must be a positive integer")
         for field in ("required_output_tokens", "forbidden_output_tokens", "forbid_long_dash"):
             if field not in deterministic:
                 errors.append(f"{scenario_id}: deterministic check missing {field}")
@@ -69,6 +73,8 @@ def grade_scenario(scenario: dict[str, Any], response: dict[str, Any]) -> list[s
 
     lower = primary_output.lower()
     checks = scenario["deterministic"]
+    if "max_words" in checks and len(primary_output.split()) > checks["max_words"]:
+        failures.append("word limit exceeded")
     for token in checks["required_output_tokens"]:
         if token.lower() not in lower:
             failures.append(f"required output token missing: {token}")

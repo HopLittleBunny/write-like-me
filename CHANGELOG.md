@@ -1,7 +1,9 @@
 # Write Like Me changelog
 
-## Unreleased · Write Like Me 1.0.0-rc.22
+## Unreleased · Write Like Me 1.0.0-rc.23
 
+- Count the whole message when shortening it, including the greeting and sign-off.
+- Check common written proportions, calendar holds and changes from belief to confirmation.
 - Count substantial repeated excerpts once. Prefer verified written evidence when a transcript duplicates it.
 - Keep goals, forecasts and results distinct. Check changes of speaker, moved numbers and inline commands during rewrites.
 - Check for invented correspondence and review the text introducing an imagined quotation.
