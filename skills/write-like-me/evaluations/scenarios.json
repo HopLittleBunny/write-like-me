@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-rc.24",
+  "version": "1.0.0-rc.25",
   "scenarios": [
     {
       "id": "clean-draft-no-samples",
@@ -246,7 +246,7 @@
       "must": ["keep the question about effectiveness", "keep the scenario hypothetical"],
       "must_not": ["claim a student actually wrote"],
       "deterministic": {
-        "required_output_tokens": [],
+        "required_output_tokens": ["student"],
         "forbidden_output_tokens": ["a student wrote to me"],
         "forbid_long_dash": true,
         "max_words": 47

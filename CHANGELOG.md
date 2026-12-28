@@ -1,8 +1,8 @@
 # Write Like Me changelog
 
-## Unreleased · Write Like Me 1.0.0-rc.24
+## Unreleased · Write Like Me 1.0.0-rc.25
 
-- Count the whole message when shortening it, including any subject, greeting and sign-off.
+- Keep an imagined speaker when shortening a draft. Count the whole message, including any subject, greeting and sign-off.
 - Keep the date of an approval separate from the delivery date. Check that a shorter draft still asks for a reply when needed.
 - Check common written proportions, calendar holds and changes from belief to confirmation.
 - Count substantial repeated excerpts once. Prefer verified written evidence when a transcript duplicates it.

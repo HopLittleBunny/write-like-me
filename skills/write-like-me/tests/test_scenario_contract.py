@@ -29,13 +29,14 @@ class ScenarioContractTests(unittest.TestCase):
         response["output"] = "Training\n" + body
         self.assertEqual(MODULE.grade_scenario(case, response), [])
         self.assertIn("word limit exceeded", grade("Hi,\n" + draft + "\nRegards,"))
+        self.assertIn("required output token missing: student", grade("Hi, how would we measure learning?"))
         self.assertEqual(grade("Hi, what would we say if a student asked whether the training worked?"), [])
 
     def test_scenario_schema_is_executable(self):
         payload = json.loads((SKILL_ROOT / "evaluations" / "scenarios.json").read_text(encoding="utf-8"))
         self.assertRegex(
             payload["version"],
-            r"^1\.0\.0-rc\.24$",
+            r"^1\.0\.0-rc\.25$",
         )
         self.assertEqual(MODULE.validate_scenarios(payload), [])
         self.assertGreaterEqual(len(payload["scenarios"]), 18)
