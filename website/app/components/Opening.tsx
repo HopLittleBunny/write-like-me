@@ -42,6 +42,7 @@ export function Copy({ value, sourceId, label = "Copy" }: { value: string; sourc
           await navigator.clipboard.writeText(value);
           set("Copied ✓");
         } catch {
+          if (!currentTarget.isConnected || currentTarget.closest("dialog:not([open])")) return;
           const source = sourceId ? document.getElementById(sourceId) : currentTarget.previousElementSibling;
           const selection = window.getSelection();
           if (source?.textContent === value) selection?.selectAllChildren(source);
@@ -57,14 +58,14 @@ export function Copy({ value, sourceId, label = "Copy" }: { value: string; sourc
 }
 export default function Opening({ download }: { download: string }) {
   const [voice, setVoice] = useState(0),
-    [mode, setMode] = useState(0);
+    [mode, setMode] = useState<number | null>(null);
   const sample = mode === starters.length;
   const [title, prompt] = sample
     ? [
         `Try a ${examples[voice][0].toLowerCase()} opening`,
         `Use this line for tone only: “${examples[voice][1]}” My notes: We promote our best problem solver, then ask them to delegate. Write two lines for LinkedIn. Use only facts from my notes. Don’t add numbers, timeframes, events or personal experience.`,
       ]
-    : starters[mode];
+    : starters[mode ?? 0];
   const ref = useRef<HTMLDialogElement>(null);
   return (
     <div className="ink">
@@ -184,18 +185,20 @@ export default function Opening({ download }: { download: string }) {
           </button>
         ))}
       </div>
-      <dialog className="promptBox" ref={ref} aria-labelledby="starter">
+      <dialog className="promptBox" ref={ref} aria-labelledby="starter" onClose={() => setMode(null)}>
         <form method="dialog">
           <button aria-label="Close">×</button>
         </form>
         <h2 id="starter">{title}</h2>
-        Copy the prompt. In ChatGPT, choose Connect and sign in if asked. Keep Write Like Me selected and replace any prefilled question. If the plugin name disappears, select it again before sending.{" "}
+        Copy the prompt. Connect and sign in if asked. Choose “Try in chat” and replace any prefilled question. Select Write Like Me again if it disappears.{" "}
         {sample ? "Check that the post uses only the facts in the notes." : "Add your text before sending."}
-        <p>{prompt}</p>
-        <Copy key={mode} value={prompt} />
-        <a className="launch" href={chat}>
-          Open in ChatGPT ↗
-        </a>
+        <p id="starter-text">{prompt}</p>
+        <div className="promptActions">
+          <Copy key={mode} value={prompt} sourceId="starter-text" />
+          <a className="launch" href={chat}>
+            Open in ChatGPT ↗
+          </a>
+        </div>
       </dialog>
     </div>
   );
