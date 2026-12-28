@@ -58,15 +58,22 @@ export function Copy({ value, sourceId, label = "Copy" }: { value: string; sourc
 }
 export default function Opening({ download }: { download: string }) {
   const [voice, setVoice] = useState(0),
-    [mode, setMode] = useState<number | null>(null);
+    [mode, setMode] = useState(0),
+    [attempt, setAttempt] = useState(0);
   const sample = mode === starters.length;
   const [title, prompt] = sample
     ? [
         `Try a ${examples[voice][0].toLowerCase()} opening`,
         `Use this line for tone only: “${examples[voice][1]}” My notes: We promote our best problem solver, then ask them to delegate. Write two lines for LinkedIn. Use only facts from my notes. Don’t add numbers, timeframes, events or personal experience.`,
       ]
-    : starters[mode ?? 0];
+    : starters[mode];
   const ref = useRef<HTMLDialogElement>(null);
+  function openStarter(nextMode: number) {
+    setMode(nextMode);
+    // Each opening owns its text selection and clipboard feedback, even on a quick retry.
+    setAttempt(n => n + 1);
+    ref.current?.showModal();
+  }
   return (
     <div className="ink">
       <header className="mast">
@@ -151,10 +158,7 @@ export default function Opening({ download }: { download: string }) {
           <div className="toneActions">
             <button
               aria-haspopup="dialog"
-              onClick={() => {
-                setMode(starters.length);
-                ref.current?.showModal();
-              }}
+              onClick={() => openStarter(starters.length)}
             >
               Try this tone →
             </button>
@@ -175,26 +179,23 @@ export default function Opening({ download }: { download: string }) {
         {starters.map(([name], i) => (
           <button
             key={name}
-            onClick={() => {
-              setMode(i);
-              ref.current?.showModal();
-            }}
+            onClick={() => openStarter(i)}
           >
             <span>0{i + 1}</span>
             {name} →
           </button>
         ))}
       </div>
-      <dialog className="promptBox" ref={ref} aria-labelledby="starter" onClose={() => setMode(null)}>
+      <dialog className="promptBox" ref={ref} aria-labelledby="starter">
         <form method="dialog">
           <button aria-label="Close">×</button>
         </form>
         <h2 id="starter">{title}</h2>
         Copy the prompt. Connect and sign in if asked. Choose “Try in chat” and replace any prefilled question. Select Write Like Me again if it disappears.{" "}
         {sample ? "Check that the post uses only the facts in the notes." : "Add your text before sending."}
-        <p id="starter-text">{prompt}</p>
+        <p id="starter-text" key={attempt}>{prompt}</p>
         <div className="promptActions">
-          <Copy key={mode} value={prompt} sourceId="starter-text" />
+          <Copy key={attempt} value={prompt} sourceId="starter-text" />
           <a className="launch" href={chat}>
             Open in ChatGPT ↗
           </a>
