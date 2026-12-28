@@ -189,7 +189,7 @@ export default function Opening({ download }: { download: string }) {
           <button aria-label="Close">×</button>
         </form>
         <h2 id="starter">{title}</h2>
-        Copy the prompt. In ChatGPT, choose Connect and sign in if asked. With Write Like Me selected, replace any prefilled question with the prompt.{" "}
+        Copy the prompt. In ChatGPT, choose Connect and sign in if asked. Keep Write Like Me selected and replace any prefilled question. If the plugin name disappears, select it again before sending.{" "}
         {sample ? "Check that the post uses only the facts in the notes." : "Add your text before sending."}
         <p>{prompt}</p>
         <Copy key={mode} value={prompt} />
