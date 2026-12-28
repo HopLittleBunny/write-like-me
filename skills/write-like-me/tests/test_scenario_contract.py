@@ -22,6 +22,12 @@ class ScenarioContractTests(unittest.TestCase):
             return MODULE.grade_scenario(case, {"output": text, "criteria": criteria})
         self.assertEqual(case["deterministic"]["max_words"], len(draft.split()) - 1)
         self.assertIn("word limit exceeded", grade(draft))
+        body = " ".join(draft.split()[2:])
+        response = {"output": "A thought on measuring training effectiveness\n" + body,
+                    "primary_output": body, "criteria": criteria}
+        self.assertIn("word limit exceeded", MODULE.grade_scenario(case, response))
+        response["output"] = "Training\n" + body
+        self.assertEqual(MODULE.grade_scenario(case, response), [])
         self.assertIn("word limit exceeded", grade("Hi,\n" + draft + "\nRegards,"))
         self.assertEqual(grade("Hi, what would we say if a student asked whether the training worked?"), [])
 
@@ -29,7 +35,7 @@ class ScenarioContractTests(unittest.TestCase):
         payload = json.loads((SKILL_ROOT / "evaluations" / "scenarios.json").read_text(encoding="utf-8"))
         self.assertRegex(
             payload["version"],
-            r"^1\.0\.0-rc\.23$",
+            r"^1\.0\.0-rc\.24$",
         )
         self.assertEqual(MODULE.validate_scenarios(payload), [])
         self.assertGreaterEqual(len(payload["scenarios"]), 18)

@@ -51,7 +51,7 @@ python3 scripts/evaluate_scenarios.py \
 
 Repeat for Claude. The `criteria` values may be assigned by a blinded human reviewer or a model-assisted reviewer, but critical token, leakage, factual, and long-dash checks remain deterministic. Any critical failure blocks release rather than being averaged into a score.
 
-Required and forbidden content tokens are checked against `primary_output` when it is supplied. The long-dash check covers the full user-visible `output`, including explanations and onboarding.
+Required and forbidden content tokens are checked against `primary_output` when it is supplied. A maximum word count covers the full reply, including any subject line, greeting and sign-off, even when the recorded primary draft is shorter. The long-dash check covers the full user-visible `output`, including explanations and onboarding.
 
 During incremental smoke testing, add `--allow-partial` to grade recorded scenarios and leave the rest explicitly pending. A release run must omit `--allow-partial` so every scenario is required.
 

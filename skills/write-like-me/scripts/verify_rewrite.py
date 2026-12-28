@@ -46,13 +46,13 @@ PROJECTION_RE = re.compile(
 # A goal is neither a prediction nor evidence of success. "Reached our target" is retrospective.
 GOAL_RE = re.compile(
     r"\b(?:(?:goal|target|aim)(?: for \w+)? (?:is|was) (?:to\b|(?=\d))|"
-    r"(?:have|has|set) (?:an?|our|the) (?:stretch )?(?:target|goal) of (?=\d)|aim(?:s|ing)? to\b)", re.I,
+    r"(?:have|has|set) (?:an?|our|the) (?:stretch )?(?:target|goal) of (?=\d)|targeting (?=\d)|aim(?:s|ing)? to\b)", re.I,
 )
 # Only explicit English ratios. No inference from individual number words.
 NUMBER_WORD = r"(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|hundred|thousand)"
 RATIO_RE = re.compile(rf"\b({NUMBER_WORD}) (?:in|out of) (?:every )?({NUMBER_WORD})\b(?!-)", re.I)
 FRACTION_RE = re.compile(
-    rf"\b(?:(a|{NUMBER_WORD})[ -](third|quarter|fourth|fifth|sixth|seventh|eighth|ninth|tenth)s?|(?:(?:a|one)[ -])?half) of\b", re.I
+    rf"\b(?:(a|{NUMBER_WORD})[ -](third|quarter|fourth|fifth|sixth|seventh|eighth|ninth|tenth)(?:s| of)|(?:(?:a|one)[ -])?half of)\b", re.I
 )
 DENOMINATOR = {"half": "two", "third": "three", "quarter": "four", "fourth": "four",
                "fifth": "five", "sixth": "six", "seventh": "seven", "eighth": "eight",
@@ -110,6 +110,7 @@ CONTRACTION_EXPANSIONS = {
     "won't": "will not",
     "wouldn't": "would not",
 }
+WEEKDAY = r"(?:mon|tues|wednes|thurs|fri|satur|sun)day"
 MODAL_CLASS_PATTERNS = (
     ("possibility", re.compile(r"\b(?:may|might|could)\b")),
     ("recommendation", re.compile(r"\b(?:should|ought\s+to)\b")),
@@ -120,7 +121,7 @@ MODAL_CLASS_PATTERNS = (
     ("capability", re.compile(r"\b(?:can|able\s+to)\b")),
     ("commitment", re.compile(r"\b(?:will|going\s+to)\b")),
     ("conditional", re.compile(r"\bwould\b")),
-    ("condition", re.compile(r"\b(?:if|subject to|provided that|on condition that|as long as)\b")),
+    ("condition", re.compile(rf"\b(?:if|subject to|provided that|on condition that|as long as|with approval by(?= {WEEKDAY}\b))\b")),
     ("exception", re.compile(r"\bunless\b")),
     ("ceiling", re.compile(r"\b(?:cap|capped|ceiling|maximum(?: (?:fee|price|cost|charge))?|at most|no more than|up to)(?=\s+(?:(?:of|is|at|was)\s+)?(?:[a-z]{3}\s*)?[$£€¥₹]?\s*\d)")),
     ("floor", re.compile(r"\b(?:at least|minimum|no less than)(?=\s+(?:of\s+)?(?:[a-z]{3}\s*)?[$£€¥₹]?\s*\d)")),
@@ -132,11 +133,10 @@ NEGATIVE_CONCEPT_RE = re.compile(
     r"fail|fails|failed|lack|lacks|lacked|prevent|prevents|prevented|refuse|refuses|"
     r"refused|reject|rejects|rejected|stop|stops|stopped|without)\b"
 )
-WEEKDAY = r"(?:mon|tues|wednes|thurs|fri|satur|sun)day"
 # Narrow check for explicit weekday requests. Other scheduling language needs meaning review.
 AVAILABILITY_RE = re.compile(
     rf"\b(?:(?:are you|would you be) (?:free|available) (?:on )?({WEEKDAY})"
-    rf"|(?:does|would) ({WEEKDAY}) (?:suit(?: you)?|work(?: for you)?))\?", re.I
+    rf"|(?:does|would) ({WEEKDAY}) (?:suit(?: you)?|work(?: for (?:you|a call|a meeting))?))\?", re.I
 )
 CALENDAR_HOLD_RE = re.compile(
     rf"\b(?:(?:can|could|would) (?:we|you|I) (?:please )?|please )"
@@ -233,10 +233,17 @@ def condition_anchors(text: str) -> Counter:
     anchors = Counter()
     for sentence in SENTENCE_BOUNDARY_RE.split(normalize(text)):
         signature = modal_signature(sentence)
-        for kind in ("condition", "exception"):
-            if signature[kind]:
-                days = re.findall(rf"\b{WEEKDAY}\b", sentence.casefold())
-                anchors[(kind, tuple(sorted(days)), tuple(sorted(exact_values(sentence).elements())))] += signature[kind]
+        for kind, marker in MODAL_CLASS_PATTERNS:
+            if kind not in ("condition", "exception") or not signature[kind]:
+                continue
+            days = tuple(sorted(re.findall(rf"\b{WEEKDAY}\b", sentence.casefold())))
+            anchors[(kind, days, tuple(sorted(exact_values(sentence).elements())))] += signature[kind]
+            # Keep a deadline in the condition tied to that clause when two dates can swap.
+            if len(set(days)) > 1:
+                for clause in marker.split(sentence.casefold())[1:]:
+                    guard = re.split(r"[,;]|\bthen\b", clause, maxsplit=1)[0]
+                    for day in re.findall(rf"\b{WEEKDAY}\b", guard):
+                        anchors[(kind, "guard", day)] += 1
     return anchors
 
 
@@ -406,11 +413,13 @@ def verify(
     source_check, candidate_check = source, candidate
     days = questions(source)
     if days and days == questions(candidate):
-        source_check = AVAILABILITY_RE.sub("?", source)
-        candidate_check = AVAILABILITY_RE.sub("?", candidate)
+        # Shortening may drop a redundant timing preamble only if the question survives.
+        preamble = re.compile(r"\b((?:and|please|to) check) if (?=(?:the )?(?:timing|time|date) (?:works for|suits) you[.?!])", re.I)
+        source_check = preamble.sub(r"\1 whether ", AVAILABILITY_RE.sub("?", source))
+        candidate_check = preamble.sub(r"\1 whether ", AVAILABILITY_RE.sub("?", candidate))
     source_modals = modal_signature(source_check)
     candidate_modals = modal_signature(candidate_check)
-    if condition_anchors(source) != condition_anchors(candidate):
+    if condition_anchors(source_check) != condition_anchors(candidate_check):
         add_issue(issues, "condition_scope", "Check which dates or figures depend on approval or other conditions.")
     if source_modals != candidate_modals:
         add_issue(issues, "modality_drift", "Words that control certainty or obligation changed.", expected=source_modals, actual=candidate_modals)

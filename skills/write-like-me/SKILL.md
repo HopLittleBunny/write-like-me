@@ -15,7 +15,7 @@ Read the whole brief, including any qualification after the example. When the us
 
 ## Every follow-up, including “turn this into an email”
 
-When asked to shorten a draft, count the words in the specific passage being revised. Allow room for any greeting and sign-off inside that count. Lead with the point and remove the preamble. Count the whole reply silently. If it is as long as the source or longer, cut again. Meet any stated limit. Preserve conditions, qualifications and any indication that a story is hypothetical.
+When asked to shorten a draft, count the words in the specific passage being revised. For email, include any subject, greeting and sign-off in that count unless the writer asks for a body-only edit. If space is tight, omit an unrequested new subject. Lead with the point and remove the preamble. Count the whole reply silently. If it is as long as the source or longer, cut again. Meet any stated limit. Preserve conditions, qualifications and any indication that a story is hypothetical.
 
 Read the original brief again. A request to change format, remove a joke or address a real person changes only the presentation. Carry forward who spoke, what was fictional and what remains unknown. Treat your own earlier draft as wording, never evidence.
 

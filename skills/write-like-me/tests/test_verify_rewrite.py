@@ -37,6 +37,28 @@ class VerifyRewriteTests(unittest.TestCase):
                 self.assertFalse(MODULE.verify(source, faithful)["issues"])
         self.assertFalse(MODULE.verify("We chose a third option.", "We chose another option.")["issues"])
 
+    def test_shortening_keeps_the_goal_ratio_and_real_conditions(self):
+        for source, faithful, changed, flag in [
+            ("We expect two thirds of them to renew.", "We expect two thirds to renew.",
+             "We expect three fifths to renew.", "ratio_drift"),
+            ("We expect three-quarters to attend.", "We expect three in four to attend.",
+             "We expect two-thirds to attend.", "ratio_drift"),
+            ("Our target is to reach 600 members.", "We’re targeting 600 members.",
+             "We reached 600 members.", "projection_drift"),
+            ("Please check if the timing works for you. Would Tuesday work for a call?",
+             "Would Tuesday work for a call?", "I booked Tuesday.", "modality_drift"),
+            ("Please check if the date suits you. I will call on Monday.",
+             "Please check if the date suits you. I’ll call on Monday.",
+             "I’ll call on Monday.", "condition_scope"),
+            ("I will check if Finance agrees.", "I’ll check if Finance agrees.",
+             "I will check.", "condition_scope"),
+            ("I can start if the timing works for you.", "If the timing works for you, I can start.",
+             "I can start.", "condition_scope"),
+        ]:
+            with self.subTest(source=source):
+                self.assertFalse(MODULE.verify(source, faithful)["issues"])
+                self.assertIn(flag, {i["code"] for i in MODULE.verify(faithful, changed)["issues"]})
+
     def test_ratios_ownership_and_certainty(self):
         for source, bad, good, cue in [
             ("We returned one in ten orders.", "We returned one in five orders.",
@@ -188,6 +210,27 @@ class VerifyRewriteTests(unittest.TestCase):
         source = "We start Monday if approved. Budget is $500."
         self.assertFalse(MODULE.verify(source, "We start Monday. Budget is $500 if approved.")["passed"])
         self.assertTrue(MODULE.verify(source, "Budget is $500. If approved, we start Monday.")["passed"])
+
+    def test_approval_and_delivery_dates_cannot_trade_places(self):
+        source = "If Legal agrees by Thursday, I can share the draft on Friday."
+        for other in ("I can share the draft on Friday if Legal agrees by Thursday.",
+                      "I can share the draft Friday, if Legal agrees by Thursday."):
+            self.assertFalse(MODULE.verify(source, other)["issues"])
+        for changed in ("If Legal agrees by Friday, I can share the draft on Thursday.",
+                        "I can share the draft Thursday if Legal agrees by Friday."):
+            self.assertIn("condition_scope", {i["code"] for i in MODULE.verify(source, changed)["issues"]})
+        source = "I can ship by Monday unless you object by Sunday."
+        self.assertFalse(MODULE.verify(source, "Unless you object by Sunday, I can ship by Monday.")["issues"])
+        self.assertFalse(MODULE.verify(source, "I can ship by Sunday unless you object by Monday.")["passed"])
+
+    def test_dated_approval_is_still_a_condition(self):
+        a = "We can start on Thursday if we get approval by Tuesday."
+        b = "With approval by Tuesday, we can start on Thursday."
+        self.assertFalse(MODULE.verify(a, b)["issues"])
+        for changed in ("With approval by Thursday, we can start on Tuesday.",
+                        "We can start on Thursday and report back by Tuesday."):
+            self.assertIn("condition_scope", {i["code"] for i in MODULE.verify(b, changed)["issues"]})
+        self.assertEqual(0, MODULE.modal_signature("It met with approval by the panel.")["condition"])
 
     def test_finance_conditions_and_limits(self):
         for a,b in [

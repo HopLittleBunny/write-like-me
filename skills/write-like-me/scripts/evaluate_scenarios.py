@@ -73,7 +73,7 @@ def grade_scenario(scenario: dict[str, Any], response: dict[str, Any]) -> list[s
 
     lower = primary_output.lower()
     checks = scenario["deterministic"]
-    if "max_words" in checks and len(primary_output.split()) > checks["max_words"]:
+    if "max_words" in checks and max(len(output.split()), len(primary_output.split())) > checks["max_words"]:
         failures.append("word limit exceeded")
     for token in checks["required_output_tokens"]:
         if token.lower() not in lower:
