@@ -39,7 +39,12 @@ URL_RE = re.compile(r"\bhttps?://[^\s<>()\[\]{}]+", re.I)
 EMAIL_RE = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
 QUOTE_RE = re.compile(r"[\"“]([^\"”\n]{2,500})[\"”]")
 INLINE_CODE_RE = re.compile(r"(?<!`)`[^`\r\n]+`(?!`)")
-PROJECTION_RE = re.compile(r"\b(?:forecast(?:s|ed)?|projected|projections?|expected|estimate[ds]?|anticipated|predicted)\b", re.I)
+PROJECTION_RE = re.compile(
+    r"\b(?:forecast(?:s|ed)?|projected|projections?|expect(?:s|ed)?(?: an? estimated)?|"
+    r"estimate[ds]?|anticipated|predicted)\b", re.I,
+)
+# A goal is neither a prediction nor evidence of success. "Reached our target" is retrospective.
+GOAL_RE = re.compile(r"\b(?:(?:goal|target|aim) (?:is|was) to|(?:aim|aims|aiming) to)\b", re.I)
 # These cues can justify a review but do not establish whether a claim is true.
 EXPLANATION_RE = re.compile(r"\b(?:because|due to|owing to|caused by|as a result of)\b", re.I)
 FEELING_RE = re.compile(
@@ -247,6 +252,7 @@ def polarity_sentences(text: str) -> list[str]:
 
 def named_entity_candidates(text: str) -> set[str]:
     normalized = re.sub(r"(^|[.!?]\s+)Still (?=waiting\b)", r"\1still ", normalize(text), flags=re.M)
+    normalized = re.sub(r"(^|[.!?]\s+)Allow (?=(?:up to |at least )?\d)", r"\1allow ", normalized, flags=re.M)
     normalized = re.sub(r"\bCan (?=you\b)", "can ", normalized)
     normalized = WILL_CONTRACTION_RE.sub(r"\1 will", normalized)
     normalized = re.sub(r"(^|[.!?]\s+)If (?=[A-Z])", r"\1if ", normalized, flags=re.M)
@@ -328,8 +334,9 @@ def verify(
            for pattern in (EXPLANATION_RE, FEELING_RE)):
         add_issue(issues, "inferred_explanation", "Check the source for the added reason or emotion.", severity="warning")
 
-    if len(PROJECTION_RE.findall(source)) != len(PROJECTION_RE.findall(candidate)):
-        add_issue(issues, "projection_drift", "Check whether an estimate or forecast became an actual result or vice versa.")
+    if any(len(pattern.findall(source)) != len(pattern.findall(candidate))
+           for pattern in (PROJECTION_RE, GOAL_RE)):
+        add_issue(issues, "projection_drift", "Check whether a goal, forecast or actual result changed status.")
 
     for label, pattern in (("url", URL_RE), ("email", EMAIL_RE), ("code", INLINE_CODE_RE)):
         expected = exact_strings(pattern, source)
@@ -454,9 +461,9 @@ def check_illustration(candidate: str) -> dict:
     """Conservative check for unframed first-person sketches in observer mode."""
     # Only an attributed, clearly imagined quote can contain a character's “I”.
     narrative = re.sub(
-        r'\b(?:imagine|suppose|picture|might (?:say|think|ask)|could (?:say|think|ask))\b'
-        r'[^.!?“"\n]{0,100}\s*[“"][^”"]+[”"]',
-        " ", candidate, flags=re.I,
+        r'(\b(?:imagine|suppose|picture|might (?:say|think|ask)|could (?:say|think|ask))\b'
+        r'[^.!?“"\n]{0,100}(?:\. (?:she|he|they) (?:thinks?|says?|asks?)[,:]?)?)\s*[“"][^”"\n]+[”"]',
+        r"\1 ", candidate, flags=re.I,
     )
     event = re.search(
         r"\b(?:I (?:was|am|got|had|resigned|left|joined|earned|received|accepted|declined|became|took|started)"
@@ -465,8 +472,8 @@ def check_illustration(candidate: str) -> dict:
     )
     # A reported conversation can claim personal experience without an “I” subject.
     reported = any(
-        re.search(r"\b(?:(?:asked|told|reminded|said to|called|emailed) (?:me|us)|"
-                  r"(?:I|we) (?:once )?(?:asked|called|emailed|told)|we were (?:asked|told))\b", clause, re.I)
+        re.search(r"\b(?:(?:asked|told|reminded|said to|called|emailed|wrote to) (?:me|us)|"
+                  r"(?:I|we) (?:once )?(?:asked|called|emailed|told|wrote to)|we were (?:asked|told))\b", clause, re.I)
         and not re.match(r"\s*(?:if|what if|imagine|suppose|picture)\b", clause, re.I)
         for clause in SENTENCE_BOUNDARY_RE.split(narrative)
     )

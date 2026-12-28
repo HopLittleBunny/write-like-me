@@ -78,6 +78,16 @@ class VoiceChoices(unittest.TestCase):
                      "If a friend asked me that, I would pause.", "Imagine someone asking me that question."):
             self.assertTrue(check.check_illustration(line)["passed"], line)
 
+    def test_imagined_quote_cannot_hide_a_personal_event(self):
+        for line in ("A student wrote to me about the workshop.", "We wrote to a client.",
+                     "I resigned. Imagine a manager saying, “I got the job!”",
+                     "Imagine the meeting where I resigned and said, “I got the job!”",
+                     "Imagine a meeting. I received a letter. “I got the job!”"):
+            self.assertFalse(check.check_illustration(line)["passed"], line)
+        for line in ("What if a student wrote to me about the workshop?",
+                     "Imagine an applicant reading the email. She thinks, “I got the job!”"):
+            self.assertTrue(check.check_illustration(line)["passed"], line)
+
     def test_conditional_paraphrase(self):
         a = "We can start Monday if finance approves. The fee is capped at $4,800. Please reply by Thursday."
         b = "We can start Monday, as long as finance approves. The fee is capped at $4,800. Could you reply by Thursday? Thanks!"

@@ -12,6 +12,22 @@ SPEC.loader.exec_module(MODULE)
 
 class VerifyRewriteTests(unittest.TestCase):
 
+    def test_goals_forecasts_and_results_are_distinct(self):
+        goal = "The target is to serve 450 families."
+        forecast = "We expect to serve 450 families."
+        actual = "We served 450 families."
+        for a, b in [(goal, actual), (forecast, actual), (goal, forecast), (actual, goal)]:
+            self.assertIn("projection_drift", {i["code"] for i in MODULE.verify(a, b)["issues"]})
+        self.assertTrue(MODULE.verify(goal, "Our goal is to serve 450 families.")["passed"])
+        self.assertTrue(MODULE.verify("The pilot is forecast to save 8%.", "We expect the pilot to save 8%.")["passed"])
+        self.assertTrue(MODULE.verify("We reached our target of 450.", "We served all 450.")["passed"])
+
+    def test_allow_before_time_limit_is_an_instruction(self):
+        source = "Allow up to 75 minutes for induction."
+        self.assertTrue(MODULE.verify(source, "Leave up to 75 minutes for induction.")["passed"])
+        self.assertFalse(MODULE.verify(source, "Allow 75 minutes for induction.")["passed"])
+        self.assertIn("Allow", MODULE.named_entity_candidates("I called Allow yesterday."))
+
     def test_attribution_and_unsupported_explanations(self):
         before = "Sam drew the map. Jo sent the invitations."
         swapped = "Jo drew the map. Sam sent the invitations."

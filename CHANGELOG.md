@@ -1,9 +1,10 @@
 # Write Like Me changelog
 
-## Unreleased · Write Like Me 1.0.0-rc.21
+## Unreleased · Write Like Me 1.0.0-rc.22
 
 - Count substantial repeated excerpts once. Prefer verified written evidence when a transcript duplicates it.
-- Check forecasts, changes of speaker, moved numbers and inline commands during rewrites.
+- Keep goals, forecasts and results distinct. Check changes of speaker, moved numbers and inline commands during rewrites.
+- Check for invented correspondence and review the text introducing an imagined quotation.
 - Offer a read-only comparison of three or more edits for one audience. Saving still requires confirmation.
 - Include an interactive email example in the comparison guide.
 
