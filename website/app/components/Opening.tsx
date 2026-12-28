@@ -32,8 +32,8 @@ const starters = [
     "Continue from my opening in the same voice and rhythm. Ask about anything you would have to invent. Here’s my opening…",
   ],
 ];
-export function Copy({ value, sourceId }: { value: string; sourceId?: string }) {
-  const [status, set] = useState("Copy");
+export function Copy({ value, sourceId, label = "Copy" }: { value: string; sourceId?: string; label?: string }) {
+  const [status, set] = useState(label);
   return (
     <button
       className="inkCopy"
@@ -47,7 +47,7 @@ export function Copy({ value, sourceId }: { value: string; sourceId?: string }) 
           if (source?.textContent === value) selection?.selectAllChildren(source);
           set(selection?.toString() === value ? "Selected. Use Copy." : "Select the text to copy");
         }
-        setTimeout(() => set("Copy"), 2500);
+        setTimeout(() => set(label), 2500);
       }}
       aria-live="polite"
     >

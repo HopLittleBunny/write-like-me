@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Copy } from "../components/Opening";
 import { observations } from "./observations.mjs";
 
 const example = "Could we move our call to Friday?\n\nI’m around in the afternoon if that’s easier.";
@@ -10,6 +11,7 @@ export default function VoiceFile() {
   const [post, setPost] = useState("");
   const [sample, setSample] = useState("");
   const [forEmail, setForEmail] = useState(true);
+  const [testKind, setTestKind] = useState("email");
   const suggestions = observations(sample);
   const rules = forEmail ? email : post;
   const sections = [
@@ -17,6 +19,14 @@ export default function VoiceFile() {
     post.trim() && "## LinkedIn posts\n" + post.trim(),
   ].filter(Boolean);
   const file = sections.length ? "# My writing preferences\n\n" + sections.join("\n\n") + "\n" : "";
+
+  const kind = email.trim() && post.trim() ? testKind : email.trim() ? "email" : "post";
+  const isEmail = kind === "email";
+  const task = isEmail
+    ? "Write a two-sentence client email asking if they can review a proposal next week. No deadline has been agreed."
+    : "Write the first two lines of a LinkedIn post about promoting a good problem solver and asking them to delegate. Keep it a general observation. Avoid implying it happened to me.";
+  const next = task + "\n\nUse this writing preference for style only. Use only the facts above.\n" +
+    (isEmail ? email : post).trim();
 
   return (
     <section className="voice-builder profile-editor" aria-labelledby="file-title">
@@ -78,6 +88,22 @@ export default function VoiceFile() {
           : <button className="button button-dark" disabled>Download voice.md</button>}
         {file && <button type="button" onClick={() => { setEmail(""); setPost(""); setSample(""); }}>{sample ? "Clear sample and rules" : "Clear both fields"}</button>}
       </div>
+      {file && <div id="try-next">
+        <h4>Try your rule on a new topic</h4>
+        {email.trim() && post.trim() && <label>Which rules should travel?
+          <select id="next-kind" value={kind} onChange={event => setTestKind(event.target.value)}>
+            <option value="email">Client emails only</option>
+            <option value="post">LinkedIn posts only</option>
+          </select>
+        </label>}
+        <p>Check the text below. Only your {isEmail ? "email" : "LinkedIn"} rules go with this example. Remove private details before copying.</p>
+        <pre id="next-text">{next}</pre>
+        <div className="next-links">
+          <Copy key={next} value={next} label="Copy for a new chat" sourceId="next-text" />
+          <a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5" target="_blank" rel="noopener noreferrer">Open Write Like Me ↗</a>
+        </div>
+        <p>Choose “Try in chat” and paste in a fresh chat. {isEmail ? "Did the draft ask for a review without inventing a deadline?" : "Did the opening make the point without inventing a promotion for you?"}</p>
+      </div>}
       <p>Attach the file to a new chat in ChatGPT or Claude. Try the same brief in both and <a href="#profile-test">compare the drafts</a>. Check the facts as well as the tone.</p>
     </section>
   );
