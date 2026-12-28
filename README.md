@@ -4,7 +4,7 @@ Turn rough notes into emails and LinkedIn posts in your own voice. Write Like Me
 
 **Can a new chat remember how you write to one person?** Jo ends emails to Pat with “Kind regards” and uses “Cheers” for everyone else. What happens when she writes to Lee *about* Pat?
 
-[Read Jo’s two rules](website/public/jo-write-like-me.md) · [Save the sample file (.md)](https://hoplittlebunny.github.io/write-like-me/jo-write-like-me.md) · [Open Write Like Me in ChatGPT · rc.14](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5)
+[Read Jo’s two rules](website/public/jo-write-like-me.md) · [Save the sample file (.md)](https://hoplittlebunny.github.io/write-like-me/jo-write-like-me.md) · [Open Write Like Me in ChatGPT · rc.20](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5)
 
 Try the same brief in two fresh chats with the same model and Write Like Me selected. Run it first **without a file**, then **with the file** attached. Use the same settings. If the file opens as text, save it as Markdown. Paste just this brief.
 
@@ -18,7 +18,7 @@ In a [separate maker test](website/public/three-emails.txt), both profiles got a
 
 **Make it yours.** Start with one English sample you wrote or answer two short questions. Approve only the rules you want, review the Markdown and attach it in a fresh chat. HopLittleBunny charges $0. Your provider’s plan and privacy settings apply.
 
-**Gemini chat pilot** · [Download the Gemini ZIP](https://github.com/HopLittleBunny/write-like-me/releases/download/v1.0.0-rc.14/write-like-me-gemini-20261226.zip). Upload it intact in [Gemini Skills](https://gemini.google.com/customize/skills) where available, then select the skill in a standard chat. This edition uses conversation instructions only. It excludes local scripts, document builders and background tasks.
+**Gemini chat pilot** · [Download the Gemini ZIP](https://github.com/HopLittleBunny/write-like-me/releases/download/v1.0.0-rc.20/write-like-me-gemini-20261226.zip). Upload it intact in [Gemini Skills](https://gemini.google.com/customize/skills) where available, then select the skill in a standard chat. This edition uses conversation instructions only. It excludes local scripts, document builders and background tasks.
 
 ## Try an email without sharing your inbox
 
@@ -62,7 +62,7 @@ Ask for `MY_WRITING_PATTERN.md`, review the changes you want and attach the file
 
 [Compare Write Like Me with ChatGPT Writing Style, Grammarly and other tools](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/). Try the same facts with two audiences. Does the joke stay out of the client email?
 
-**Learn more:** [Website](https://hoplittlebunny.github.io/write-like-me/?utm_source=github&utm_medium=referral&utm_campaign=readme) · [Two-minute test](https://hoplittlebunny.github.io/write-like-me/test/#quick-start) · [Manual downloads · rc.14](https://github.com/HopLittleBunny/write-like-me/releases/tag/v1.0.0-rc.14) · [MIT License](LICENSE)
+**Learn more:** [Website](https://hoplittlebunny.github.io/write-like-me/?utm_source=github&utm_medium=referral&utm_campaign=readme) · [Two-minute test](https://hoplittlebunny.github.io/write-like-me/test/#quick-start) · [Manual downloads · rc.20](https://github.com/HopLittleBunny/write-like-me/releases/tag/v1.0.0-rc.20) · [MIT License](LICENSE)
 
 Write Like Me is an open-source AI writing skill that combines semantic safeguards with applied linguistic evidence. It can clean or audit a one-off draft, learn a portable writing pattern from genuine samples or a few natural answers, rewrite new material in that pattern, and learn only the corrections the user explicitly confirms.
 
@@ -209,7 +209,7 @@ npx skills@1.12.2 add HopLittleBunny/write-like-me --list
 npx skills@1.12.2 add HopLittleBunny/write-like-me --skill write-like-me
 ```
 
-Open [Write Like Me — Voice Pattern](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5) in ChatGPT. For manual setup, choose the rc.14 ZIP for your host. Try “Friday delivery possible if approved by Tuesday. Ask for approval.” Check that Friday stays conditional.
+Open [Write Like Me — Voice Pattern](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5) in ChatGPT. For manual setup, choose the rc.20 ZIP for your host. Try “Friday delivery possible if approved by Tuesday. Ask for approval.” Check that Friday stays conditional.
 
 ### Codex or another OpenAI plugin host
 

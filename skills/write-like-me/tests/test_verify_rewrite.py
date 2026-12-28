@@ -48,6 +48,28 @@ class VerifyRewriteTests(unittest.TestCase):
         self.assertFalse(MODULE.verify(source, candidate.replace("Does Wednesday suit you?", "Wednesday is booked."))["passed"])
         self.assertFalse(MODULE.verify("Would you be free on Friday if approved?", "Does Friday suit?")["passed"])
 
+    def test_swapped_promises_change_the_meaning_even_when_counts_match(self):
+        for source, candidate in [
+            ("I can send the quote on Friday. I will send the invoice on Monday.",
+             "I will send the quote on Friday. I can send the invoice on Monday."),
+            ("We might call Lee and we’ll email Pat.", "We’ll call Lee and we might email Pat."),
+            ("I’ll file the report. We can file the report.", "We’ll file the report. I can file the report."),
+        ]:
+            with self.subTest(source=source):
+                result = MODULE.verify(source, candidate)
+                self.assertFalse(result["passed"])
+                self.assertIn("commitment_scope", {issue["code"] for issue in result["issues"]})
+
+    def test_reordered_or_rephrased_promises_keep_their_scope(self):
+        source = "I can send the quote on Friday. I will send the invoice on Monday."
+        for candidate in [
+            "I’ll send the invoice on Monday. I can send the quote on Friday.",
+            "I can send the quote on Friday and I’ll send the invoice on Monday.",
+            "I can send the quote on Friday. I’ll email the invoice on Monday.",
+        ]:
+            with self.subTest(candidate=candidate):
+                self.assertTrue(MODULE.verify(source, candidate)["passed"])
+
     def test_condition_anchors(self):
         source = "We start Monday if approved. Budget is $500."
         self.assertFalse(MODULE.verify(source, "We start Monday. Budget is $500 if approved.")["passed"])
@@ -134,6 +156,17 @@ class VerifyRewriteTests(unittest.TestCase):
         )
         self.assertIn("Having run", issue["actual"])
         self.assertIn("at my last company", issue["actual"])
+
+    def test_inferred_entities_allow_typographic_apostrophes(self):
+        line = "I’d asked O’Connor. I’m waiting."
+        self.assertTrue(MODULE.verify(line, line)["passed"])
+        self.assertTrue(MODULE.verify(line.replace("’", "'"), line)["passed"])
+        changed = MODULE.verify(line, line.replace("O’Connor", "O’Connell"))
+        self.assertIn("entity_omission", [i["code"] for i in changed["issues"]])
+
+    def test_explicit_entity_is_still_verbatim(self):
+        result = MODULE.verify("O'Connor replied.", "O’Connor replied.", required_entities=["O'Connor"])
+        self.assertIn("entity_omission", [i["code"] for i in result["issues"]])
 
     def test_single_token_name_is_protected(self):
         result = MODULE.verify(

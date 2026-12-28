@@ -172,6 +172,18 @@ def modal_signature(text: str) -> dict[str, int]:
     return {name: len(pattern.findall(normalized)) for name, pattern in MODAL_CLASS_PATTERNS}
 
 
+def promise_scopes(text: str) -> dict[tuple[str, str], set[bool]]:
+    """Compare explicit promises only where the speaker and action match literally."""
+    scopes = {}
+    for clause in re.split(r"(?<=[.!?;,])\s+|\n+| (?:and|but) (?=(?:i|we) )", normalize_semantics(text)):
+        match = re.search(r"\b(i|we) (will|can|could|may|might) (.+)", clause)
+        if match:
+            speaker, modal, action = match.groups()
+            key = (speaker, action.rstrip(" .!?,;"))
+            scopes.setdefault(key, set()).add(modal == "will")
+    return scopes
+
+
 def condition_anchors(text: str) -> Counter:
     """Flag changed amounts or weekdays in conditional sentences for review."""
     anchors = Counter()
@@ -299,6 +311,10 @@ def verify(
         add_issue(issues, "condition_scope", "Check which dates or figures depend on approval or other conditions.")
     if source_modals != candidate_modals:
         add_issue(issues, "modality_drift", "Words that control certainty or obligation changed.", expected=source_modals, actual=candidate_modals)
+    elif source_modals["commitment"]:
+        before, after = promise_scopes(source_check), promise_scopes(candidate_check)
+        if any(before[key].isdisjoint(after[key]) for key in before.keys() & after.keys()):
+            add_issue(issues, "commitment_scope", "Check which action the sender committed to.")
 
     source_negative_sentences = polarity_sentences(source)
     candidate_negative_sentences = polarity_sentences(candidate)
@@ -312,10 +328,12 @@ def verify(
             actual={"candidate_sentences": candidate_negative_sentences},
         )
 
-    required = set(required_entities) | named_entity_candidates(source_check)
-    missing_entities = sorted(entity for entity in required if entity and entity not in candidate)
+    # Inferred names come from normalised text. Explicit requirements stay verbatim.
+    normalized_candidate = normalize(candidate)
+    missing_entities = {name for name in named_entity_candidates(source_check) if name not in normalized_candidate}
+    missing_entities.update(name for name in required_entities if name and name not in candidate)
     if missing_entities:
-        add_issue(issues, "entity_omission", "Named entities from the source are missing.", expected=missing_entities)
+        add_issue(issues, "entity_omission", "Named entities from the source are missing.", expected=sorted(missing_entities))
 
     unsupported_biography: list[str] = []
     for pattern in AUTOBIOGRAPHY_PATTERNS:

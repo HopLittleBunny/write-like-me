@@ -1,6 +1,6 @@
 {
   "name": "write-like-me",
-  "version": "1.0.0-rc.14",
+  "version": "1.0.0-rc.20",
   "description": "Turn rough notes into emails, replies and LinkedIn posts in your own voice. Learn your writing style from examples and reuse preferences you approve.",
   "author": {
     "name": "Amit Sharma",
@@ -28,7 +28,7 @@
   "interface": {
     "displayName": "Write Like Me — Voice Pattern",
     "shortDescription": "Use your own writing style",
-    "longDescription": "Turn rough notes into work emails and LinkedIn posts in your own voice. Rewrite a draft or finish a thought while keeping your facts, point of view and tone. Start with one English sample or two short questions. Review your writing preferences and save the ones you approve in a Markdown file. Attach it yourself to reuse your style in another chat. Personal writing profiles currently support English.",
+    "longDescription": "Turn your English writing samples into a reusable voice profile. Choose what to keep, save it as a Markdown file and attach it in a new chat to draft emails and posts that sound more like you.\n\nStart with one sample or answer two quick questions for a first draft. Turn rough notes into a LinkedIn post, rewrite an email or finish a thought. Check the facts and wording before you send it.",
     "developerName": "Amit Sharma",
     "category": "Communication",
     "capabilities": [

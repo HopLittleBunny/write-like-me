@@ -1,5 +1,9 @@
 # Write Like Me changelog
 
+## 28 December 2026 · Write Like Me 1.0.0-rc.20
+
+Save the writing preferences you approve in a Markdown file and attach it in a new chat to reuse them. Follow-up drafts keep invented examples hypothetical unless you confirm they happened. The optional Python checker now handles curly apostrophes in names and flags a promise moved between matching actions. Review who promised what before sending, especially if the actions have been reworded.
+
 ## 27 December 2026 · Write Like Me 1.0.0-rc.14
 
 A fictional email starter shows how to use a writing sample. Tone edits preserve the difference between asking about availability and requesting a hold. The rewrite checker recognises contracted commitments such as “I’ll confirm”. Review the final wording before sending. The Gemini chat pilot is a separate instruction-only download.
