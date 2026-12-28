@@ -11,6 +11,23 @@ SPEC.loader.exec_module(MODULE)
 
 
 class UpdateWritingPatternTests(unittest.TestCase):
+    def test_three_edits_can_suggest_one_rule_without_recording_it(self):
+        edits = [
+            ("I have a call later and will report back to you after the meeting.", "I have a call later. I will report back to you after the meeting."),
+            ("We closed yesterday so we are taking the day off for a celebration.", "We closed yesterday. We are taking the day off for a celebration."),
+            ("The draft looks fine and the team should read it before the next workshop.", "The draft looks fine. The team should read it before the next workshop."),
+        ]
+        self.assertEqual(MODULE.suggest_preference(edits), "Use shorter sentences.")
+        for pairs in [edits[:2], edits[:2]+[edits[0]], edits[:2]+[(edits[0][0].upper(), edits[2][1])],
+                      edits+[("I have the form. She can sign it.", "I have the form and she can sign it.")]]:
+            self.assertIsNone(MODULE.suggest_preference(pairs))
+
+    def test_question_opening_takes_priority_and_keeps_text_private(self):
+        examples = [("I just received the draft. Could you check the "+noun+"?", "Could you check the "+noun+"? I just received the draft.")
+                    for noun in ["dates", "price", "location"]]
+        self.assertEqual(MODULE.suggest_preference(examples), "Open with the question.")
+        self.assertIsNone(MODULE.suggest_preference(examples+[("We have a call.", "We have a meeting.")]))
+
     def test_records_confirmed_rule_without_storing_drafts(self):
         profile = "# My Writing Pattern\n\nUse the current draft as truth.\n"
         original = "We are pleased to announce the launch."

@@ -31,20 +31,20 @@ test("exports the homepage, tester guide and both release packages", async () =>
   for (const page of [home, guide]) {
     assert.match(page, /Connect and sign in if asked/);
     for (const format of ["claude-skill", "openai-plugin"]) {
-      assert.ok(page.includes("write-like-me-" + format + "-1.0.0-rc.20.zip"));
+      assert.ok(page.includes("write-like-me-" + format + "-1.0.0-rc.21.zip"));
     }
   }
 
   await Promise.all([
     access(
       new URL(
-        "../out/downloads/write-like-me-claude-skill-1.0.0-rc.20.zip",
+        "../out/downloads/write-like-me-claude-skill-1.0.0-rc.21.zip",
         import.meta.url,
       ),
     ),
     access(
       new URL(
-        "../out/downloads/write-like-me-openai-plugin-1.0.0-rc.20.zip",
+        "../out/downloads/write-like-me-openai-plugin-1.0.0-rc.21.zip",
         import.meta.url,
       ),
     ),
@@ -240,4 +240,12 @@ test("a sample suggests only fixed style rules, never names or promises from the
   assert.equal(observations("I didn't know. What's next?").some(r => /open/i.test(r.rule)), false);
   assert.equal(observations("It’s ready. I’m ready.").length, 1);
   assert.equal(observations("Ready?").length, 0);
+});
+
+test("the one-word example and its next step are in the static comparison", async () => {
+  const page = (await readFile(new URL("../out/compare-writing-tools/index.html", import.meta.url), "utf8")).split("</main>")[0];
+  assert.match(page, /id="one-word"/);
+  assert.equal(page.match(/name="promise"/g)?.length, 2);
+  for (const word of ["can", "will"]) assert.ok(page.includes("<mark>" + word + "</mark>"));
+  assert.ok(page.includes('href="#keep-a-promise"') && page.includes('id="keep-a-promise"'));
 });

@@ -34,3 +34,17 @@
 #try-next h4 { font: bold 1.35rem/1.2 Georgia, serif; margin: 0; }
 #try-next pre { background: #fffdf7; padding: 1rem; border-left: 3px solid #bd4e35; }
 #try-next .inkCopy { margin: 0; border: 0; }
+
+.promise-example { margin: 1.6rem 0; padding: clamp(1rem,4vw,2rem); background: #123436; color: #fffaf2; border-radius: 1rem; scroll-margin-top: 6rem; }
+.voice-guide .promise-example h2 { margin-top: 0; font-size: clamp(1.6rem,4vw,2.3rem); color: inherit; }
+.promise-example fieldset { border: none; margin: 0; padding: 0; }
+.promise-example label { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem 1rem; min-height: 44px; margin: .6rem .5rem 0 0; border: 1px solid #91aaa4; border-radius: 2rem; cursor: pointer; }
+.promise-example label:has(:checked) { background: #fbf4df; color: #123436; }
+.promise-example input { accent-color: #b34329; }
+.promise-example label:focus-within { outline: 3px solid #ffbe93; outline-offset: 3px; }
+.promise-example p { font: 1.6rem/1.35 Georgia, serif; color: inherit; margin: .9em 0 .5em; }
+.promise-example mark { background: transparent; color: #b5efdb; border-bottom: 2px solid; }
+.promise-example .commitment mark { color: #ffbc95; }
+.promise-example:has([value="can"]:checked) .commitment,
+.promise-example:has([value="will"]:checked) .offer { display: none; }
+.promise-example a { display: inline-block; color: inherit; margin-top: 1rem; text-underline-offset: .2em; }

@@ -253,7 +253,15 @@ def deduplicate_records(records: list[dict[str, Any]]) -> tuple[list[dict[str, A
     unique: list[dict[str, Any]] = []
     excluded: list[dict[str, Any]] = []
     exact_seen: dict[str, str] = {}
-    for record in records:
+    # Prefer verified evidence, then the written version, then the full piece.
+    texts = {id(row): normalized_evidence_text(row["text"]) for row in records}
+    ranked = sorted(records, key=lambda r: (
+        r["provenance"] in VERIFIED_PROVENANCE,
+        r["input_kind"] == "human_writing_sample",
+        r["punctuation_reliable"],
+        texts[id(r)].count(" "),
+    ), reverse=True)
+    for record in ranked:
         fingerprint = evidence_fingerprint(record["text"])
         if fingerprint in exact_seen:
             excluded.append({
@@ -265,12 +273,16 @@ def deduplicate_records(records: list[dict[str, Any]]) -> tuple[list[dict[str, A
             continue
         duplicate: dict[str, Any] | None = None
         for existing in unique:
-            similarity = near_duplicate_similarity(record["text"], existing["text"])
+            short, long = sorted((texts[id(record)], texts[id(existing)]), key=len)
+            # Exclude substantial verbatim excerpts. Similar lengths use the near-copy check.
+            count = short.count(" ") + 1
+            excerpt = (24 <= count < 0.75 * (long.count(" ") + 1) and f" {short} " in f" {long} ")
+            similarity = 1.0 if excerpt else near_duplicate_similarity(record["text"], existing["text"])
             if similarity:
                 duplicate = {
                     "id": record["id"],
                     "duplicate_of": existing["id"],
-                    "kind": "near",
+                    "kind": "excerpt" if excerpt else "near",
                     "similarity": similarity,
                 }
                 break
@@ -279,6 +291,8 @@ def deduplicate_records(records: list[dict[str, Any]]) -> tuple[list[dict[str, A
             continue
         exact_seen[fingerprint] = record["id"]
         unique.append(record)
+    order = {id(row): i for i, row in enumerate(records)}
+    unique.sort(key=lambda row: order[id(row)])
     return unique, excluded
 
 
@@ -1660,6 +1674,8 @@ def describe_endings(analysis: dict) -> str:
 def describe_punctuation(analysis: dict) -> list[str]:
     status = feature_status(analysis, "punctuation")
     if status == "Unknown":
+        if analysis.get("evidence", {}).get("punctuation", {}).get("eligible_items"):
+            return ["- Unknown: The written examples do not establish a consistent punctuation pattern."]
         return ["- Unknown: Punctuation was not inferred from prompt answers or dictated transcripts."]
     punctuation = analysis["punctuation"]
     return [
@@ -1739,7 +1755,7 @@ def limitation(analysis: dict) -> str:
     if analysis.get("excluded_light_ai_items"):
         notes.append("lightly edited AI material was excluded from positive author evidence")
     if analysis.get("excluded_duplicate_count"):
-        notes.append(f"{analysis['excluded_duplicate_count']} exact or near-duplicate item(s) were excluded")
+        notes.append(f"{analysis['excluded_duplicate_count']} duplicate or excerpt item(s) were excluded")
     if analysis.get("unresolved_anti_sample_count"):
         notes.append("anti-samples without a reason or paired preferred version were not converted into rules")
     if analysis.get("language_status") == "uncertain":
@@ -1919,7 +1935,7 @@ def render_starter_voice_file(analysis: dict, confidence_result: tuple[str, str]
         else ""
     )
     duplicate_note = (
-        f" {analysis['excluded_duplicate_count']} exact or near-duplicate item(s) were excluded."
+        f" {analysis['excluded_duplicate_count']} duplicate or excerpt item(s) were excluded."
         if analysis.get("excluded_duplicate_count")
         else ""
     )

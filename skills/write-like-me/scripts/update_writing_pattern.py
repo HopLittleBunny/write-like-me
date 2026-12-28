@@ -73,6 +73,33 @@ def context_rules(profile: str, context: str) -> list[str]:
             and re.search(r"`confirmed:[0-9a-f]{12}`", line)]
 
 
+def suggest_preference(pairs: list[tuple[str, str]]) -> str | None:
+    """One opt-in batch for one audience. No history, quotes or profile writes."""
+    if len(pairs) < 3:
+        return None
+
+    def shape(text):
+        sentences = re.split(r"(?<=[.!?])\s+", text.strip())
+        return sentences[0].endswith("?"), len(text.split()) / len(sentences)
+
+    seen = set()
+    opens_with_question = shorter = True
+    for original, edited in pairs:
+        keys = {tuple(re.findall(r"\w+", text.casefold())) for text in (original, edited)}
+        if () in keys or seen & keys:
+            return None
+        seen.update(keys)
+        was_question, before = shape(original)
+        is_question, after = shape(edited)
+        opens_with_question &= is_question and not was_question
+        shorter &= before >= 12 and after <= before * 0.8
+    if opens_with_question:
+        return "Open with the question."
+    if shorter:
+        return "Use shorter sentences."
+    return None
+
+
 def update_profile(
     profile: str,
     *,
@@ -169,19 +196,34 @@ def update_profile(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", required=True, help="Existing MY_WRITING_PATTERN.md path.")
+    parser.add_argument("--suggest", action="append", nargs=2, metavar=("DRAFT", "FINAL"),
+                        help="Repeat for each distinct edit in one context. Read-only, no profile needed.")
+    parser.add_argument("--profile", help="Existing MY_WRITING_PATTERN.md path.")
     parser.add_argument("--show-rules", action="store_true", help="Read only the relevant confirmed corrections.")
     parser.add_argument("--confirmed-preference", action="store_true", help="Save a directly confirmed rule without drafts.")
     parser.add_argument("--original", help="Original generated draft path.")
     parser.add_argument("--edited", help="User-edited draft path.")
     parser.add_argument("--rule", help="Behavioural correction explicitly confirmed by the user.")
-    parser.add_argument("--context", default="general", help="Context where the rule applies, such as email or LinkedIn.")
+    parser.add_argument("--context", help="Context where the rule applies, such as email or LinkedIn.")
     parser.add_argument("--replace-id", help="Exact confirmed rule ID the writer chose to replace.")
     parser.add_argument("--output", help="Updated profile path. Defaults to replacing --profile.")
     parser.add_argument("--metadata-json", help="Optional correction metadata JSON path.")
     args = parser.parse_args()
 
     try:
+        if args.suggest:
+            if not args.context or not args.context.strip() or not 3 <= len(args.suggest) <= 12:
+                parser.error("Provide one --context and three to twelve --suggest pairs.")
+            if any((args.profile, args.show_rules, args.rule, args.output, args.original, args.edited,
+                    args.confirmed_preference, args.replace_id, args.metadata_json)):
+                parser.error("--suggest is read-only and takes only a context and draft pairs.")
+            pairs = [(read_limited(a, MAX_DRAFT_CHARS, "Draft"), read_limited(b, MAX_DRAFT_CHARS, "Final"))
+                     for a, b in args.suggest]
+            print(suggest_preference(pairs) or "No consistent preference found.")
+            return
+        if not args.profile:
+            parser.error("--profile is required to read or save rules.")
+        args.context = args.context or "general"
         profile = read_limited(args.profile, MAX_PROFILE_CHARS, "Profile")
         if args.show_rules:
             print("\n".join(context_rules(profile, args.context)))

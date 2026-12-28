@@ -27,11 +27,30 @@ export default function Compare() {
     <main className="voice-guide shell">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@type": "TechArticle", headline: title,
-        url: base + path, author, dateModified: "2026-12-27", description: metadata.description,
+        url: base + path, author, dateModified: "2026-12-28", description: metadata.description,
         about: { "@type": "SoftwareSourceCode", "@id": base + "/#source", name: "Write Like Me — Voice Pattern", codeRepository: repository },
       }).replace(/</g, "\\u003c") }} />
       <span className="kicker">Write Like Me · Tool comparison</span>
       <h1>{title}</h1>
+      <section className="promise-example" id="one-word" aria-labelledby="promise-title">
+        <h2 id="promise-title">Did you just promise Mia the photos?</h2>
+        <fieldset>
+          <legend>Choose one word to see what changes.</legend>
+          <label><input type="radio" name="promise" defaultChecked value="can" /> I can</label>
+          <label><input type="radio" name="promise" value="will" /> I will</label>
+        </fieldset>
+        <div aria-live="polite" aria-atomic="true">
+          <div className="offer">
+            <p>I <mark>can</mark> send the photos on Thursday.</p>
+            <strong>An offer</strong> · Mia knows Thursday is possible.
+          </div>
+          <div className="commitment">
+            <p>I <mark>will</mark> send the photos on Thursday.</p>
+            <strong>A promise</strong> · Mia can plan around a Thursday delivery.
+          </div>
+        </div>
+        <a href="#keep-a-promise">Try a full email with Write Like Me ↓</a>
+      </section>
       <p>For one email, plain ChatGPT matched our draft word for word. For repeat work, <a href={repository}>Write Like Me by HopLittleBunny</a> is a free, open-source tool that turns your examples into an editable Markdown profile you can use in ChatGPT and Claude.</p>
       <p><a href="#reuse-profile">Download both profiles</a> · <a href="#free-email">Free email options</a> · <a href="#keep-a-promise">Try the Thursday email</a> · <a href="#samples">Read the drafts</a> · <a href="#brief">Try the same brief</a></p>
       <p><a href={withBasePath("/blind-comparison.txt")}>Test a promise, a personal story and a change of audience</a> in a blind comparison with plain ChatGPT. Includes a score sheet.</p>

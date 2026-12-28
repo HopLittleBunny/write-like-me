@@ -38,6 +38,18 @@ EXACT_VALUE_RE = re.compile(
 URL_RE = re.compile(r"\bhttps?://[^\s<>()\[\]{}]+", re.I)
 EMAIL_RE = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
 QUOTE_RE = re.compile(r"[\"“]([^\"”\n]{2,500})[\"”]")
+INLINE_CODE_RE = re.compile(r"(?<!`)`[^`\r\n]+`(?!`)")
+PROJECTION_RE = re.compile(r"\b(?:forecast(?:s|ed)?|projected|projections?|expected|estimate[ds]?|anticipated|predicted)\b", re.I)
+# These cues can justify a review but do not establish whether a claim is true.
+EXPLANATION_RE = re.compile(r"\b(?:because|due to|owing to|caused by|as a result of)\b", re.I)
+FEELING_RE = re.compile(
+    r"\b(?:angry|angrily|furious(?:ly)?|anxious(?:ly)?|disappointed|relieved|frustrated|upset|"
+    r"afraid|embarrassed|delighted|thrilled|nervous(?:ly)?|worried)\b", re.I
+)
+ACTOR_RE = re.compile(
+    r"^(i|we|(?:my|our|the|a) (?:manager|colleague|team|client|director|employer|employee)|"
+    r"one of (?:my|our) colleagues)(?: of mine)? (.+)$"
+)
 AUTOBIOGRAPHY_PATTERNS = (
     re.compile(r"\bI (?:remember|met|worked with|spoke to|talked to|saw|felt|experienced|witnessed|learned)\b", re.I),
     re.compile(r"\bmy (?:client|customer|team|colleague|friend|family|partner|manager|employee|experience|story)\b", re.I),
@@ -104,7 +116,7 @@ WEEKDAY = r"(?:mon|tues|wednes|thurs|fri|satur|sun)day"
 # Narrow check for explicit weekday requests. Other scheduling language needs meaning review.
 AVAILABILITY_RE = re.compile(
     rf"\b(?:(?:are you|would you be) (?:free|available) (?:on )?({WEEKDAY})"
-    rf"|does ({WEEKDAY}) (?:suit(?: you)?|work(?: for you)?))\?", re.I
+    rf"|(?:does|would) ({WEEKDAY}) (?:suit(?: you)?|work(?: for you)?))\?", re.I
 )
 CALENDAR_HOLD_RE = re.compile(
     rf"\b(?:(?:can|could|would) (?:we|you|I) (?:please )?|please )"
@@ -196,6 +208,29 @@ def condition_anchors(text: str) -> Counter:
     return anchors
 
 
+def scoped_facts(text: str) -> tuple[dict[str, set[str]], dict[str, set[tuple[str, ...]]]]:
+    """Only compare clauses with matching words, allowing reordered sentences."""
+    actors, numbers = {}, {}
+    for clause in re.split(r"[.!?;]\s+|\n+|\b(?:and|but)\b", normalize(text), flags=re.I):
+        original = clause.strip(" .,!?;")
+        clause = original.casefold()
+        actor = ACTOR_RE.match(clause)
+        if actor:
+            who, action = actor.groups()
+            actors.setdefault(action, set()).add(who if who in ("i", "we") else "third person")
+        else:
+            name, _, action = original.partition(" ")
+            # Limit name inference to past actions. "Would Monday" is a question.
+            if (name.istitle() and name not in COMMON_CAPITALIZED
+                    and re.match(r"(?:[a-z]+ed|sent|made|drew|wrote|ran|led|won|built|gave|paid)\b", action)):
+                actors.setdefault(action.casefold(), set()).add(name)
+        values = tuple(match[0] for match in EXACT_VALUE_RE.finditer(clause))
+        if values:
+            key = EXACT_VALUE_RE.sub("#", clause)
+            numbers.setdefault(key, set()).add(values)
+    return actors, numbers
+
+
 def polarity_sentences(text: str) -> list[str]:
     sentences = [
         re.sub(r"\s+", " ", sentence).strip()
@@ -214,6 +249,8 @@ def named_entity_candidates(text: str) -> set[str]:
     normalized = re.sub(r"(^|[.!?]\s+)Still (?=waiting\b)", r"\1still ", normalize(text), flags=re.M)
     normalized = re.sub(r"\bCan (?=you\b)", "can ", normalized)
     normalized = WILL_CONTRACTION_RE.sub(r"\1 will", normalized)
+    normalized = re.sub(r"(^|[.!?]\s+)If (?=[A-Z])", r"\1if ", normalized, flags=re.M)
+    normalized = re.sub(r"(^|[.!?]\s+)One of\b", r"\1one of", normalized, flags=re.M)
     entities = set(re.findall(r"\b[A-Z]{2,}(?:\s+[A-Z]{2,})*\b", normalized))
     entities.update(
         match.group(0)
@@ -277,7 +314,24 @@ def verify(
     if missing or added:
         add_issue(issues, "exact_value_drift", "Numbers, dates, percentages, or currency values changed.", expected=dict(source_values), actual=dict(candidate_values))
 
-    for label, pattern in (("url", URL_RE), ("email", EMAIL_RE)):
+    else:
+        before_actors, before_numbers = scoped_facts(source)
+        after_actors, after_numbers = scoped_facts(candidate)
+        for before, after, code, message in (
+            (before_actors, after_actors, "actor_drift", "Check who performed the action or had the experience."),
+            (before_numbers, after_numbers, "value_scope", "Check which figures belong to which activity."),
+        ):
+            if any(before[key].isdisjoint(after[key]) for key in before.keys() & after.keys()):
+                add_issue(issues, code, message)
+
+    if any(len(pattern.findall(candidate)) > len(pattern.findall(source))
+           for pattern in (EXPLANATION_RE, FEELING_RE)):
+        add_issue(issues, "inferred_explanation", "Check the source for the added reason or emotion.", severity="warning")
+
+    if len(PROJECTION_RE.findall(source)) != len(PROJECTION_RE.findall(candidate)):
+        add_issue(issues, "projection_drift", "Check whether an estimate or forecast became an actual result or vice versa.")
+
+    for label, pattern in (("url", URL_RE), ("email", EMAIL_RE), ("code", INLINE_CODE_RE)):
         expected = exact_strings(pattern, source)
         actual = exact_strings(pattern, candidate)
         missing, added = counter_diff(expected, actual)
@@ -331,6 +385,10 @@ def verify(
     # Inferred names come from normalised text. Explicit requirements stay verbatim.
     normalized_candidate = normalize(candidate)
     missing_entities = {name for name in named_entity_candidates(source_check) if name not in normalized_candidate}
+    # Sentence-initial imperatives can move after a time phrase and lose their capital.
+    for verb in ("Send", "Run", "Read"):
+        if re.search(rf"(?:^|[.!?]\s+){verb} (?=[a-z`])", source_check) and re.search(rf"\b{verb.lower()}\b", candidate_check):
+            missing_entities.discard(verb)
     missing_entities.update(name for name in required_entities if name and name not in candidate)
     if missing_entities:
         add_issue(issues, "entity_omission", "Named entities from the source are missing.", expected=sorted(missing_entities))
@@ -374,6 +432,10 @@ def verify(
             "emails": True,
             "quotes": True,
             "modality": True,
+            "inline_code": True,
+            "forecast_markers": True,
+            "literal_actor_and_value_scope": True,
+            "explanation_cue_warning": True,
             "weekday_hold_requests": True,
             "polarity_sentence_warning": True,
             "named_entities": True,
@@ -401,7 +463,14 @@ def check_illustration(candidate: str) -> dict:
         r"|I'm (?:paid|a |the )|(?:promote|promoted|pay|paid|offered|hired|fired) me|my (?:salary|promotion|resignation|employer))\b",
         normalize(narrative), re.I,
     )
-    flagged = bool(event or any(pattern.search(narrative) for pattern in AUTOBIOGRAPHY_PATTERNS))
+    # A reported conversation can claim personal experience without an “I” subject.
+    reported = any(
+        re.search(r"\b(?:(?:asked|told|reminded|said to|called|emailed) (?:me|us)|"
+                  r"(?:I|we) (?:once )?(?:asked|called|emailed|told)|we were (?:asked|told))\b", clause, re.I)
+        and not re.match(r"\s*(?:if|what if|imagine|suppose|picture)\b", clause, re.I)
+        for clause in SENTENCE_BOUNDARY_RE.split(narrative)
+    )
+    flagged = bool(event or reported or any(pattern.search(narrative) for pattern in AUTOBIOGRAPHY_PATTERNS))
     return {"passed": not flagged, "review_first_person_event": flagged,
             "manual_review_required": ["Check who experienced each event and whether the attribution is explicit."]}
 

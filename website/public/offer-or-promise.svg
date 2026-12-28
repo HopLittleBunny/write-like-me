@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="250" viewBox="0 0 820 250" role="img" aria-labelledby="title desc">
+  <title id="title">One word changes the promise</title>
+  <desc id="desc">I can send the photos on Thursday is an offer. I will send the photos on Thursday is a commitment.</desc>
+  <style>
+    text { fill: #fff9eb; font: 22px Arial, sans-serif }
+    .word { font: 39px Georgia, serif }
+    .offer { fill: #b5efdb }
+    .promise { fill: #ffbc95 }
+    .kicker { font: bold 16px Arial,sans-serif; letter-spacing: 2px }
+    @media (prefers-reduced-motion: no-preference) {
+      .top { animation: emphasis 5s ease-in-out 1 }
+      .bottom { animation: emphasis 5s ease-in-out 1 reverse }
+      @keyframes emphasis { 0%, 100% { opacity: 1 } 18%,42% { opacity: 1 } 58%,85% { opacity: .63 } }
+    }
+  </style>
+  <rect width="820" height="250" rx="24" fill="#123436"/>
+  <text x="38" y="44" class="kicker">WRITE LIKE ME   /   THE ONE-WORD TEST</text>
+  <g class="top">
+    <text x="38" y="108" class="word">I <tspan class="offer">can</tspan> send the photos on Thursday.</text>
+    <text x="782" y="106" text-anchor="end" class="offer">Offer</text>
+  </g>
+  <path d="M38 139H782" stroke="#53706d"/>
+  <g class="bottom">
+    <text x="38" y="200" class="word">I <tspan class="promise">will</tspan> send the photos on Thursday.</text>
+    <text x="782" y="198" text-anchor="end" class="promise">Promise</text>
+  </g>
+</svg>

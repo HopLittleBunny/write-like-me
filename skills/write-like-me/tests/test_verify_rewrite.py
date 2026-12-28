@@ -11,6 +11,51 @@ SPEC.loader.exec_module(MODULE)
 
 
 class VerifyRewriteTests(unittest.TestCase):
+
+    def test_attribution_and_unsupported_explanations(self):
+        before = "Sam drew the map. Jo sent the invitations."
+        swapped = "Jo drew the map. Sam sent the invitations."
+        self.assertIn("actor_drift", {i["code"] for i in MODULE.verify(before, swapped)["issues"]})
+        self.assertTrue(MODULE.verify(before, "Jo sent the invitations. Sam drew the map.")["passed"])
+        for added in ("She left because the bus arrived.", "She left. She was disappointed."):
+            result = MODULE.verify("She left.", added)
+            self.assertEqual([(i["code"],i["severity"]) for i in result["issues"]], [("inferred_explanation", "warning")])
+        self.assertFalse(MODULE.verify("She was angry because of the delay.", "Because of the delay, she was angry.")["issues"])
+
+    def test_projected_outcome_and_actor_are_preserved(self):
+        for a,b,code in [
+            ("The team is expected to save 6%.", "The team saved 6%.", "projection_drift"),
+            ("The pilot is forecast to save 12%.", "The pilot saved 12%.", "projection_drift"),
+            ("We projected a lower cost.", "We achieved a lower cost.", "projection_drift"),
+            ("I booked the trip. My manager signed the form.", "My manager booked the trip. I signed the form.", "actor_drift"),
+            ("A colleague of mine received a raise.", "I received a raise.", "actor_drift"),
+            ("Exports took 5 minutes. Imports took 30 minutes.", "Exports took 30 minutes. Imports took 5 minutes.", "value_scope"),
+            ("The red team won 6 games and the blue team won 8 games.", "The red team won 8 games and the blue team won 6 games.", "value_scope"),
+            ("Run `build check`.", "Run `build deploy`.", "code_drift")]:
+            with self.subTest(source=a):
+                self.assertIn(code, {x["code"] for x in MODULE.verify(a,b)["issues"]})
+        for a,b in [("A pilot is projected to save 3%.", "A pilot is expected to save 3%."),
+                    ("I led the project. My manager signed.", "My manager signed. I led the project."),
+                    ("Packing took 3 days. Shipping took 5 days.", "Shipping took 5 days. Packing took 3 days."),
+                    ("I sent the file.", "I shared the file.")]:
+            with self.subTest(source=a):
+                self.assertTrue(MODULE.verify(a,b)["passed"])
+
+    def test_reordering_does_not_create_fake_names(self):
+        for a,b in [("If Finance approves, we can start.", "We can start if Finance approves."),
+                    ("Send the note today.", "Today, send the note."),
+                    ("Run `test` before lunch.", "Before lunch, run `test`."),
+                    ("One of my colleagues got a raise.", "A colleague of mine got a raise."),
+                    ("Would Tuesday work for you?", "Does Tuesday work for you?")]:
+            with self.subTest(source=a):
+                self.assertTrue(MODULE.verify(a,b)["passed"])
+        for a,b in [("If Finance approves, we can start.", "We can start if Legal approves."),
+                    ("Send Labs hired Sam.", "Labs hired Sam."),
+                    ("I called Can yesterday.", "I called yesterday."),
+                    ("One Tree Hill agreed.", "Tree Hill agreed.")]:
+            with self.subTest(source=a):
+                self.assertFalse(MODULE.verify(a,b)["passed"])
+
     def test_tone_edit_cannot_offer_follow_up(self):
         source = "Hi Sam, Quick one, does Friday suit? Still waiting on budget approval. Ta, Jo"
         for promise in ("I’ll confirm", "I'll confirm", "We’ll follow up", "I will confirm"):

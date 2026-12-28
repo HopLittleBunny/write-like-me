@@ -70,6 +70,14 @@ class VoiceChoices(unittest.TestCase):
         self.assertTrue(check.check_illustration("I wonder how they feel. Imagine a new manager saying, “Yesterday I was paid to solve problems.”")["passed"])
         self.assertTrue(check.check_illustration("I suspect they valued the old role. The team promoted them.")["passed"])
 
+    def test_a_conversation_also_needs_evidence_in_an_illustration(self):
+        for line in ("A friend once asked me what I thought.", "Someone told me a story.",
+                     "We were asked to lead.", "I was speaking with a customer.", "I asked a former colleague."):
+            self.assertFalse(check.check_illustration(line)["passed"], line)
+        for line in ("Suppose a friend asks how anyone would know.", "I wonder how you would answer.",
+                     "If a friend asked me that, I would pause.", "Imagine someone asking me that question."):
+            self.assertTrue(check.check_illustration(line)["passed"], line)
+
     def test_conditional_paraphrase(self):
         a = "We can start Monday if finance approves. The fee is capped at $4,800. Please reply by Thursday."
         b = "We can start Monday, as long as finance approves. The fee is capped at $4,800. Could you reply by Thursday? Thanks!"

@@ -2,6 +2,10 @@
 
 Turn rough notes into emails and LinkedIn posts in your own voice. Write Like Me is a free, open-source ChatGPT plugin and Claude skill from [HopLittleBunny](https://github.com/HopLittleBunny).
 
+[![I can send the photos on Thursday is an offer. I will send the photos on Thursday is a promise.](website/public/offer-or-promise.svg)](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#one-word)
+
+[Change one word in Mia’s email](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#one-word) and see what she can expect. Try it without an account.
+
 **Can a new chat remember how you write to one person?** Jo ends emails to Pat with “Kind regards” and uses “Cheers” for everyone else. What happens when she writes to Lee *about* Pat?
 
 [Read Jo’s two rules](website/public/jo-write-like-me.md) · [Save the sample file (.md)](https://hoplittlebunny.github.io/write-like-me/jo-write-like-me.md) · [Open Write Like Me in ChatGPT · rc.20](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5)

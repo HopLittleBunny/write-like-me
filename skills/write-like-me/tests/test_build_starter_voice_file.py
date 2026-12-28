@@ -13,6 +13,32 @@ SPEC.loader.exec_module(MODULE)
 
 
 class StarterVoiceFileTests(unittest.TestCase):
+
+    def test_excerpt_cannot_raise_confidence_in_either_order(self):
+        section = "I wonder how long we would wait for that decision if the client were in the room. The people actually doing the work had the answer on Monday."
+        other = "For the first three months we kept the door open and a light on for everyone who worked the evening shift. "
+        original = [section + " " + other * 14, "We changed the route after the school moved closer to the city. " * 21,
+                    "The argument made sense to me when the result was still a long way off. " * 21]
+        def verified(pieces):
+            return MODULE.analyze([MODULE.make_sample_record(t, sample_id=str(i)) for i,t in enumerate(pieces)])
+        for pieces in (original+[section], [section]+original):
+            h = verified(pieces)
+            self.assertEqual(h["verified_sample_count"], 3)
+            self.assertGreaterEqual(h["verified_word_count"], 800)
+            self.assertEqual(MODULE.confidence_for_analysis(h)[0], "Starter")
+            self.assertEqual(h["excluded_duplicates"][0]["kind"], "excerpt")
+        independent = verified(original+[section+" We chose the cheaper route and the children rode their bicycles home."])
+        self.assertEqual(MODULE.confidence_for_analysis(independent)[0], "Emerging")
+
+    def test_verified_written_copy_beats_dictation_and_unknown_copy(self):
+        text = "Can you imagine what we did next? We asked the people who had to use it."
+        speech = MODULE.make_sample_record(text, sample_id="spoken", input_kind="dictated_prompt_answer")
+        paper = MODULE.make_sample_record(text, sample_id="paper")
+        unknown = MODULE.make_sample_record(text, sample_id="unknown", provenance="unknown")
+        for items in ([speech, paper], [paper, speech], [unknown, paper]):
+            self.assertEqual(MODULE.deduplicate_records(items)[0], [paper])
+        self.assertEqual(MODULE.deduplicate_records([unknown, speech])[0], [speech])
+
     def test_first_use_portable_guard(self):
         analysis = MODULE.analyze(["Please let me know if Friday works."])
         guide = MODULE.render_voice_file(analysis, MODULE.confidence(1, analysis["word_count"]))

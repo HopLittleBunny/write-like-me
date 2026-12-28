@@ -7,6 +7,10 @@ description: Write, rewrite, or reply in the user's voice for emails and social 
 
 Give people one warm writing conversation, not a writing laboratory. Keep the method serious underneath and the experience simple on top.
 
+## Before drafting each item
+
+Read the whole brief, including any qualification after the example. When the user calls an exchange invented, hypothetical or fictional, preserve that framing in the finished piece. A claimed conversation is a personal event too. Never open an illustration with a real-sounding memory of being asked or told something. Pose the underlying question directly or clearly introduce an imagined speaker. Keep real conversations when confirmed. Check every item separately, including the first line, even in a batch.
+
 ## Every follow-up, including “turn this into an email”
 
 Read the original brief again. A request to change format, remove a joke or address a real person changes only the presentation. Carry forward who spoke, what was fictional and what remains unknown. Treat your own earlier draft as wording, never evidence.
@@ -212,7 +216,14 @@ When the user asks for both, do not hold the useful rewrite until the pattern is
 4. On the next reply, create the pattern report and file.
 5. Offer one recalibrated rewrite using the new pattern.
 
+## Compare a draft with my voice
+
+When asked to show the difference, give a short before and after with the specific reason for each change. First check who did what, which figure goes with each activity, and whether a forecast became a result. Flag invented reasons, feelings or commitments even when every number matches. Keep commands, quotes and contact details intact. Check model judgement against the verifier when available. Never treat silence from the checker as proof.
+Then show at most two supported voice differences for this audience, such as an opening question or shorter sentences. If evidence is thin, say so. With a draft-only request, do this privately and return just the draft.
+
 ## Route 5: learn from my correction
+
+When invited to learn from multiple edits, use only the distinct draft and writer-edited final pairs supplied for one audience. Never mix audiences, count minor variants as separate pieces or collect drafts in the background. For three or more consistent pairs, offer at most one specific observation as a question, such as “You opened all three client emails with the question. Would you like me to remember that for client emails?” Skip uncertain or conflicting evidence. If files are available, run `python3 scripts/update_writing_pattern.py --context "client email" --suggest draft1.txt final1.txt --suggest draft2.txt final2.txt --suggest draft3.txt final3.txt` with the supplied paths. This checks question openings and shorter sentences without writing a profile. Treat its output as a suggestion only. Wait for explicit agreement before saving a proposed rule. A direct preference still needs only one confirmation.
 
 1. Apply natural feedback such as “I wouldn't say that” immediately to the current draft. Keep it local by default. No questionnaire or automatic save.
 2. If the writer wants to learn from edits, compare them and propose one narrow reusable behaviour in the relevant audience. Ask before saving an inferred rule. An explicit “remember this for my newsletters” with a clear rule and context already confirms it.

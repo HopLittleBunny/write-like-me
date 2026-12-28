@@ -1,5 +1,12 @@
 # Write Like Me changelog
 
+## Unreleased · Write Like Me 1.0.0-rc.21
+
+- Count substantial repeated excerpts once. Prefer verified written evidence when a transcript duplicates it.
+- Check forecasts, changes of speaker, moved numbers and inline commands during rewrites.
+- Offer a read-only comparison of three or more edits for one audience. Saving still requires confirmation.
+- Include an interactive email example in the comparison guide.
+
 ## 28 December 2026 · Write Like Me 1.0.0-rc.20
 
 Save the writing preferences you approve in a Markdown file and attach it in a new chat to reuse them. Follow-up drafts keep invented examples hypothetical unless you confirm they happened. The optional Python checker now handles curly apostrophes in names and flags a promise moved between matching actions. Review who promised what before sending, especially if the actions have been reworded.
