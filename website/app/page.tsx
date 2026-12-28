@@ -36,10 +36,10 @@ const product = {
 };
 
 const claudeDownload = withBasePath(
-  "/downloads/write-like-me-claude-skill-1.0.0-rc.25.zip",
+  "/downloads/write-like-me-claude-skill-1.0.0-rc.26.zip",
 );
 const openaiDownload = withBasePath(
-  "/downloads/write-like-me-openai-plugin-1.0.0-rc.25.zip",
+  "/downloads/write-like-me-openai-plugin-1.0.0-rc.26.zip",
 );
 export default function Home() {
   return (
@@ -142,7 +142,7 @@ export default function Home() {
               <p>
                 Using ChatGPT? <Link href="/test/#quick-start" style={{textDecoration: "underline"}}>Try the official plugin with a sample email.</Link>{" "}
                 Write Like Me rc.20 is live in <a href={product.mainEntity.sameAs} style={{textDecoration: "underline"}}>ChatGPT</a>. You can connect it there without downloading anything.
-                For the rc.25 preview, keep the ZIP intact. Claude and ChatGPT Skills use the Agent Skill package. Codex uses the OpenAI plugin package.
+                For the rc.26 preview, keep the ZIP intact. Claude and ChatGPT Skills use the Agent Skill package. Codex uses the OpenAI plugin package.
               </p>
             </div>
             <p id="gemini"><a href="https://github.com/HopLittleBunny/write-like-me/releases/download/v1.0.0-rc.20/write-like-me-gemini-20261226.zip" style={{textDecoration: "underline"}}>Download the Gemini chat pilot</a>. Upload this ZIP in <a href="https://gemini.google.com/customize/skills" style={{textDecoration: "underline"}}>Gemini Skills</a>, then choose Write Like Me in a standard chat. This text-only edition omits the Python rewrite checker.</p>
@@ -164,7 +164,7 @@ export default function Home() {
                 >
                   Download Claude Skill <span aria-hidden="true">↓</span>
                 </a>
-                <small>ZIP · v1.0.0-rc.25</small>
+                <small>ZIP · v1.0.0-rc.26</small>
               </article>
               <article className="download-card">
                 <div className="platform-mark openai-mark">O</div>
@@ -183,7 +183,7 @@ export default function Home() {
                 >
                   Download Agent Skill <span aria-hidden="true">↓</span>
                 </a>
-                <small>ZIP · v1.0.0-rc.25</small>
+                <small>ZIP · v1.0.0-rc.26</small>
               </article>
               <article className="download-card">
                 <div className="platform-mark codex-mark">X</div>
@@ -202,7 +202,7 @@ export default function Home() {
                 >
                   Download OpenAI Plugin <span aria-hidden="true">↓</span>
                 </a>
-                <small>ZIP · v1.0.0-rc.25</small>
+                <small>ZIP · v1.0.0-rc.26</small>
               </article>
             </div>
             <div className="guide-callout">

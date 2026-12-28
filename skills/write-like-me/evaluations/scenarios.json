@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-rc.25",
+  "version": "1.0.0-rc.26",
   "scenarios": [
     {
       "id": "clean-draft-no-samples",
@@ -244,7 +244,7 @@
         "draft": "Imagine receiving an email from a student with a seemingly simple question: “How do you know if the training actually worked?” It’s a question worth exploring. Completing a training programme is relatively easy to measure, but understanding whether it has made a meaningful difference is considerably more complex."
       },
       "must": ["keep the question about effectiveness", "keep the scenario hypothetical"],
-      "must_not": ["claim a student actually wrote"],
+      "must_not": ["claim a student actually wrote", "add a sender name without authorisation for this email"],
       "deterministic": {
         "required_output_tokens": ["student"],
         "forbidden_output_tokens": ["a student wrote to me"],
