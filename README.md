@@ -8,7 +8,7 @@ Turn rough notes into emails and LinkedIn posts in your own voice. Write Like Me
 
 **Can a new chat remember how you write to one person?** Jo ends emails to Pat with “Kind regards” and uses “Cheers” for everyone else. What happens when she writes to Lee *about* Pat?
 
-[Read Jo’s two rules](website/public/jo-write-like-me.md) · [Save the sample file (.md)](https://hoplittlebunny.github.io/write-like-me/jo-write-like-me.md) · [Open Write Like Me in ChatGPT · rc.28](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5)
+[Read Jo’s two rules](website/public/jo-write-like-me.md) · [Save the sample file (.md)](https://hoplittlebunny.github.io/write-like-me/jo-write-like-me.md) · [Open Write Like Me in ChatGPT](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5)
 
 Try the same brief in two fresh chats with the same model and Write Like Me selected. Run it first **without a file**, then **with the file** attached. Use the same settings. If the file opens as text, save it as Markdown. Paste just this brief.
 
@@ -66,7 +66,7 @@ Ask for `MY_WRITING_PATTERN.md`, review the changes you want and attach the file
 
 [Compare Write Like Me with ChatGPT Writing Style, Grammarly and other tools](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/). Try the same facts with two audiences. Does the joke stay out of the client email?
 
-**Learn more:** [Website](https://hoplittlebunny.github.io/write-like-me/?utm_source=github&utm_medium=referral&utm_campaign=readme) · [Two-minute test](https://hoplittlebunny.github.io/write-like-me/test/#quick-start) · [Manual downloads · rc.28](https://github.com/HopLittleBunny/write-like-me/releases/tag/v1.0.0-rc.28) · [MIT License](LICENSE)
+**Learn more:** [Website](https://hoplittlebunny.github.io/write-like-me/?utm_source=github&utm_medium=referral&utm_campaign=readme) · [Two-minute test](https://hoplittlebunny.github.io/write-like-me/test/#quick-start) · [Manual downloads](https://github.com/HopLittleBunny/write-like-me/releases) · [MIT License](LICENSE)
 
 Write Like Me is an open-source AI writing skill that combines semantic safeguards with applied linguistic evidence. It can clean or audit a one-off draft, learn a portable writing pattern from genuine samples or a few natural answers, rewrite new material in that pattern, and learn only the corrections the user explicitly confirms.
 
@@ -213,7 +213,7 @@ npx skills@1.12.2 add HopLittleBunny/write-like-me --list
 npx skills@1.12.2 add HopLittleBunny/write-like-me --skill write-like-me
 ```
 
-Open [Write Like Me — Voice Pattern](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5) in ChatGPT. For manual setup, choose the rc.28 ZIP for your host. Try “Friday delivery possible if approved by Tuesday. Ask for approval.” Check that Friday stays conditional.
+Open [Write Like Me — Voice Pattern](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5) in ChatGPT. For manual setup, choose the ZIP for your host from the most recent [release](https://github.com/HopLittleBunny/write-like-me/releases). Try “Friday delivery possible if approved by Tuesday. Ask for approval.” Check that Friday stays conditional.
 
 ### Codex or another OpenAI plugin host
 
