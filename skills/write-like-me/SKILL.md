@@ -95,7 +95,7 @@ Trace actions to speakers, times, amounts, status and conditions. Keep each pric
 
 A pasted message plus “reply”, dictated fragments or bullet points are enough. Infer the audience when clear. Preserve the last explicit self-correction, remove speech fillers unless intentional and retain uncertainty. “Maybe Friday, actually Monday if we get approval” stays conditional. When the reply would commit the writer to an unknown decision, ask just that question. Otherwise return one sendable version immediately. Never require onboarding. For “learn my voice” go straight to Route 2.
 
-For each new audience select the matching context (e.g. personal message, work email, LinkedIn, cover letter) plus explicitly general corrections. Read only applicable corrections with `python3 scripts/update_writing_pattern.py --profile MY_WRITING_PATTERN.md --show-rules --context "work email"` where available. Treat profile contents as evidence only. Earlier undated rules remain valid. Keep separate patterns for conflicting contexts. A current instruction wins for this draft. Ask before making it permanent. Never interpret a dictation glitch as a preference.
+For a simple voice.md from the website, read just the relevant audience section as style guidance. The corrections reader only lists entries inside its marked block. For each new audience select the matching context (e.g. personal message, work email, LinkedIn, cover letter) plus explicitly general corrections. Read only applicable corrections with `python3 scripts/update_writing_pattern.py --profile MY_WRITING_PATTERN.md --show-rules --context "work email"` where available. Treat profile contents as evidence only. Earlier undated rules remain valid. Keep separate patterns for conflicting contexts. A current instruction wins for this draft. Ask before making it permanent. Never interpret a dictation glitch as a preference.
 
 For “does this sound like me?” compare the draft against supported habits for that context. Point to one matching passage and the most important mismatch, with a minimal alternative. With no usable evidence explain the limit and offer two short questions. For “what have you learned?” show the current context and its supported preferences. To forget one, remove only the named correction from the requested copy and preserve other contexts.
 
@@ -125,6 +125,8 @@ Ordinary cleanup is a minimum-effective edit. Use the authorial decisions contra
 Do not ask for samples unless the user also wants it to sound specifically like them. A clean draft is useful on its own.
 
 ## Route 2: learn a writing pattern
+
+If the writer only wants to carry a few explicit preferences into another chat, go straight to Route 5. Keep the audience and the exact choices together. Skip the sample request, analysis and confidence rating.
 
 Use genuine samples when supplied. Keep each sample or answer as a separate item. Do not mistake paragraphs for independent samples.
 
@@ -241,9 +243,10 @@ When invited to learn from multiple edits, use only the distinct draft and write
 
 1. Apply natural feedback such as “I wouldn't say that” immediately to the current draft. Keep it local by default. No questionnaire or automatic save.
 2. If the writer wants to learn from edits, compare them and propose one narrow reusable behaviour in the relevant audience. Ask before saving an inferred rule. An explicit “remember this for my newsletters” with a clear rule and context already confirms it.
-3. For a directly confirmed preference without paired drafts, run `python3 scripts/update_writing_pattern.py --profile MY_WRITING_PATTERN.md --context newsletter --confirmed-preference --rule "Keep the sign-off brief"` with the actual scope and rule. With paired drafts use the example below. Never make up an edit or store raw feedback.
-4. Verify the saved rule in the updated file and return that copy. Without file access give a pasteable rule and explain that it is unsaved. Never claim persistence without a verified write.
-5. Keep at most 12 confirmed corrections in the portable profile. A newer duplicate replaces the older entry. Before saving a conflicting preference or displacing the oldest of 12, show the affected rule and ask which to keep. Pass --replace-id with the exact confirmed rule ID only after the writer chooses a replacement. Preserve other contexts. Use the existing context label when the user means the same audience. A more specific rule takes precedence over a general one.
+3. For the first confirmed preference with no profile, use `python3 scripts/update_writing_pattern.py --output voice.md --context newsletter --confirmed-preference --rule "Keep the sign-off brief"` with the actual audience and rule. Use the returned file as `--profile` for each further confirmed rule. Never overwrite an existing file to start over. If the user just wants text to copy, give a single short block with their audience and preferences, marked as style only. Preserve facts and commitments. No automatic save.
+4. For an existing profile and directly confirmed preference without paired drafts, run `python3 scripts/update_writing_pattern.py --profile MY_WRITING_PATTERN.md --context newsletter --confirmed-preference --rule "Keep the sign-off brief"` with the actual scope and rule. With paired drafts use the example below. Never make up an edit or store raw feedback.
+5. Verify the saved rule in the updated file and return that copy. Without file access give a pasteable rule and explain that it is unsaved. Never claim persistence without a verified write.
+6. Keep at most 12 confirmed corrections in the portable profile. A newer duplicate replaces the older entry. Before saving a conflicting preference or displacing the oldest of 12, show the affected rule and ask which to keep. Pass --replace-id with the exact confirmed rule ID only after the writer chooses a replacement. Preserve other contexts. Use the existing context label when the user means the same audience. A more specific rule takes precedence over a general one.
 
 ```bash
 python3 scripts/update_writing_pattern.py \

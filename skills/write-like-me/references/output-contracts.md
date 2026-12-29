@@ -241,7 +241,7 @@ This is a writing aid, not identity proof or permission to impersonate me. A Sta
 
 Delete empty sections rather than filling them with invented observations. A shorter evidenced file is better than a detailed fictional one.
 
-Render a compact 300 to 550 word file at every confidence level. Confidence changes how firmly supported rules are applied, not how much boilerplate the file carries.
+For an analysed writing pattern, render a compact 300 to 550 word file at every confidence level. A request to carry only explicit preferences uses the short audience-specific format in Route 5 instead. Give it no confidence rating or minimum length. Confidence changes how firmly supported rules are applied, not how much boilerplate the file carries.
 
 - combine the semantic and autobiographical safeguards;
 - include only the strongest two to five evidenced or explicitly preferred behaviours;

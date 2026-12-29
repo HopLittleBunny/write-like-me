@@ -1,4 +1,7 @@
 import importlib.util
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -71,6 +74,30 @@ class UpdateWritingPatternTests(unittest.TestCase):
 
 
 class ContextTests(unittest.TestCase):
+    def test_first_preference_is_portable_and_cannot_overwrite_a_profile(self):
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "voice.md"
+            def run(*args):
+                return subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, text=True)
+            create = ("--output", str(file), "--rule", "Open with the question")
+            self.assertNotEqual(run(*create).returncode, 0)
+            self.assertNotEqual(run(*create, "--confirmed-preference").returncode, 0)
+            self.assertFalse(file.exists())
+            result = run(*create, "--confirmed-preference", "--context", "client email")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            saved = file.read_text(encoding="utf-8")
+            self.assertIn("Open with the question", saved)
+            self.assertLess(len(saved.split()), 80)
+            self.assertNotIn("came from edits", saved)
+            self.assertNotEqual(run(*create, "--confirmed-preference", "--context", "LinkedIn").returncode, 0)
+            self.assertEqual(file.read_text(encoding="utf-8"), saved)
+            read = ("--profile", str(file), "--show-rules", "--context")
+            self.assertIn("Open with the question", run(*read, "client email").stdout)
+            unrelated = run(*read, "LinkedIn")
+            self.assertEqual(unrelated.returncode, 0, unrelated.stderr)
+            self.assertEqual(unrelated.stdout.strip(), "")
+
+
     def test_full_profile_requires_named_replacement(self):
         profile = "# Voice"
         args = dict(context="email", original="old", edited="new")

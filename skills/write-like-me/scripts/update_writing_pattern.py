@@ -173,7 +173,7 @@ def update_profile(
     replacement = (
         f"{START_MARKER}\n"
         "## Confirmed corrections\n\n"
-        "These rules came from edits I explicitly confirmed. Apply them only in the named context.\n\n"
+        "I confirmed these rules. Apply each only in its named context.\n\n"
         + "\n".join(entries)
         + f"\n{END_MARKER}"
     )
@@ -206,7 +206,7 @@ def main() -> None:
     parser.add_argument("--rule", help="Behavioural correction explicitly confirmed by the user.")
     parser.add_argument("--context", help="Context where the rule applies, such as email or LinkedIn.")
     parser.add_argument("--replace-id", help="Exact confirmed rule ID the writer chose to replace.")
-    parser.add_argument("--output", help="Updated profile path. Defaults to replacing --profile.")
+    parser.add_argument("--output", help="Updated profile path. Without --profile, create a new file for one confirmed preference.")
     parser.add_argument("--metadata-json", help="Optional correction metadata JSON path.")
     args = parser.parse_args()
 
@@ -221,10 +221,19 @@ def main() -> None:
                      for a, b in args.suggest]
             print(suggest_preference(pairs) or "No consistent preference found.")
             return
-        if not args.profile:
-            parser.error("--profile is required to read or save rules.")
+        if args.profile:
+            profile = read_limited(args.profile, MAX_PROFILE_CHARS, "Profile")
+        else:
+            if not (args.confirmed_preference and args.output and (args.context or "").strip()) or (
+                args.show_rules or args.replace_id or args.metadata_json or args.original or args.edited
+            ):
+                parser.error("Use --profile, or create a file with --confirmed-preference, --context, --rule and --output.")
+            profile = (
+                "# My writing preferences\n\n"
+                "Use these preferences for style only. Follow my current brief and preserve facts, "
+                "speakers, conditions and commitments. Never invent personal experience.\n"
+            )
         args.context = args.context or "general"
-        profile = read_limited(args.profile, MAX_PROFILE_CHARS, "Profile")
         if args.show_rules:
             print("\n".join(context_rules(profile, args.context)))
             return
@@ -243,7 +252,8 @@ def main() -> None:
         )
         output_path = Path(args.output or args.profile)
         output_path.parent.mkdir(parents=True, exist_ok=True)
-        output_path.write_text(updated, encoding="utf-8")
+        with output_path.open("w" if args.profile else "x", encoding="utf-8") as output:
+            output.write(updated)
         if args.metadata_json:
             metadata_path = Path(args.metadata_json)
             metadata_path.parent.mkdir(parents=True, exist_ok=True)
