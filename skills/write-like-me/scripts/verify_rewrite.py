@@ -23,17 +23,23 @@ from typing import Any, Iterable
 
 MAX_TEXT_CHARS = 200_000
 TOKEN_RE = re.compile(r"[^\W\d_]+(?:['-][^\W\d_]+)*|\d+(?:[.,:/-]\d+)*%?", re.UNICODE)
+# Keep explicit currency codes attached to the amount even when clauses move.
+CURRENCY = r"(?:AUD|CAD|EUR|GBP|INR|JPY|NZD|SGD|USD)"
 EXACT_VALUE_RE = re.compile(
-    r"""
+    rf"""
     (?<![\w])
     (?:
-        \d{1,4}(?:[-/]\d{1,2}){1,2}
+        \d{{1,4}}(?:[-/]\d{{1,2}}){{1,2}}
         |
-        (?:[$£€¥₹]\s*)?\d+(?:,\d{3})*(?:\.\d+)?(?:\s*%)?
+        \d{{1,2}}(?::\d{{2}})?[ \t]*(?:am|pm)
+        |
+        (?:{CURRENCY}[ \t]*)?(?:(?:(?:US|CA|AU|NZ|A|C|S)?\$|[£€¥₹])[ \t]*)?
+        \d+(?:,\d{{3}})*(?:\.\d+)?(?:\s*%|[kmb]|[ \t]+(?:thousand|million|billion))?
+        (?:[ \t]*{CURRENCY})?
     )
     (?![\w])
     """,
-    re.VERBOSE,
+    re.VERBOSE | re.IGNORECASE,
 )
 URL_RE = re.compile(r"\bhttps?://[^\s<>()\[\]{}]+", re.I)
 EMAIL_RE = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
@@ -192,8 +198,13 @@ def normalized_tokens(text: str) -> list[str]:
     return [token.casefold() for token in TOKEN_RE.findall(normalize(text))]
 
 
+def value_tokens(text: str) -> Iterable[str]:
+    for match in EXACT_VALUE_RE.finditer(text):
+        yield "".join(match[0].split()).casefold()
+
+
 def exact_values(text: str) -> Counter[str]:
-    return Counter(match.group(0).replace(" ", "") for match in EXACT_VALUE_RE.finditer(normalize(text)))
+    return Counter(value_tokens(normalize(text)))
 
 
 def written_proportions(text: str) -> Counter[tuple[str, str]]:
@@ -267,7 +278,7 @@ def scoped_facts(text: str) -> tuple[dict[str, set[str]], dict[str, set[tuple[st
             if (name.istitle() and name not in COMMON_CAPITALIZED
                     and re.match(r"(?:[a-z]+ed|sent|made|drew|wrote|ran|led|won|built|gave|paid)\b", action)):
                 actors.setdefault(action.casefold(), set()).add(name)
-        values = tuple(match[0] for match in EXACT_VALUE_RE.finditer(clause))
+        values = tuple(value_tokens(clause))
         if values:
             key = EXACT_VALUE_RE.sub("#", clause)
             numbers.setdefault(key, set()).add(values)
@@ -293,6 +304,8 @@ def named_entity_candidates(text: str) -> set[str]:
     normalized = re.sub(r"(^|[.!?]\s+)Allow (?=(?:up to |at least )?\d)", r"\1allow ", normalized, flags=re.M)
     normalized = re.sub(r"\b(?:Can|Could) (?=you\b)", lambda m: m[0].lower(), normalized)
     normalized = re.sub(rf"(^|[.!?]\s+)Is (?=(?i:{WEEKDAY})\b)", r"\1is ", normalized, flags=re.M)
+    # AM/PM on a time is checked as part of the value, not as an acronym.
+    normalized = re.sub(r"\b(\d{1,2}(?::\d{2})?)[ \t]+(AM|PM)\b", r"\1\2", normalized)
     normalized = FRACTION_RE.sub("fraction", RATIO_RE.sub("ratio", normalized))
     normalized = WILL_CONTRACTION_RE.sub(r"\1 will", normalized)
     normalized = re.sub(r"(^|[.!?]\s+)If (?=[A-Z])", r"\1if ", normalized, flags=re.M)

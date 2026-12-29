@@ -11,6 +11,38 @@ SPEC.loader.exec_module(MODULE)
 
 
 class VerifyRewriteTests(unittest.TestCase):
+    def test_amounts_keep_their_scale_and_currency(self):
+        for before, after in [
+            ("$80k", "$120k"), ("$3.1m", "$3.2m"), ("€100k", "£100k"),
+            ("$4m", "$4b"), ("USD 80k and CAD 90k", "CAD 80k and USD 90k"),
+            ("80k AUD and 90k NZD", "80k NZD and 90k AUD"),
+            ("A$80K", "US$80K"), ("$1.2 million", "$1.2 billion"),
+            ("8pm", "9pm"), ("8:30 am", "8:30 pm"),
+        ]:
+            with self.subTest(before=before, after=after):
+                result = MODULE.verify(f"The quote was {before}.", f"The quote was {after}.")
+                self.assertFalse(result["passed"])
+                self.assertIn("exact_value_drift", {i["code"] for i in result["issues"]})
+
+    def test_formatting_and_order_do_not_change_the_values(self):
+        for before, after in [
+            ("$85K", "$85k"), ("3 %", "3%"), ("$ 55", "$55"), ("8pm", "8 pm"),
+            ("8 PM", "8pm"), ("8:30 AM", "8:30am"),
+        ]:
+            with self.subTest(before=before, after=after):
+                result = MODULE.verify(f"The quote was {before}.", f"The quote was {after}.")
+                self.assertTrue(result["passed"], result["issues"])
+        source = "Design cost USD 80K. Testing cost CAD 90K."
+        moved = "Testing cost CAD 90k. Design cost USD 80k."
+        self.assertTrue(MODULE.verify(source, moved)["passed"])
+        # Preserve order where it could bind amounts to separate items.
+        pairs = "Design and testing cost USD 80k and CAD 90k."
+        reversed_prices = "Design and testing cost CAD 90k and USD 80k."
+        self.assertFalse(MODULE.verify(pairs, reversed_prices)["passed"])
+        source = "Design cost $80K. Testing cost $90K."
+        swapped = "Design cost $90k. Testing cost $80k."
+        self.assertIn("value_scope", {i["code"] for i in MODULE.verify(source, swapped)["issues"]})
+
     def test_permission_stays_with_the_requester(self):
         source = "The club lets me request a pass."
         for claim in ("has the option of requesting", "has the option to request", "can request"):
