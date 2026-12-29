@@ -1,6 +1,6 @@
 # Write Like Me changelog
 
-## Unreleased · Write Like Me 1.0.0-rc.28
+## 29 December 2026 · Write Like Me 1.0.0-rc.28
 
 - Lead with the person allowed to act. Check for permission moving to the grantor, and keep approval roles intact in confident rewrites.
 - Keep supplied signatures and leave emails unsigned when the sender is unnamed.

@@ -141,8 +141,8 @@ export default function Home() {
               <h2>Download Write Like Me</h2>
               <p>
                 Using ChatGPT? <Link href="/test/#quick-start" style={{textDecoration: "underline"}}>Try the official plugin with a sample email.</Link>{" "}
-                Write Like Me rc.20 is live in <a href={product.mainEntity.sameAs} style={{textDecoration: "underline"}}>ChatGPT</a>. You can connect it there without downloading anything.
-                For the rc.28 preview, keep the ZIP intact. Claude and ChatGPT Skills use the Agent Skill package. Codex uses the OpenAI plugin package.
+                Write Like Me rc.28 is live in <a href={product.mainEntity.sameAs} style={{textDecoration: "underline"}}>ChatGPT</a>. You can connect it there without downloading anything.
+                For a manual install, keep the ZIP intact. Claude and ChatGPT Skills use the Agent Skill package. Codex uses the OpenAI plugin package.
               </p>
             </div>
             <p id="gemini"><a href="https://github.com/HopLittleBunny/write-like-me/releases/download/v1.0.0-rc.20/write-like-me-gemini-20261226.zip" style={{textDecoration: "underline"}}>Download the Gemini chat pilot</a>. Upload this ZIP in <a href="https://gemini.google.com/customize/skills" style={{textDecoration: "underline"}}>Gemini Skills</a>, then choose Write Like Me in a standard chat. This text-only edition omits the Python rewrite checker.</p>

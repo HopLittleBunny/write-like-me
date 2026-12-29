@@ -172,7 +172,7 @@ test("the email example preserves both the request and the budget uncertainty", 
   assert.match(example, /Any chance we could move Friday’s review to Monday\?/);
   assert.match(example, /I’m not sure yet if Finance/);
   assert.match(example, /Finance hasn’t approved the budget\.”/);
-  assert.match(await read(""), /Write Like Me rc\.20 is live/);
+  assert.match(await read(""), /Write Like Me rc\.28 is live/);
 });
 
 test("the free email comparison links the two-turn test separately from the setup quote", async () => {

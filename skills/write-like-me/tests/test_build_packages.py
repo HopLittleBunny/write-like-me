@@ -75,6 +75,12 @@ class BuildPackagesTests(unittest.TestCase):
                 second["openai"]["sha256"],
             )
 
+    def test_source_omits_generated_website_files_but_keeps_the_guide(self):
+        downloads = Path("website/public/downloads")
+        for path in (downloads / "BUILD-MANIFEST.json", downloads / "SHA256SUMS.txt", Path("website/next-env.d.ts")):
+            self.assertFalse(MODULE.included(path, package="source"), path)
+        self.assertTrue(MODULE.included(downloads / "FREE-BETA-TESTER-GUIDE.md", package="source"))
+
     def test_runtime_only_build_works_inside_the_repository(self):
         output_dir = SKILL_ROOT.parents[1] / "website" / "public" / "downloads"
         result = MODULE.build(output_dir, include_source=False)

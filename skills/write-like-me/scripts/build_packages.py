@@ -34,6 +34,12 @@ def included(path: Path, *, package: str) -> bool:
         return False
     if path.name in {".DS_Store", "design-qa.md"}:
         return False
+    if package == "source" and path.as_posix() in {
+        "website/next-env.d.ts",
+        "website/public/downloads/BUILD-MANIFEST.json",
+        "website/public/downloads/SHA256SUMS.txt",
+    }:
+        return False
     if package == "claude":
         allowed_roots = {"SKILL.md", "references", "scripts"}
         if path.parts[0] not in allowed_roots:
