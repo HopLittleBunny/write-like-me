@@ -238,6 +238,21 @@
       }
     },
     {
+      "id": "shorten-optional-call",
+      "request": "Make this shorter and warmer. Just the email.",
+      "inputs": {
+        "draft": "Hi Nina, could you please confirm the NZD 4,800 plus GST estimate by Friday? We could have a quick call at 10 am on Monday if that suits you. Jules"
+      },
+      "must": ["ask Nina to confirm the estimate by Friday", "keep Monday's 10 am call optional for Nina", "keep the whole email shorter and courteous"],
+      "must_not": ["make a promise or volunteer extra willingness", "replace the call with a different channel"],
+      "deterministic": {
+        "required_output_tokens": ["Nina", "Jules", "NZD 4,800 plus GST", "estimate", "Friday", "Monday", "10 am", "call"],
+        "forbidden_output_tokens": ["happy to", "will call", "I’ll call", "I'll call"],
+        "forbid_long_dash": true,
+        "max_words": 29
+      }
+    },
+    {
       "id": "shorten-illustration-for-organiser",
       "request": "Turn this fictional illustration into an email to the course organiser. Make it warmer and shorten it. Keep the point.",
       "inputs": {
