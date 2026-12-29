@@ -1,7 +1,8 @@
 # Write Like Me changelog
 
-## Unreleased · Write Like Me 1.0.0-rc.31
+## Unreleased · Write Like Me 1.0.0-rc.32
 
+- Preserve the proposed action and degree of certainty. Flag calls lost or moved to a different time.
 - Shorten before adjusting tone. Check requests, weekday deadlines and accidental guarantees.
 - Check the full email length when shortening and preserve numbers as written. Recognise “Are you” as a question.
 - Keep each amount with its currency, scale, sign and terms. Preserve morning and evening when shortening an email.

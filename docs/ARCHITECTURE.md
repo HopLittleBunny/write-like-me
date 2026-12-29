@@ -138,6 +138,7 @@ This design prevents “more voice” from automatically outranking accuracy.
 - missing or altered values, dates, currencies, URLs, email addresses, and quotations;
 - sentence-level polarity-marker changes as non-blocking manual-review warnings;
 - changed modality classes after contraction normalisation;
+- explicit calls dropped or moved between clauses with am/pm times. This check needs human review for paraphrases and grouped actions.
 - conservative single-token and multi-token named-entity loss;
 - obvious unsupported autobiographical language, including participial experience frames;
 - distinctive phrase leakage from style samples;

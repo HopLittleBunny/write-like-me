@@ -11,6 +11,24 @@ SPEC.loader.exec_module(MODULE)
 
 
 class VerifyRewriteTests(unittest.TestCase):
+    def test_shortening_keeps_the_call_at_its_original_time(self):
+        source = "We could have a quick call at 9:15 a.m. on Tuesday if that suits you."
+        edit = "We could call Tuesday at 9:15 am if convenient."
+        for action in ("call", "phone"):
+            self.assertTrue(MODULE.verify(source, edit.replace("call", action), shorter=True)["passed"])
+        for action in ("chat", "email", "meet"):
+            issues = MODULE.verify(source, edit.replace("call", action), shorter=True)["issues"]
+            self.assertIn("call_time_drift", {issue["code"] for issue in issues}, action)
+        source = "We could call you at 9 am and email you at 4 pm."
+        swapped = "We could email at 9 am and call at 4 pm."
+        self.assertIn("call_time_drift", {i["code"] for i in MODULE.verify(source, swapped)["issues"]})
+        self.assertTrue(MODULE.verify("We could call it a day at 4 pm.", "We could finish at 4 pm.")["passed"])
+
+    def test_phone_as_a_device_is_not_a_call(self):
+        self.assertTrue(MODULE.verify("My phone died at 3 pm.", "Battery died at 3 pm.")["passed"])
+        self.assertTrue(MODULE.verify("We could call at 3 p.m. Email at 5 pm.",
+                                     "Email at 5 pm. We could phone at 3 pm.")["passed"])
+
     def test_clock_period_does_not_break_a_meeting_condition(self):
         for period in ["a.m.", "p.m.", "PM"]:
             source = f"We could meet at 8:30 {period} on Thursday if that suits."

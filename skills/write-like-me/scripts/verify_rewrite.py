@@ -254,6 +254,15 @@ def promise_scopes(text: str) -> dict[tuple[str, str], set[bool]]:
     return scopes
 
 
+def timed_calls(text: str) -> Counter:
+    """Compare explicit calls with am/pm times in the same clause."""
+    calls = Counter()
+    for clause in re.split(r"[!?;\n]|\.(?=\s+[A-Z])|\b(?i:and|but)\b", normalize(text)):
+        if re.search(r"\b(?:call(?! it\b)|(?:can|could|will|might|to) phone|phone (?=me|you|at))\b", clause, re.I):
+            calls.update(value for value in value_tokens(clause) if value.endswith(("am", "pm")))
+    return calls
+
+
 def condition_anchors(text: str) -> Counter:
     """Flag changed amounts or weekdays in conditional sentences for review."""
     anchors = Counter()
@@ -388,6 +397,8 @@ def verify(
             add_issue(issues, "length_miss", "Return a nonempty draft shorter than the original, including any greeting and sign-off.",
                       expected=f"1 to {original - 1} words" if original > 1 else "Review the one-word limit manually", actual=edited)
 
+    if timed_calls(source) - timed_calls(candidate):
+        add_issue(issues, "call_time_drift", "Check that the proposed call is still a call at the same time.")
     if written_proportions(source) != written_proportions(candidate):
         add_issue(issues, "ratio_drift", "Check the proportions written in words.")
     if exact_strings(CLOCK_WORD, source.casefold()) != exact_strings(CLOCK_WORD, candidate.casefold()):
@@ -562,6 +573,7 @@ def verify(
             "literal_actor_and_value_scope": True,
             "explanation_cue_warning": True,
             "weekday_hold_requests": True,
+            "timed_calls": True,
             "polarity_sentence_warning": True,
             "named_entities": True,
             "autobiographical_additions": True,
