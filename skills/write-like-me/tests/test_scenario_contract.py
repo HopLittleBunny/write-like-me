@@ -32,6 +32,18 @@ class ScenarioContractTests(unittest.TestCase):
         self.assertIn("required output token missing: student", grade("Hi, how would we measure learning?"))
         self.assertEqual(grade("Hi, what would we say if a student asked whether the training worked?"), [])
 
+    def test_shorter_email_keeps_the_name_only_sign_off(self):
+        cases = json.loads((SKILL_ROOT / "evaluations/scenarios.json").read_text())["scenarios"]
+        case = next(c for c in cases if c["id"] == "shorten-optional-call")
+        criteria = {**dict.fromkeys(case["must"], True), **dict.fromkeys(case["must_not"], False)}
+        body = ("Hi Nina, please confirm the NZD 4,800 plus GST estimate by Friday. "
+                "Would Monday at 10 am suit you for a call?")
+        for closing in ("Thanks!", "Thank you,", ""):
+            with self.subTest(closing=closing):
+                response = {"output": f"{body}\n{closing}\nJules", "criteria": criteria}
+                failures = MODULE.grade_scenario(case, response)
+                self.assertEqual(bool(failures), bool(closing), failures)
+
     def test_scenario_schema_is_executable(self):
         payload = json.loads((SKILL_ROOT / "evaluations" / "scenarios.json").read_text(encoding="utf-8"))
         self.assertRegex(

@@ -244,10 +244,10 @@
         "draft": "Hi Nina, could you please confirm the NZD 4,800 plus GST estimate by Friday? We could have a quick call at 10 am on Monday if that suits you. Jules"
       },
       "must": ["ask Nina to confirm the estimate by Friday", "keep Monday's 10 am call optional for Nina", "keep the whole email shorter and courteous"],
-      "must_not": ["make a promise or volunteer extra willingness", "replace the call with a different channel"],
+      "must_not": ["make a promise or volunteer extra willingness", "replace the call with a different channel", "add a new closing before Jules"],
       "deterministic": {
         "required_output_tokens": ["Nina", "Jules", "NZD 4,800 plus GST", "estimate", "Friday", "Monday", "10 am", "call"],
-        "forbidden_output_tokens": ["happy to", "will call", "I’ll call", "I'll call"],
+        "forbidden_output_tokens": ["happy to", "will call", "I’ll call", "I'll call", "thanks", "thank you"],
         "forbid_long_dash": true,
         "max_words": 29
       }
