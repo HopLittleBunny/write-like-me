@@ -1,5 +1,11 @@
 # Write Like Me changelog
 
+## 30 December 2026 · Write Like Me 1.0.0-rc.35
+
+- Start a short voice file with one confirmed preference for a particular audience. No previous profile or writing samples are required.
+- Ask for a short text block to carry preferences into another chat. Attach the file or paste the preferences when you want to use them again.
+- The local first-save command refuses to replace an existing file. Use the existing profile to add further confirmed preferences.
+
 ## 29 December 2026 · Write Like Me 1.0.0-rc.34
 
 - Keep an optional call optional and retain the original sign-off when making a short email warmer.
