@@ -11,6 +11,33 @@ SPEC.loader.exec_module(MODULE)
 
 
 class VerifyRewriteTests(unittest.TestCase):
+    def test_clock_period_does_not_break_a_meeting_condition(self):
+        for period in ["a.m.", "p.m.", "PM"]:
+            source = f"We could meet at 8:30 {period} on Thursday if that suits."
+            moved = f"We could meet Thursday at 8:30 {period} if that suits."
+            self.assertTrue(MODULE.verify(source, moved)["passed"], period)
+            self.assertFalse(MODULE.verify(source, moved.replace("Thursday", "Friday"))["passed"])
+        # A full stop before the next sentence still ends the time clause.
+        self.assertFalse(MODULE.verify("We meet at 8 p.m. If needed, call at 9 p.m.",
+                                       "We meet at 9 p.m. If needed, call at 8 p.m.")["passed"])
+
+    def test_confirmation_request_keeps_conditions_and_speaker(self):
+        before = "Friday delivery is possible if we get approval by Tuesday. Can you let me know by then?"
+        after = "Friday delivery is possible if we get approval by Tuesday. Please confirm the approval status by Tuesday."
+        self.assertTrue(MODULE.verify(before, after)["passed"])
+        for wrong in ["I can let you know by then.", "I will confirm by then.", "I confirm approval."]:
+            self.assertFalse(MODULE.verify(before, before.split(" Can")[0] + " " + wrong)["passed"])
+
+        existing = "I can confirm the budget. Please confirm the date."
+        self.assertTrue(MODULE.verify(existing, existing.replace("Please confirm", "Please verify"))["passed"])
+
+    def test_deadline_cannot_move_to_another_day_mentioned_elsewhere(self):
+        source = "Could you confirm by Thursday? We could meet Thursday at 8:30 p.m. if convenient."
+        self.assertFalse(MODULE.verify(source, source.replace("by Thursday", "by Friday"))["passed"])
+        source = "Friday delivery is possible if we get approval by Tuesday."
+        self.assertFalse(MODULE.verify(source, source.replace("possible", "guaranteed"))["passed"])
+        self.assertTrue(MODULE.verify(source, "If we get approval by Tuesday, Friday delivery is possible.")["passed"])
+
     def test_shortening_counts_greetings_and_closings_only_when_requested(self):
         source = "Hi Jo, could you confirm the offer by Thursday? Pat"
         longer = "Hi Jo, could you please confirm the offer by Thursday? Thanks, Pat"

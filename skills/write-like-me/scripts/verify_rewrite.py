@@ -126,7 +126,7 @@ MODAL_CLASS_PATTERNS = (
         re.compile(r"\b(?:must|have\s+to|has\s+to|had\s+to|need\s+to|needs\s+to|needed\s+to)\b"),
     ),
     ("capability", re.compile(r"\b(?:can|able\s+to)\b")),
-    ("commitment", re.compile(r"\b(?:will|going\s+to)\b")),
+    ("commitment", re.compile(r"\b(?:will|going\s+to|guaranteed)\b")),
     ("conditional", re.compile(r"\bwould\b")),
     ("condition", re.compile(rf"\b(?:if|subject to|provided that|on condition that|as long as|with approval by(?= {WEEKDAY}\b))\b")),
     ("exception", re.compile(r"\bunless\b")),
@@ -146,7 +146,11 @@ OPTION_RE = re.compile(r"\b(the [a-z]+) (?:can|has the option to|has the option 
 I_CAN_RE = re.compile(r"\bi can ([a-z]+)\b")
 # Narrow check for explicit weekday requests. Other scheduling language needs meaning review.
 TIMED_SLOT = rf"\d{{1,2}}(?::\d{{2}})? *[ap]\.?m\.? on {WEEKDAY}"
-CONFIRM_REQUEST_RE = re.compile(r"(?:^|(?<=[,.!?] ))(?:please confirm\b|could you confirm\b(?=[^?!.\n]*\?))", re.I | re.M)
+CONFIRM_REQUEST_RE = re.compile(
+    r"(?:^|(?<=[,.!?] ))(?:please confirm\b|(?:can|could) you (?:please )?"
+    r"(?:confirm\b(?=[^?!.\n]*\?)|let me know(?= by then\?)))", re.I | re.M,
+)
+REPLY_OFFER_RE = re.compile(r"\b(?:I|we) can (?:let you know|confirm)\b", re.I)
 AVAILABILITY_RE = re.compile(
     rf"\b(?:(?:are you|would you be) (?:free|available) (?:on )?({WEEKDAY})"
     rf"|can we meet at ({TIMED_SLOT})|does ({TIMED_SLOT}) work"
@@ -253,7 +257,10 @@ def promise_scopes(text: str) -> dict[tuple[str, str], set[bool]]:
 def condition_anchors(text: str) -> Counter:
     """Flag changed amounts or weekdays in conditional sentences for review."""
     anchors = Counter()
-    for sentence in SENTENCE_BOUNDARY_RE.split(normalize(text)):
+    # The period in "8 p.m. if..." belongs to the time. Keep the stop in
+    # "8 p.m. If..." so the next sentence retains its own condition.
+    text = re.sub(r"(\d[ \t]*[aApP]\.[mM])\.(?=[ \t]+(?:if|unless|on|provided|subject|as)\b)", r"\1", normalize(text))
+    for sentence in SENTENCE_BOUNDARY_RE.split(text):
         signature = modal_signature(sentence)
         for kind, marker in MODAL_CLASS_PATTERNS:
             if kind not in ("condition", "exception") or not signature[kind]:
@@ -449,11 +456,13 @@ def verify(
         preamble = re.compile(r"\b((?:and|please|to) check) if (?=(?:the )?(?:timing|time|date) (?:works for|suits) you[.?!])", re.I)
         source_check = preamble.sub(r"\1 whether ", AVAILABILITY_RE.sub("?", source))
         candidate_check = preamble.sub(r"\1 whether ", AVAILABILITY_RE.sub("?", candidate))
-    # Both requests ask the recipient to confirm. Keep other uses of "could".
+    # Only equate requests addressed to the recipient, never the writer’s offer.
     requests = CONFIRM_REQUEST_RE.findall(source_check)
     if requests and len(requests) == len(CONFIRM_REQUEST_RE.findall(candidate_check)):
         source_check = CONFIRM_REQUEST_RE.sub("please confirm", source_check)
         candidate_check = CONFIRM_REQUEST_RE.sub("please confirm", candidate_check)
+    elif requests and len(REPLY_OFFER_RE.findall(candidate_check)) > len(REPLY_OFFER_RE.findall(source_check)):
+        add_issue(issues, "actor_drift", "Check whether a request to the recipient became an offer from the sender.")
     source_modals = modal_signature(source_check)
     candidate_modals = modal_signature(candidate_check)
     before, after = source_check.casefold(), candidate_check.casefold()
@@ -467,6 +476,10 @@ def verify(
         actions = Counter(verb for _, verb in removed.elements())
         new_can = Counter(I_CAN_RE.findall(after)) - Counter(I_CAN_RE.findall(before))
         candidate_modals["capability"] -= sum((actions & new_can).values())
+    # A weekday can survive in the meeting sentence while the deadline moves.
+    by_day = re.compile(rf"\bby\s+({WEEKDAY})\b", re.I)
+    if set(by_day.findall(before)) != set(by_day.findall(after)):
+        add_issue(issues, "deadline_drift", "Check the weekday attached to each deadline.")
     if condition_anchors(source_check) != condition_anchors(candidate_check):
         add_issue(issues, "condition_scope", "Check which dates or figures depend on approval or other conditions.")
     if source_modals != candidate_modals:
