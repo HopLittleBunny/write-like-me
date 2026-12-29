@@ -11,6 +11,21 @@ SPEC.loader.exec_module(MODULE)
 
 
 class VerifyRewriteTests(unittest.TestCase):
+    def test_permission_stays_with_the_requester(self):
+        source = "The club lets me request a pass."
+        for claim in ("has the option of requesting", "has the option to request", "can request"):
+            changed = f"The club {claim} a pass. Shall I ask?"
+            self.assertIn("actor_drift", {i["code"] for i in MODULE.verify(source, changed)["issues"]})
+        self.assertTrue(MODULE.verify(source, "I can request a pass from the club.")["passed"])
+        self.assertTrue(MODULE.verify(source, "The club allows me to request a pass.")["passed"])
+        self.assertTrue(MODULE.verify("The library lets me renew.", "I can renew.")["passed"])
+        for sentence in ("The club has the option of issuing passes.", "The club can request a pass."):
+            self.assertTrue(MODULE.verify(source + " " + sentence, sentence + " " + source)["passed"])
+        self.assertFalse(MODULE.verify(source, "I can issue a pass.")["passed"])
+        self.assertFalse(MODULE.verify(source, "I can request a pass. I can also issue one.")["passed"])
+        self.assertNotIn("actor_drift", {i["code"] for i in MODULE.verify(
+            source, "The club has the option of issuing passes.")["issues"]})
+
     def test_qualifiers_and_proportions_survive_plain_english_edits(self):
         for source, faithful, changed, flag in [
             ("We surveyed two thirds of attendees.", "We surveyed two out of three attendees.",

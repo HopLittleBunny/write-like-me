@@ -36,7 +36,7 @@ class ScenarioContractTests(unittest.TestCase):
         payload = json.loads((SKILL_ROOT / "evaluations" / "scenarios.json").read_text(encoding="utf-8"))
         self.assertRegex(
             payload["version"],
-            r"^1\.0\.0-rc\.27$",
+            r"^1\.0\.0-rc\.28$",
         )
         self.assertEqual(MODULE.validate_scenarios(payload), [])
         self.assertGreaterEqual(len(payload["scenarios"]), 18)

@@ -31,20 +31,20 @@ test("exports the homepage, tester guide and both release packages", async () =>
   for (const page of [home, guide]) {
     assert.match(page, /Connect and sign in if asked/);
     for (const format of ["claude-skill", "openai-plugin"]) {
-      assert.ok(page.includes("write-like-me-" + format + "-1.0.0-rc.27.zip"));
+      assert.ok(page.includes("write-like-me-" + format + "-1.0.0-rc.28.zip"));
     }
   }
 
   await Promise.all([
     access(
       new URL(
-        "../out/downloads/write-like-me-claude-skill-1.0.0-rc.27.zip",
+        "../out/downloads/write-like-me-claude-skill-1.0.0-rc.28.zip",
         import.meta.url,
       ),
     ),
     access(
       new URL(
-        "../out/downloads/write-like-me-openai-plugin-1.0.0-rc.27.zip",
+        "../out/downloads/write-like-me-openai-plugin-1.0.0-rc.28.zip",
         import.meta.url,
       ),
     ),

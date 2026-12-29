@@ -133,6 +133,10 @@ NEGATIVE_CONCEPT_RE = re.compile(
     r"fail|fails|failed|lack|lacks|lacked|prevent|prevents|prevented|refuse|refuses|"
     r"refused|reject|rejects|rejected|stop|stops|stopped|without)\b"
 )
+# Compare only explicit single-noun grants and the same literal action.
+GRANT_RE = re.compile(r"\b(the [a-z]+) (?:lets me|allows me to) ([a-z]+)\b")
+OPTION_RE = re.compile(r"\b(the [a-z]+) (?:can|has the option to|has the option of) ([a-z]+)\b")
+I_CAN_RE = re.compile(r"\bi can ([a-z]+)\b")
 # Narrow check for explicit weekday requests. Other scheduling language needs meaning review.
 AVAILABILITY_RE = re.compile(
     rf"\b(?:(?:are you|would you be) (?:free|available) (?:on )?({WEEKDAY})"
@@ -419,6 +423,17 @@ def verify(
         candidate_check = preamble.sub(r"\1 whether ", AVAILABILITY_RE.sub("?", candidate))
     source_modals = modal_signature(source_check)
     candidate_modals = modal_signature(candidate_check)
+    before, after = source_check.casefold(), candidate_check.casefold()
+    grants = Counter(GRANT_RE.findall(before))
+    if grants:
+        added = set(OPTION_RE.findall(after)) - set(OPTION_RE.findall(before))
+        if any((who, verb) in added or (who, verb + "ing") in added for who, verb in grants):
+            add_issue(issues, "actor_drift", "Check who grants permission and who may act.")
+        # A removed grant can become “I can” once, only for that action.
+        removed = grants - Counter(GRANT_RE.findall(after))
+        actions = Counter(verb for _, verb in removed.elements())
+        new_can = Counter(I_CAN_RE.findall(after)) - Counter(I_CAN_RE.findall(before))
+        candidate_modals["capability"] -= sum((actions & new_can).values())
     if condition_anchors(source_check) != condition_anchors(candidate_check):
         add_issue(issues, "condition_scope", "Check which dates or figures depend on approval or other conditions.")
     if source_modals != candidate_modals:
