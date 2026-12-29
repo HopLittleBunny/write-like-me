@@ -309,7 +309,7 @@ def polarity_sentences(text: str) -> list[str]:
 def named_entity_candidates(text: str) -> set[str]:
     normalized = re.sub(r"(^|[.!?]\s+)Still (?=waiting\b)", r"\1still ", normalize(text), flags=re.M)
     normalized = re.sub(r"(^|[.!?]\s+)Allow (?=(?:up to |at least )?\d)", r"\1allow ", normalized, flags=re.M)
-    normalized = re.sub(r"\b(?:Can|Could) (?=you\b)", lambda m: m[0].lower(), normalized)
+    normalized = re.sub(r"\b(?:Can|Could|Are) (?=you\b)", lambda m: m[0].lower(), normalized)
     normalized = re.sub(rf"(^|[.!?]\s+)Is (?=(?i:{WEEKDAY})\b)", r"\1is ", normalized, flags=re.M)
     # AM/PM on a time is checked as part of the value, not as an acronym.
     normalized = re.sub(r"\b(\d{1,2}(?::\d{2})?)[ \t]+(AM|PM)\b", r"\1\2", normalized)
@@ -371,8 +371,15 @@ def verify(
     *,
     style_samples: Iterable[str] = (),
     required_entities: Iterable[str] = (),
+    shorter: bool = False,
 ) -> dict[str, Any]:
     issues: list[dict[str, Any]] = []
+
+    if shorter:
+        original, edited = len(source.split()), len(candidate.split())
+        if not 0 < edited < original:
+            add_issue(issues, "length_miss", "Return a nonempty draft shorter than the original, including any greeting and sign-off.",
+                      expected=f"1 to {original - 1} words" if original > 1 else "Review the one-word limit manually", actual=edited)
 
     if written_proportions(source) != written_proportions(candidate):
         add_issue(issues, "ratio_drift", "Check the proportions written in words.")
@@ -483,7 +490,13 @@ def verify(
 
     # Inferred names come from normalised text. Explicit requirements stay verbatim.
     normalized_candidate = normalize(candidate)
-    missing_entities = {name for name in named_entity_candidates(source_check) if name not in normalized_candidate}
+    entity_source = source_check
+    # A greeting can be shortened from "Hi Jo," to "Jo,". Match the full
+    # addressee so "Jo" cannot be silently replaced with "John".
+    greeting = re.match(r"^(?:Hi|Hello|Dear) ([^\n,]+),", source_check)
+    if greeting and normalized_candidate.startswith(greeting[1] + ","):
+        entity_source = source_check[greeting.start(1):]
+    missing_entities = {name for name in named_entity_candidates(entity_source) if name not in normalized_candidate}
     # Sentence-initial imperatives can move after a time phrase and lose their capital.
     for verb in ("Send", "Run", "Read"):
         if re.search(rf"(?:^|[.!?]\s+){verb} (?=[a-z`])", source_check) and re.search(rf"\b{verb.lower()}\b", candidate_check):
@@ -626,6 +639,7 @@ def main() -> None:
     parser.add_argument("--source", help="Original draft path for rewrite or finish.")
     parser.add_argument("--candidate", required=True, help="Rewritten candidate path.")
     parser.add_argument("--sample", action="append", default=[], help="Style-sample path. Repeat as needed.")
+    parser.add_argument("--shorter", action="store_true", help="Require fewer whitespace-separated words in the entire rewrite.")
     parser.add_argument("--required-entity", action="append", default=[], help="Entity that must remain verbatim. Repeat as needed.")
     parser.add_argument("--output", help="Optional JSON report path. Defaults to stdout.")
     args = parser.parse_args()
@@ -633,8 +647,8 @@ def main() -> None:
     try:
         if len(args.recent) > 2:
             parser.error("Supply only the two most recent comparable outputs.")
-        if args.mode != "rewrite" and (args.sample or args.required_entity):
-            parser.error("Sample and required entity checks require rewrite mode.")
+        if args.mode != "rewrite" and (args.sample or args.required_entity or args.shorter):
+            parser.error("Sample, required entity and shortening checks require rewrite mode.")
         if bool(args.source) != (args.mode in {"rewrite", "finish"}):
             parser.error("Supply --source for rewrite and finish only.")
         candidate = read_text(args.candidate)
@@ -649,6 +663,7 @@ def main() -> None:
                 read_text(args.source), candidate,
                 style_samples=[read_text(path) for path in args.sample],
                 required_entities=args.required_entity,
+                shorter=args.shorter,
             )
         if args.recent:
             result["review_repetition"] = repeated_moves(candidate, [read_text(path) for path in args.recent])

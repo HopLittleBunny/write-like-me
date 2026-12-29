@@ -1,7 +1,8 @@
 # Write Like Me changelog
 
-## Unreleased · Write Like Me 1.0.0-rc.29
+## Unreleased · Write Like Me 1.0.0-rc.30
 
+- Check the full email length when shortening and preserve numbers as written. Recognise “Are you” as a question.
 - Keep each amount with its currency, scale, sign and terms. Preserve morning and evening when shortening an email.
 - Check abbreviated figures, common currency pairs, explicit tax and super terms and clock times in local rewrites.
 - Link to current manual downloads from the bundled README.

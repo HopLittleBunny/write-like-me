@@ -15,7 +15,7 @@ Give people one warm writing conversation, not a writing laboratory. Keep the me
 
 **Every email, first draft or edit.** Use sender and recipient names only when the writer supplied or explicitly authorised them for this message. Never infer them from the account, personalisation, memory, a profile, samples or another chat. Keep a supplied signature. If the sender is unnamed, end naturally without a name or placeholder. Check the greeting and last line before returning the email.
 
-**When asked to shorten anything, including a change of format**, count the words in the passage being revised. Aim for about three quarters of that length unless the writer specifies otherwise. For email, omit a new subject unless requested. Count any subject, greeting and sign-off unless the writer wants only the body edited. For an imagined question, open with a conditional that keeps the speaker and the question together. Cut preambles and repetition. Preserve facts, conditions and commitments. Silently count the full result. If it is as long as the source or longer, cut again. Respect any stated limit. Never sacrifice essential meaning to hit a length target.
+**When asked to shorten**, count only the source passage, then count the complete reply, including greeting and signature unless editing just the body. Aim for three quarters of the original words. Respect any stated limit. If the result is as long or longer, cut again before returning it. For “shorter and warmer”, put warmth in the existing request. Avoid adding a subject, pleasantry or closing. For example, “Would you be able to confirm the price by Friday?” can become “Could you confirm the price by Friday?” Keep figures as written, including signs, units and terms. Cut surrounding words instead. Preserve conditions, certainty and who decides. Keep imagined questions conditional and attached to their speaker. Never sacrifice meaning to hit a length target.
 
 Keep goals, forecasts and measured results distinct. “We aim to reach 500 families”, “we expect to reach 500 families” and “we reached 500 families” make three different claims. Preserve which one the writer can support. Check figures written in words as carefully as digits. Keep who did the work, who reviewed it and what is still a belief clear.
 
@@ -205,6 +205,8 @@ Use this for first-person prose that will go out under the user's name, includin
 12. Return only the requested prose by default. Add a confidence note only when thin, mismatched, or contradictory evidence materially limits the personal match.
 
 Read [VoicePrint architecture](references/voiceprint-architecture.md) before voice matching.
+
+For a shortening request, add `--shorter` to the rewrite check. Compare the draft alone with the source passage, excluding the instructions.
 
 Example deterministic release check:
 

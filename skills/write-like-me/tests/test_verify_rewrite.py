@@ -11,6 +11,25 @@ SPEC.loader.exec_module(MODULE)
 
 
 class VerifyRewriteTests(unittest.TestCase):
+    def test_shortening_counts_greetings_and_closings_only_when_requested(self):
+        source = "Hi Jo, could you confirm the offer by Thursday? Pat"
+        longer = "Hi Jo, could you please confirm the offer by Thursday? Thanks, Pat"
+        self.assertTrue(MODULE.verify(source, longer)["passed"])
+        for reply in [source, longer, " "]:
+            result = MODULE.verify(source, reply, shorter=True)
+            self.assertIn("length_miss", {i["code"] for i in result["issues"]})
+        shorter = "Jo, could you confirm the offer by Thursday? Pat"
+        self.assertTrue(MODULE.verify(source, shorter, shorter=True)["passed"])
+        self.assertFalse(MODULE.verify(source, shorter.replace("Jo,", "John,"))["passed"])
+
+    def test_question_verb_is_not_a_person(self):
+        source = "The fee is $55k plus GST. Are you happy to proceed?"
+        short = "Fee: $55k + GST. Happy to proceed?"
+        result = MODULE.verify(source, short)
+        self.assertTrue(result["passed"], result["issues"])
+        self.assertFalse(MODULE.verify(source, short.replace("+", "including"))["passed"])
+        self.assertIn("Are", MODULE.named_entity_candidates("Contact Are Larsen."))
+
     def test_amounts_keep_their_scale_and_currency(self):
         for before, after in [
             ("$80k", "$120k"), ("$3.1m", "$3.2m"), ("€100k", "£100k"),
