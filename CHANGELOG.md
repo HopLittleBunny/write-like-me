@@ -1,7 +1,8 @@
 # Write Like Me changelog
 
-## Unreleased · Write Like Me 1.0.0-rc.32
+## 29 December 2026 · Write Like Me 1.0.0-rc.34
 
+- Keep an optional call optional and retain the original sign-off when making a short email warmer.
 - Preserve the proposed action and degree of certainty. Flag calls lost or moved to a different time.
 - Shorten before adjusting tone. Check requests, weekday deadlines and accidental guarantees.
 - Check the full email length when shortening and preserve numbers as written. Recognise “Are you” as a question.
