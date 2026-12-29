@@ -43,6 +43,34 @@ class VerifyRewriteTests(unittest.TestCase):
         swapped = "Design cost $90k. Testing cost $80k."
         self.assertIn("value_scope", {i["code"] for i in MODULE.verify(source, swapped)["issues"]})
 
+    def test_clock_sign_and_price_terms_in_short_emails(self):
+        for original, changed, same in [
+            ("8:30 p.m.", "8:30 a.m.", "8:30 pm"),
+            ("−$80,000", "$80,000", "-$80,000"),
+            ("-3.1%", "3.1%", "−3.1%"),
+            ("$55k + GST", "$55k including GST", "$55K plus GST"),
+            ("AUD 85k plus super", "AUD 85k including super", "AUD 85K + super"),
+        ]:
+            with self.subTest(original=original):
+                source = f"Could you confirm {original} by Thursday?"
+                self.assertFalse(MODULE.verify(source, source.replace(original, changed))["passed"])
+                faithful = MODULE.verify(source, source.replace(original, same))
+                self.assertTrue(faithful["passed"], faithful["issues"])
+        self.assertTrue(MODULE.verify("The range is $80k-$90k.", "The range is $80k to $90k.")["passed"])
+
+    def test_same_request_with_a_different_polite_opening(self):
+        for source, good, bad in [
+            ("Hi Pat, can we meet at 8:30 p.m. on Thursday?", "Hi Pat, does 8:30 pm on Thursday work?",
+             "Hi Pat, does 8:30 am on Thursday work?"),
+            ("Hi Jo, please confirm the AUD 85k plus super offer by Thursday.",
+             "Hi Jo, could you confirm the AUD 85K + super offer by Thursday?",
+             "Hi Jo, I could confirm the AUD 85K + super offer by Thursday."),
+        ]:
+            with self.subTest(source=source):
+                self.assertTrue(MODULE.verify(source, good)["passed"])
+                self.assertFalse(MODULE.verify(source, bad)["passed"])
+        self.assertFalse(MODULE.verify("Could you confirm the fee?", "I will confirm the fee.")["passed"])
+
     def test_permission_stays_with_the_requester(self):
         source = "The club lets me request a pass."
         for claim in ("has the option of requesting", "has the option to request", "can request"):

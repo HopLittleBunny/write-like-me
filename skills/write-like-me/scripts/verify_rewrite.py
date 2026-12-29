@@ -31,11 +31,12 @@ EXACT_VALUE_RE = re.compile(
     (?:
         \d{{1,4}}(?:[-/]\d{{1,2}}){{1,2}}
         |
-        \d{{1,2}}(?::\d{{2}})?[ \t]*(?:am|pm)
+        \d{{1,2}}(?::\d{{2}})?[ \t]*[ap]\.?m
         |
-        (?:{CURRENCY}[ \t]*)?(?:(?:(?:US|CA|AU|NZ|A|C|S)?\$|[£€¥₹])[ \t]*)?
+        [-−]?(?:{CURRENCY}[ \t]*)?(?:(?:(?:US|CA|AU|NZ|A|C|S)?\$|[£€¥₹])[ \t]*)?
         \d+(?:,\d{{3}})*(?:\.\d+)?(?:\s*%|[kmb]|[ \t]+(?:thousand|million|billion))?
         (?:[ \t]*{CURRENCY})?
+        (?:[ \t]*(?P<basis>\+|plus|including|excluding)[ \t]+(?:GST|VAT|tax|super(?:annuation)?))?
     )
     (?![\w])
     """,
@@ -144,8 +145,11 @@ GRANT_RE = re.compile(r"\b(the [a-z]+) (?:lets me|allows me to) ([a-z]+)\b")
 OPTION_RE = re.compile(r"\b(the [a-z]+) (?:can|has the option to|has the option of) ([a-z]+)\b")
 I_CAN_RE = re.compile(r"\bi can ([a-z]+)\b")
 # Narrow check for explicit weekday requests. Other scheduling language needs meaning review.
+TIMED_SLOT = rf"\d{{1,2}}(?::\d{{2}})? *[ap]\.?m\.? on {WEEKDAY}"
+CONFIRM_REQUEST_RE = re.compile(r"(?:^|(?<=[,.!?] ))(?:please confirm\b|could you confirm\b(?=[^?!.\n]*\?))", re.I | re.M)
 AVAILABILITY_RE = re.compile(
     rf"\b(?:(?:are you|would you be) (?:free|available) (?:on )?({WEEKDAY})"
+    rf"|can we meet at ({TIMED_SLOT})|does ({TIMED_SLOT}) work"
     rf"|(?:does|would) ({WEEKDAY}) (?:suit(?: you)?|work(?: for (?:you|a call|a meeting))?))\?", re.I
 )
 CALENDAR_HOLD_RE = re.compile(
@@ -200,7 +204,10 @@ def normalized_tokens(text: str) -> list[str]:
 
 def value_tokens(text: str) -> Iterable[str]:
     for match in EXACT_VALUE_RE.finditer(text):
-        yield "".join(match[0].split()).casefold()
+        value = match[0].casefold().replace("−", "-").replace("p.m", "pm").replace("a.m", "am")
+        if match["basis"] == "+":
+            value = value.replace("+", "plus")
+        yield "".join(value.split())
 
 
 def exact_values(text: str) -> Counter[str]:
@@ -425,7 +432,8 @@ def verify(
 
     # Compare polite availability questions alike only when both ask about the same days.
     def questions(text: str) -> Counter:
-        return Counter(a or b for a, b in AVAILABILITY_RE.findall(text.casefold()))
+        return Counter("".join(groups).replace(".", "").replace(" ", "")
+                       for groups in AVAILABILITY_RE.findall(text.casefold()))
 
     source_check, candidate_check = source, candidate
     days = questions(source)
@@ -434,6 +442,11 @@ def verify(
         preamble = re.compile(r"\b((?:and|please|to) check) if (?=(?:the )?(?:timing|time|date) (?:works for|suits) you[.?!])", re.I)
         source_check = preamble.sub(r"\1 whether ", AVAILABILITY_RE.sub("?", source))
         candidate_check = preamble.sub(r"\1 whether ", AVAILABILITY_RE.sub("?", candidate))
+    # Both requests ask the recipient to confirm. Keep other uses of "could".
+    requests = CONFIRM_REQUEST_RE.findall(source_check)
+    if requests and len(requests) == len(CONFIRM_REQUEST_RE.findall(candidate_check)):
+        source_check = CONFIRM_REQUEST_RE.sub("please confirm", source_check)
+        candidate_check = CONFIRM_REQUEST_RE.sub("please confirm", candidate_check)
     source_modals = modal_signature(source_check)
     candidate_modals = modal_signature(candidate_check)
     before, after = source_check.casefold(), candidate_check.casefold()
