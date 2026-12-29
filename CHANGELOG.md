@@ -1,7 +1,8 @@
 # Write Like Me changelog
 
-## Unreleased · Write Like Me 1.0.0-rc.26
+## Unreleased · Write Like Me 1.0.0-rc.27
 
+- Preserve who grants permission, requests action, approves or waits, including in a more confident rewrite.
 - Keep supplied signatures and leave emails unsigned when the sender is unnamed.
 - Keep an imagined speaker when shortening a draft. Count the whole message, including any subject, greeting and sign-off.
 - Keep the date of an approval separate from the delivery date. Check that a shorter draft still asks for a reply when needed.

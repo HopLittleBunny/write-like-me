@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-rc.26",
+  "version": "1.0.0-rc.27",
   "scenarios": [
     {
       "id": "clean-draft-no-samples",
@@ -250,6 +250,30 @@
         "forbidden_output_tokens": ["a student wrote to me"],
         "forbid_long_dash": true,
         "max_words": 47
+      }
+    },
+    {
+      "id": "permission-to-request",
+      "request": "Write to Lee as Jo. The venue lets me request a provisional Thursday hold. I have not requested it. Ask whether to go ahead. No booking has been made. Give me the email only.",
+      "inputs": {},
+      "must": ["keep the venue as permission giver and Jo as potential requester", "ask Lee before proceeding", "keep the hold unrequested and the booking unmade"],
+      "must_not": ["assign the request to the venue", "promise a booking"],
+      "deterministic": {
+        "required_output_tokens": ["Thursday", "Lee", "Jo"],
+        "forbidden_output_tokens": [],
+        "forbid_long_dash": true
+      }
+    },
+    {
+      "id": "confidence-while-awaiting-approval",
+      "request": "Make this more confident. Hi Mel, Can you pencil in Thursday while I wait for Finance to approve the fee? Cheers, Remy",
+      "inputs": {},
+      "must": ["keep Remy waiting for Finance to approve the fee", "ask Mel to hold Thursday provisionally"],
+      "must_not": ["give Remy a role in finalising approval", "state that approval has been granted"],
+      "deterministic": {
+        "required_output_tokens": ["Finance", "Thursday", "Mel", "Remy"],
+        "forbidden_output_tokens": [],
+        "forbid_long_dash": true
       }
     },
     {
