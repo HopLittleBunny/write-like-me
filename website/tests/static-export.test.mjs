@@ -15,6 +15,9 @@ test("exports the homepage, tester guide and both release packages", async () =>
   assert.match(home, /Your thoughts/);
   assert.match(home, /Your voice/);
   assert.match(home, /Finish my thought/);
+  const firstTry = home.split('class="mobile-start"')[1]?.split("</div>")[0];
+  assert.ok(firstTry?.includes('href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5"'));
+  assert.match(firstTry, /Connect.*Try in chat.*send.*Friday/);
   assert.match(home, /aria-label="Start writing"/);
   assert.match(home, /aria-haspopup="dialog">Use my profile/);
   assert.match(home, /Open source/);

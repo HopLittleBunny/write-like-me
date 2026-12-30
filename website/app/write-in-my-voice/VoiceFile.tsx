@@ -141,7 +141,7 @@ export default function VoiceFile() {
           <Copy key={next} value={next} label="Copy for a new chat" sourceId="next-text" />
           <a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5" target="_blank" rel="noopener noreferrer">Open Write Like Me ↗</a>
         </div>
-        <p>Choose “Try in chat”. Replace only the starter text. Check that Write Like Me is still selected before sending. {isEmail ? "Did the draft ask for a review without inventing a deadline?" : "Did the opening make the point without inventing a promotion for you?"}</p>
+        <p>Connect if asked. Choose “Try in chat”. Replace only the starter text. Check that Write Like Me is still selected before sending. {isEmail ? "Did the draft ask for a review without inventing a deadline?" : "Did the opening make the point without inventing a promotion for you?"}</p>
       </div>}
       <p>Prefer a file? Attach voice.md to a new chat in ChatGPT or Claude. Try the same brief in both and <a href="#profile-test">compare the drafts</a>. Check the facts as well as the tone.</p>
     </section>

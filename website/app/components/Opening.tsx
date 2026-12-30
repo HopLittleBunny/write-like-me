@@ -133,8 +133,12 @@ export default function Opening({ download }: { download: string }) {
           <p>
             Turn rough notes into LinkedIn posts and emails in your own writing style.
           </p>
+          <div className="mobile-start">
+            <a className="launch" href={chat}>Try an email in ChatGPT ↗</a>
+            Connect if asked. Tap “Try in chat” and send the Friday delivery example.
+          </div>
           <nav className="voiceLinks" aria-label="Start writing">
-            <Link href="/test/#quick-start">Try an email</Link>
+            <Link href="/test/#quick-start">Email guide</Link>
             <Link href="/write-in-my-voice/#portable-profile">Create a profile</Link>
             <button aria-haspopup="dialog" onClick={() => openStarter("reuse")}>Use my profile</button>
           </nav>
@@ -204,7 +208,7 @@ export default function Opening({ download }: { download: string }) {
         </form>
         <h2 id="starter">{title}</h2>
         {reuse ? (
-          <>Attach your file or paste your rules in “Try in chat”. Replace the starter and keep Write Like Me selected. <Link href="/write-in-my-voice/#file-title">Open voice.md to share just one style</Link>.</>
+          <>Connect if asked. Tap “Try in chat”. Keep Write Like Me selected and replace the starter. Attach your file or paste your rules before sending. <Link href="/write-in-my-voice/#file-title">Open voice.md to share just one style</Link>.</>
         ) : (
           <>
             Copy the prompt. Connect and sign in if asked. Choose “Try in chat” and replace any prefilled question. Select Write Like Me again if it disappears.{" "}
