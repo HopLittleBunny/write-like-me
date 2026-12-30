@@ -1,5 +1,10 @@
 # Write Like Me changelog
 
+## 31 December 2026 · Write Like Me 1.0.0-rc.37
+
+- If Friday delivery is possible subject to approval, a confident rewrite should keep that uncertainty. Once you confirm Friday, the draft can say so.
+- Keep the scope of an approval as supplied. A confirmed booking and tentative travel can appear in separate sentences without triggering a false warning.
+
 ## 30 December 2026 · Write Like Me 1.0.0-rc.35
 
 - Start a short voice file with one confirmed preference for a particular audience. No previous profile or writing samples are required.
