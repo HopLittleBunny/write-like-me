@@ -119,7 +119,10 @@ CONTRACTION_EXPANSIONS = {
 }
 WEEKDAY = r"(?:mon|tues|wednes|thurs|fri|satur|sun)day"
 MODAL_CLASS_PATTERNS = (
-    ("possibility", re.compile(r"\b(?:may|might|could)\b")),
+    # Allow terse notes such as "delivery possible if approved", but not "as soon as possible".
+    ("possibility", re.compile(
+        r"\b(?:may|might|could|(?:is|are|remains?) (?:still )?possible|(?<!as )possible(?= (?:only )?(?:if|provided|subject to)\b))\b"
+    )),
     ("recommendation", re.compile(r"\b(?:should|ought\s+to)\b")),
     (
         "requirement",
@@ -128,7 +131,11 @@ MODAL_CLASS_PATTERNS = (
     ("capability", re.compile(r"\b(?:can|able\s+to)\b")),
     ("commitment", re.compile(r"\b(?:will|going\s+to|guaranteed)\b")),
     ("conditional", re.compile(r"\bwould\b")),
-    ("condition", re.compile(rf"\b(?:if|subject to|provided that|on condition that|as long as|with approval by(?= {WEEKDAY}\b))\b")),
+    ("condition", re.compile(
+        r"\b(?:if|subject to|provided that|provided(?= (?:we|i|they|he|she|it)\b)"
+        r"|provided(?= you (?:agree|approve|can|confirm|get|receive|send)\b)"
+        rf"|on condition that|as long as|with approval by(?= {WEEKDAY}\b))\b"
+    )),
     ("exception", re.compile(r"\bunless\b")),
     ("ceiling", re.compile(r"\b(?:cap|capped|ceiling|maximum(?: (?:fee|price|cost|charge))?|at most|no more than|up to)(?=\s+(?:(?:of|is|at|was)\s+)?(?:[a-z]{3}\s*)?[$£€¥₹]?\s*\d)")),
     ("floor", re.compile(r"\b(?:at least|minimum|no less than)(?=\s+(?:of\s+)?(?:[a-z]{3}\s*)?[$£€¥₹]?\s*\d)")),

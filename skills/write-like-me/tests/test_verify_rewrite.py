@@ -39,6 +39,26 @@ class VerifyRewriteTests(unittest.TestCase):
         self.assertFalse(MODULE.verify("We meet at 8 p.m. If needed, call at 9 p.m.",
                                        "We meet at 9 p.m. If needed, call at 8 p.m.")["passed"])
 
+    def test_possible_delivery_is_not_confirmation(self):
+        for prefix in ("Friday delivery is ", "Friday delivery "):
+            source = prefix + "possible if approved by Tuesday."
+            confirmed = source.replace("possible", "confirmed")
+            self.assertIn("modality_drift", {i["code"] for i in MODULE.verify(source, confirmed)["issues"]})
+            self.assertTrue(MODULE.verify(source, "We could deliver on Friday if approved by Tuesday.")["passed"])
+        self.assertTrue(MODULE.verify("Please reply as soon as possible.", "Please reply promptly.")["passed"])
+
+    def test_provided_we_keeps_approval_attached_to_the_deadline(self):
+        source = "We could deliver on Friday if we receive approval by Tuesday."
+        edit = source.replace(" if we", ", provided we")
+        self.assertTrue(MODULE.verify(source, edit)["passed"])
+        self.assertFalse(MODULE.verify(source, edit.replace("provided we", "we"))["passed"])
+        self.assertEqual(0, MODULE.modal_signature("We provided samples on Friday.")["condition"])
+
+    def test_conditions_do_not_match_speed_or_past_actions(self):
+        self.assertEqual(0, MODULE.modal_signature("Please reply as soon as possible if needed.")["possibility"])
+        self.assertEqual(0, MODULE.modal_signature("The quote we provided you on Friday.")["condition"])
+        self.assertEqual(1, MODULE.modal_signature("We can ship provided you agree.")["condition"])
+
     def test_confirmation_request_keeps_conditions_and_speaker(self):
         before = "Friday delivery is possible if we get approval by Tuesday. Can you let me know by then?"
         after = "Friday delivery is possible if we get approval by Tuesday. Please confirm the approval status by Tuesday."
