@@ -39,6 +39,26 @@ class VerifyRewriteTests(unittest.TestCase):
         self.assertFalse(MODULE.verify("We meet at 8 p.m. If needed, call at 9 p.m.",
                                        "We meet at 9 p.m. If needed, call at 8 p.m.")["passed"])
 
+    def test_separate_confirmed_booking_from_conditional_travel(self):
+        source = "The venue booking for 18 March is confirmed, travel is possible if the client approves by 11 March."
+        edit = "The venue booking for 18 March is confirmed. Travel is possible if the client approves by 11 March."
+        self.assertTrue(MODULE.verify(source, edit)["passed"])
+        swapped = edit.replace("18 March", "X").replace("11 March", "18 March").replace("X", "11 March")
+        self.assertFalse(MODULE.verify(source, swapped)["passed"])
+        conditional = "If the venue for 18 March is confirmed, travel is possible on 11 March."
+        self.assertFalse(MODULE.verify(conditional, conditional.replace(", travel", ". Travel"))["passed"])
+
+    def test_unspecified_approval_does_not_confirm_an_order_or_cost(self):
+        source = "Finance has approved it. Friday delivery is confirmed."
+        for noun in ("order", "cost", "budget"):
+            edit = source.replace("it.", "the " + noun + ".")
+            self.assertIn("approval_scope", {i["code"] for i in MODULE.verify(source, edit)["issues"]})
+            self.assertTrue(MODULE.verify(edit, edit)["passed"])
+        self.assertTrue(MODULE.verify(source, "Finance has given approval. Friday delivery is confirmed.")["passed"])
+
+        explicit = "We sent the quote. Finance approved it."
+        self.assertTrue(MODULE.verify(explicit, explicit.replace("it.", "the quote."))["passed"])
+
     def test_possible_delivery_is_not_confirmation(self):
         for prefix in ("Friday delivery is ", "Friday delivery "):
             source = prefix + "possible if approved by Tuesday."

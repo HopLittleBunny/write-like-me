@@ -277,6 +277,14 @@ def condition_anchors(text: str) -> Counter:
     # "8 p.m. If..." so the next sentence retains its own condition.
     text = re.sub(r"(\d[ \t]*[aApP]\.[mM])\.(?=[ \t]+(?:if|unless|on|provided|subject|as)\b)", r"\1", normalize(text))
     for sentence in SENTENCE_BOUNDARY_RE.split(text):
+        # A confirmed item can precede a separate conditional item in comma-joined notes.
+        head, comma, tail = sentence.partition(",")
+        if comma and re.search(r"\b(?:is|are) (?:confirmed|approved)$", head, re.I) and re.match(
+            r"\s*(?:and |but )?(?:\w+ ){1,4}(?:is|are) (?:still )?possible\b", tail, re.I
+        ):
+            prior = modal_signature(head)
+            if not (prior["condition"] or prior["exception"]):
+                sentence = tail
         signature = modal_signature(sentence)
         for kind, marker in MODAL_CLASS_PATTERNS:
             if kind not in ("condition", "exception") or not signature[kind]:
@@ -484,6 +492,14 @@ def verify(
     source_modals = modal_signature(source_check)
     candidate_modals = modal_signature(candidate_check)
     before, after = source_check.casefold(), candidate_check.casefold()
+    # Keep an unresolved approval vague. An explicit earlier noun can be a real antecedent.
+    vague = re.search(r"\bapproved (?:it|this)\b", before)
+    if vague:
+        named = re.compile(r"\bapproved (?:the |our |your )?(order|cost|budget|quote|booking|payment)\b")
+        for noun in set(named.findall(after)) - set(named.findall(before)):
+            if not re.search(rf"\b{noun}\b", before[:vague.start()]):
+                add_issue(issues, "approval_scope", "Check what was approved before naming it.")
+                break
     grants = Counter(GRANT_RE.findall(before))
     if grants:
         added = set(OPTION_RE.findall(after)) - set(OPTION_RE.findall(before))
