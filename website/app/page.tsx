@@ -17,7 +17,7 @@ const product = {
   name: "Write Like Me by HopLittleBunny",
   url: base + "/",
   author,
-  dateModified: "2026-12-28",
+  dateModified: "2026-12-30",
   mainEntity: {
     "@type": "SoftwareSourceCode",
     "@id": base + "/#source",

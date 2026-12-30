@@ -15,6 +15,8 @@ test("exports the homepage, tester guide and both release packages", async () =>
   assert.match(home, /Your thoughts/);
   assert.match(home, /Your voice/);
   assert.match(home, /Finish my thought/);
+  assert.match(home, /aria-label="Start writing"/);
+  assert.match(home, /aria-haspopup="dialog">Use my profile/);
   assert.match(home, /Open source/);
   assert.match(home, /Download Claude Skill/);
   assert.match(home, /Download Agent Skill/);

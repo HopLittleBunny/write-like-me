@@ -58,17 +58,23 @@ export function Copy({ value, sourceId, label = "Copy" }: { value: string; sourc
 }
 export default function Opening({ download }: { download: string }) {
   const [voice, setVoice] = useState(0),
-    [mode, setMode] = useState(0),
+    [mode, setMode] = useState<number | "sample" | "reuse">(0),
     [attempt, setAttempt] = useState(0);
-  const sample = mode === starters.length;
+  const sample = mode === "sample";
+  const reuse = mode === "reuse";
   const [title, prompt] = sample
     ? [
         `Try a ${examples[voice][0].toLowerCase()} opening`,
         `Use this line for tone only: “${examples[voice][1]}” My notes: We promote our best problem solver, then ask them to delegate. Write two lines for LinkedIn. Use only facts from my notes. Don’t add numbers, timeframes, events or personal experience.`,
       ]
-    : starters[mode];
+    : reuse
+      ? [
+          "Use my writing profile",
+          "Ask for my profile if missing. Ask what I’m writing and for whom, then wait. Use only that audience’s style rules. Take facts and commitments from my new notes.",
+        ]
+      : starters[mode];
   const ref = useRef<HTMLDialogElement>(null);
-  function openStarter(nextMode: number) {
+  function openStarter(nextMode: typeof mode) {
     setMode(nextMode);
     // Each opening owns its text selection and clipboard feedback, even on a quick retry.
     setAttempt(n => n + 1);
@@ -100,6 +106,7 @@ export default function Opening({ download }: { download: string }) {
             <a href="#how-it-works">How it works</a>
             <a href="#examples">Examples</a>
             <a href="#downloads">Downloads</a>
+            <a href="#gemini">Gemini pilot</a>
             <a href="https://github.com/HopLittleBunny/write-like-me">
               GitHub ↗
             </a>
@@ -124,8 +131,13 @@ export default function Opening({ download }: { download: string }) {
             </svg>
           </h1>
           <p>
-            Turn rough notes into LinkedIn posts and emails in your own writing style. <Link href="/test/#quick-start">Try a client email.</Link> <Link href="/write-in-my-voice/#portable-profile">Create a writing profile.</Link>
+            Turn rough notes into LinkedIn posts and emails in your own writing style.
           </p>
+          <nav className="voiceLinks" aria-label="Start writing">
+            <Link href="/test/#quick-start">Try an email</Link>
+            <Link href="/write-in-my-voice/#portable-profile">Create a profile</Link>
+            <button aria-haspopup="dialog" onClick={() => openStarter("reuse")}>Use my profile</button>
+          </nav>
         </div>
         <section id="examples" className="sheet" aria-label="Writing examples">
           <div className="eyeline">Try an example</div>
@@ -158,7 +170,7 @@ export default function Opening({ download }: { download: string }) {
           <div className="toneActions">
             <button
               aria-haspopup="dialog"
-              onClick={() => openStarter(starters.length)}
+              onClick={() => openStarter("sample")}
             >
               Try this tone →
             </button>
@@ -191,8 +203,14 @@ export default function Opening({ download }: { download: string }) {
           <button aria-label="Close">×</button>
         </form>
         <h2 id="starter">{title}</h2>
-        Copy the prompt. Connect and sign in if asked. Choose “Try in chat” and replace any prefilled question. Select Write Like Me again if it disappears.{" "}
-        {sample ? "Check that the post uses only the facts in the notes." : "Add your text before sending."}
+        {reuse ? (
+          <>Copy this prompt. Choose “Try in chat” and replace the starter text. Keep Write Like Me selected. Attach your saved file or paste your rules. Remove private details first.</>
+        ) : (
+          <>
+            Copy the prompt. Connect and sign in if asked. Choose “Try in chat” and replace any prefilled question. Select Write Like Me again if it disappears.{" "}
+            {sample ? "Check that the post uses only the facts in the notes." : "Add your text before sending."}
+          </>
+        )}
         <p id="starter-text" key={attempt}>{prompt}</p>
         <div className="promptActions">
           <Copy key={attempt} value={prompt} sourceId="starter-text" />
