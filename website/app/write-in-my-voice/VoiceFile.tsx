@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Copy } from "../components/Opening";
+import { readProfile } from "./profile.mjs";
 import { observations } from "./observations.mjs";
 
 const example = "Could we move our call to Friday?\n\nI’m around in the afternoon if that’s easier.";
@@ -12,27 +13,60 @@ export default function VoiceFile() {
   const [sample, setSample] = useState("");
   const [forEmail, setForEmail] = useState(true);
   const [testKind, setTestKind] = useState("email");
+  const [loading, setLoading] = useState(false);
+  const [notice, setNotice] = useState("");
+  async function reopen(source: File) {
+    setLoading(true);
+    try {
+      const parsed = source.size <= 8192 && readProfile(await source.text());
+      if (!parsed) {
+        setNotice("Choose a voice.md created here, or enter your rules below. Other profiles can be attached directly in chat.");
+        return;
+      }
+      setEmail(parsed.email);
+      setPost(parsed.post);
+      setTestKind(parsed.email ? "email" : "post");
+      setNotice("File opened on this device. Check your rules before sharing.");
+    } catch {
+      setNotice("Couldn’t read the file. Try again or type your rules below.");
+    } finally {
+      setLoading(false);
+    }
+  }
   const suggestions = observations(sample);
   const rules = forEmail ? email : post;
   const sections = [
     email.trim() && "## Client emails\n" + email.trim(),
     post.trim() && "## LinkedIn posts\n" + post.trim(),
   ].filter(Boolean);
-  const file = sections.length ? "# My writing preferences\n\n" + sections.join("\n\n") + "\n" : "";
+  const ambiguous = [email, post].some(rule => /^## /m.test(rule.trim()));
+  const file = sections.length && !ambiguous ? "# My writing preferences\n\n" + sections.join("\n\n") + "\n" : "";
 
   const kind = email.trim() && post.trim() ? testKind : email.trim() ? "email" : "post";
   const isEmail = kind === "email";
   const task = isEmail
     ? "Write a two-sentence client email asking if they can review a proposal next week. No deadline has been agreed."
     : "Write the first two lines of a LinkedIn post about promoting a good problem solver and asking them to delegate. Keep it a general observation. Avoid implying it happened to me.";
+  const attachment = "Use these style preferences only for " + (isEmail ? "client emails" : "LinkedIn posts") +
+    ". Ask for my new notes before drafting. Preserve facts and commitments from those notes.\n\n" + (isEmail ? email : post).trim();
   const next = task + "\n\nUse this writing preference for style only. Use only the facts above.\n" +
     (isEmail ? email : post).trim();
 
   return (
     <section className="voice-builder profile-editor" aria-labelledby="file-title">
-      <h3 id="file-title">Make your own voice.md</h3>
+      <h3 id="file-title">Create or reopen voice.md</h3>
       <p>Check a short English sample here or write your own rules below. Only the preferences in the two rule fields go into the file.</p>
+      {!sections.length && <label>Open a saved voice.md
+        <input type="file" accept=".md,text/markdown,text/plain" disabled={loading}
+          onChange={event => {
+            const source = event.target.files?.[0];
+            event.target.value = "";
+            if (source) void reopen(source);
+          }} />
+      </label>}
+      <div role="status">{loading ? "Opening file…" : notice}</div>
       <noscript>Enable JavaScript to build a file, or edit the downloadable example below.</noscript>
+      <fieldset disabled={loading} aria-label="Writing preferences">
       <details className="sample-check">
         <summary>Find habits in a writing sample</summary>
         <p>Use your own words and remove names and private details. This check runs in your browser. One sample gives clues about your style.</p>
@@ -78,24 +112,29 @@ export default function VoiceFile() {
           placeholder="Open with a wry observation. Keep imagined dialogue in quotes."
           onChange={event => setPost(event.target.value)} />
       </label>
+      </fieldset>
       <details>
         <summary>Preview the file</summary>
         <pre id="profile-preview">{file || "Add a preference above to preview it here."}</pre>
       </details>
+      {ambiguous && <p role="alert">Remove lines starting with “## ” from the rules. The file uses those headings to keep audiences separate.</p>}
       <div className="file-actions">
         {file ? <a className="button button-dark" download="voice.md"
           href={"data:text/markdown;charset=utf-8," + encodeURIComponent(file)}>Download voice.md</a>
           : <button className="button button-dark" disabled>Download voice.md</button>}
-        {file && <button type="button" onClick={() => { setEmail(""); setPost(""); setSample(""); }}>{sample ? "Clear sample and rules" : "Clear both fields"}</button>}
+        {sections.length > 0 && <button type="button" onClick={() => { setEmail(""); setPost(""); setSample(""); setNotice(""); }}>{sample ? "Clear sample and rules" : "Clear both fields"}</button>}
       </div>
       {file && <div id="try-next">
-        <h4>Try your rule on a new topic</h4>
+        <h4>Use your rules in a new chat</h4>
         {email.trim() && post.trim() && <label>Which rules should travel?
           <select id="next-kind" value={kind} onChange={event => setTestKind(event.target.value)}>
             <option value="email">Client emails only</option>
             <option value="post">LinkedIn posts only</option>
           </select>
         </label>}
+        {email.trim() && post.trim() && <p><a download={isEmail ? "client-email.txt" : "linkedin-post.txt"}
+          href={"data:text/plain;charset=utf-8," + encodeURIComponent(attachment)}>
+          Download only my {isEmail ? "email" : "LinkedIn"} rules</a> to attach in a fresh chat.</p>}
         <p>Check the text below. Only your {isEmail ? "email" : "LinkedIn"} rules go with this example. Remove private details before copying.</p>
         <pre id="next-text">{next}</pre>
         <div className="next-links">

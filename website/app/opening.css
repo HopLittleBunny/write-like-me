@@ -281,6 +281,7 @@
   font: bold 32px Georgia;
   margin: 0 0 18px;
 }
+.promptBox a:not(.launch) { text-decoration: underline; }
 .promptBox p {
   font: 21px/1.4 Georgia;
   padding: 20px;

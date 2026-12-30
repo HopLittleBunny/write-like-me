@@ -204,7 +204,7 @@ export default function Opening({ download }: { download: string }) {
         </form>
         <h2 id="starter">{title}</h2>
         {reuse ? (
-          <>Copy this prompt. Choose “Try in chat” and replace the starter text. Keep Write Like Me selected. Attach your saved file or paste your rules. Remove private details first.</>
+          <>Attach your file or paste your rules in “Try in chat”. Replace the starter and keep Write Like Me selected. <Link href="/write-in-my-voice/#file-title">Open voice.md to share just one style</Link>.</>
         ) : (
           <>
             Copy the prompt. Connect and sign in if asked. Choose “Try in chat” and replace any prefilled question. Select Write Like Me again if it disappears.{" "}

@@ -251,3 +251,15 @@ test("the one-word example and its next step are in the static comparison", asyn
   for (const word of ["can", "will"]) assert.ok(page.includes("<mark>" + word + "</mark>"));
   assert.ok(page.includes('href="#keep-a-promise"') && page.includes('id="keep-a-promise"'));
 });
+
+test("returning writers can reopen scoped rules without guessing the audience", async () => {
+  const { readProfile } = await import("../app/write-in-my-voice/profile.mjs");
+  const head = "# My writing preferences\n\n";
+  const email = "## Client emails\nAsk first.";
+  const post = "## LinkedIn posts\nUse dialogue.";
+  assert.deepEqual(readProfile(head + email + "\n\n" + post), { email: "Ask first.", post: "Use dialogue." });
+  assert.deepEqual(readProfile((head + post).replaceAll("\n","\r\n")), { email: "", post: "Use dialogue." });
+  for (const bad of [email, head, head + email + "\n" + email, head + "## Unknown\nHello", head + post + "x".repeat(800)]) {
+    assert.equal(readProfile(bad), null);
+  }
+});

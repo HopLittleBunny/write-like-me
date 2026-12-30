@@ -20,7 +20,10 @@
 .voice-guide ul { padding-left: 1.25rem; }
 
 .profile-editor { background: #f4eee4; padding: clamp(1rem, 4vw, 2rem); border-radius: 1rem; }
-.profile-editor h3 { margin: 0; font: bold 1.45rem/1.2 Georgia, serif; }
+.profile-editor fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+.profile-editor input[type=file] { display: block; width: 100%; padding: .55rem 0; font: 1rem/1.5 Arial, sans-serif; }
+.profile-editor input::file-selector-button { cursor: pointer; background: #153d3c; color: white; border-radius: 2rem; padding: .7rem 1rem; margin-right: .5rem; }
+.profile-editor h3 { scroll-margin-top: 6rem; margin: 0; font: bold 1.45rem/1.2 Georgia, serif; }
 .profile-editor pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .file-actions, .next-links { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-top: 1.25rem; }
 .file-actions a.button { text-decoration: none; color: white; }
