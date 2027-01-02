@@ -13,6 +13,7 @@ export default function VoiceFile() {
   const [sample, setSample] = useState("");
   const [forEmail, setForEmail] = useState(true);
   const [testKind, setTestKind] = useState("email");
+  const [ownNotes, setOwnNotes] = useState(false);
   const [loading, setLoading] = useState(false);
   const [notice, setNotice] = useState("");
   async function reopen(source: File) {
@@ -24,6 +25,8 @@ export default function VoiceFile() {
         return;
       }
       setEmail(parsed.email);
+      setOwnNotes(true);
+      setForEmail(Boolean(parsed.email));
       setPost(parsed.post);
       setTestKind(parsed.email ? "email" : "post");
       setNotice("File opened on this device. Check your rules before sharing.");
@@ -49,7 +52,7 @@ export default function VoiceFile() {
     : "Write the first two lines of a LinkedIn post about promoting a good problem solver and asking them to delegate. Keep it a general observation. Avoid implying it happened to me.";
   const attachment = "Use these style preferences only for " + (isEmail ? "client emails" : "LinkedIn posts") +
     ". Ask for my new notes before drafting. Preserve facts and commitments from those notes.\n\n" + (isEmail ? email : post).trim();
-  const next = task + "\n\nUse this writing preference for style only. Use only the facts above.\n" +
+  const next = ownNotes ? attachment : task + "\n\nUse this writing preference for style only. Use only the facts above.\n" +
     (isEmail ? email : post).trim();
 
   return (
@@ -122,7 +125,7 @@ export default function VoiceFile() {
         {file ? <a className="button button-dark" download="voice.md"
           href={"data:text/markdown;charset=utf-8," + encodeURIComponent(file)}>Download voice.md</a>
           : <button className="button button-dark" disabled>Download voice.md</button>}
-        {sections.length > 0 && <button type="button" onClick={() => { setEmail(""); setPost(""); setSample(""); setNotice(""); }}>{sample ? "Clear sample and rules" : "Clear both fields"}</button>}
+        {sections.length > 0 && <button type="button" onClick={() => { setEmail(""); setPost(""); setSample(""); setNotice(""); setOwnNotes(false); setTestKind("email"); setForEmail(true); }}>{sample ? "Clear sample and rules" : "Clear both fields"}</button>}
       </div>
       {file && <div id="try-next">
         <h4>Use your rules in a new chat</h4>
@@ -135,13 +138,18 @@ export default function VoiceFile() {
         {email.trim() && post.trim() && <p><a download={isEmail ? "client-email.txt" : "linkedin-post.txt"}
           href={"data:text/plain;charset=utf-8," + encodeURIComponent(attachment)}>
           Download only my {isEmail ? "email" : "LinkedIn"} rules</a> to attach in a fresh chat.</p>}
-        <p>Check the text below. Only your {isEmail ? "email" : "LinkedIn"} rules go with this example. Remove private details before copying.</p>
+        <label className="notes-choice">
+          <input id="own-notes" type="checkbox" checked={ownNotes}
+            onChange={event => setOwnNotes(event.target.checked)} />
+          Use my own notes instead of the example
+        </label>
+        <p>{ownNotes ? "The chat will ask for your notes." : "Try the example below."} You’ll copy only your {isEmail ? "email" : "LinkedIn"} rules. Remove private details before copying.</p>
         <pre id="next-text">{next}</pre>
         <div className="next-links">
           <Copy key={next} value={next} label="Copy for a new chat" sourceId="next-text" />
           <a href="https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5" target="_blank" rel="noopener noreferrer">Open Write Like Me ↗</a>
         </div>
-        <p>Connect if asked. Choose “Try in chat”. Replace only the starter text. Check that Write Like Me is still selected before sending. {isEmail ? "Did the draft ask for a review without inventing a deadline?" : "Did the opening make the point without inventing a promotion for you?"}</p>
+        <p>Connect if asked. Choose “Try in chat”. Replace only the starter text. Check that Write Like Me is still selected before sending. {!ownNotes && (isEmail ? "Did the draft ask for a review without inventing a deadline?" : "Did the opening make the point without inventing a promotion for you?")}</p>
       </div>}
       <p>Prefer a file? Attach voice.md to a new chat in ChatGPT or Claude. Try the same brief in both and <a href="#profile-test">compare the drafts</a>. Check the facts as well as the tone.</p>
     </section>

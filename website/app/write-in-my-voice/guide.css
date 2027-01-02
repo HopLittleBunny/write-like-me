@@ -51,3 +51,6 @@
 .promise-example:has([value="can"]:checked) .commitment,
 .promise-example:has([value="will"]:checked) .offer { display: none; }
 .promise-example a { display: inline-block; color: inherit; margin-top: 1rem; text-underline-offset: .2em; }
+
+#try-next .notes-choice { display: flex; align-items: center; gap: .65rem; min-height: 44px; cursor: pointer; }
+#own-notes { flex: none; width: 1.25rem; height: 1.25rem; accent-color: #153d3c; }
