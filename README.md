@@ -2,9 +2,54 @@
 
 Turn rough notes into emails and LinkedIn posts in your own voice. Write Like Me is a free, open-source ChatGPT plugin and Claude skill from [HopLittleBunny](https://github.com/HopLittleBunny).
 
-[![I can send the photos on Thursday is an offer. I will send the photos on Thursday is a promise.](website/public/offer-or-promise.svg)](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#one-word)
+[Open Write Like Me in ChatGPT](https://chatgpt.com/plugins/plugins_6a69d210819081919ced6e297b365bb5) · [Install for Claude](#claude-or-another-agent-skills-host) · [Try it in your browser](https://hoplittlebunny.github.io/write-like-me/)
 
-[Change one word in Mia’s email](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#one-word) and see what she can expect. Try it without an account.
+## Try an email without sharing your inbox
+
+Select Write Like Me in a new chat. Try a fictional client email.
+
+```text
+Client email. Start with “Quick
+one”. Ask for approval by Tuesday.
+If approved by then, we might
+deliver Friday. Body only.
+```
+
+Now change one fact in the same chat.
+
+```text
+The client approved on Tuesday.
+Delivery is still only possible.
+Keep the same opener and update just
+the body.
+```
+
+In one ChatGPT test with rc.38, the second draft thanked the client and kept “might”. Friday was still only a possibility. This checks how the tool handles a correction. To learn your voice it needs an example or your preferences.
+
+## How do I reuse my writing style in ChatGPT and Claude?
+
+1. Share an English sample you wrote, with private details removed. If you prefer, ask the tool to interview you about how you write.
+2. Ask for `MY_WRITING_PATTERN.md`. Review the proposed rules and approve only those you want to use again. A joke that works on LinkedIn may sound wrong in a client email.
+3. Save the file and attach it to a fresh chat in either assistant. Add your new brief. Transfer is manual.
+
+Already have a `voice.md` from the website? [Reopen it in the browser](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/#file-title). Attach other Markdown profiles directly in chat. Your provider’s plan and privacy settings apply.
+
+## Try one brief in ChatGPT and Claude
+
+[Download the sample profile](https://hoplittlebunny.github.io/write-like-me/writing-profile-example.md) and [see the ChatGPT and Claude drafts with and without the file](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/#profile-test). Both opened with a question when the profile was attached. One email made the fallback date sound like an equal choice. The examples are fictional.
+
+[Build a writing prompt without installing anything](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/?utm_source=github&utm_medium=referral&utm_campaign=readme). The employee resigned. The writer didn’t. See how the opening changes, then take a preference into a fresh brief without applying it to a client email.
+
+> For LinkedIn, lead with a wry question. Keep my professional observations separate from my personal history. Vary the first few words.
+
+[Rewrite an email in your own voice](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/?utm_source=github&utm_medium=referral&utm_campaign=readme#email-rewrite). See what changed when the client agreed to Monday but Finance still hadn’t approved the budget.
+
+[Compare Write Like Me with ChatGPT Writing Style, Grammarly and other tools](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/). Try the same facts with two audiences. Does the joke stay out of the client email?
+
+**Learn more** · [Website](https://hoplittlebunny.github.io/write-like-me/?utm_source=github&utm_medium=referral&utm_campaign=readme) · [Two-minute test](https://hoplittlebunny.github.io/write-like-me/test/#quick-start) · [Manual downloads](https://github.com/HopLittleBunny/write-like-me/releases) · [MIT License](LICENSE)
+
+<details>
+<summary>Try two readers with different sign-offs</summary>
 
 **Can a new chat remember how you write to one person?** Jo ends emails to Pat with “Kind regards” and uses “Cheers” for everyone else. What happens when she writes to Lee *about* Pat?
 
@@ -20,11 +65,14 @@ With Jo’s file, look for “Cheers, Jo”. Lee is the reader. Check that the i
 
 In a [separate maker test](website/public/three-emails.txt), both profiles got all six sign-offs right. One came from Write Like Me and [one from plain ChatGPT](https://hoplittlebunny.github.io/write-like-me/jo-plain-chatgpt.md). That test compared two files. It didn’t measure the effect of adding a file.
 
-**Make it yours.** Start with one English sample you wrote or answer two short questions. Approve only the rules you want, review the Markdown and attach it in a fresh chat. HopLittleBunny charges $0. Your provider’s plan and privacy settings apply.
+</details>
 
-**Gemini chat pilot** · [Download the Gemini ZIP](https://github.com/HopLittleBunny/write-like-me/releases/download/v1.0.0-rc.20/write-like-me-gemini-20261226.zip). Upload it intact in [Gemini Skills](https://gemini.google.com/customize/skills) where available, then select the skill in a standard chat. This edition uses conversation instructions only. It excludes local scripts, document builders and background tasks.
+<details>
+<summary>Check for unintended promises and compare with plain ChatGPT</summary>
 
-## Try an email without sharing your inbox
+[![I can send the photos on Thursday is an offer. I will send the photos on Thursday is a promise.](website/public/offer-or-promise.svg)](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#one-word)
+
+[Change one word in Mia’s email](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#one-word) and see what she can expect. Try it without an account.
 
 Paste this fictional example into Write Like Me.
 
@@ -48,25 +96,15 @@ The question and the short sentences match Jo’s samples. The budget came from 
 
 In a separate test across ten fresh chats, each profile kept the right sign-off for six of six emails. [Read the profiles and try the recipient test](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#reuse-profile).
 
-[Try the Thursday email test](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#keep-a-promise). Would your client expect the photos on Thursday if you wrote “I might send” instead of “I’ll send”?
-
 **How do I get ChatGPT to write an email in my voice without making promises for me?** “We haven’t quoted for maintenance yet” leaves the decision open. “We’ll quote separately” commits you to a next step. [Compare four drafts of the same email](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#paste-examples) from a fictional rc.9 exercise.
 
 > Draft a client email in my voice. Ask if Friday works. Offer Tuesday only if Friday is impossible. Legal hasn’t signed off. Keep the decision open and give me just the email.
 
 **Can a single instruction stop an unwanted promise?** In one fictional email exchange, five of five replies volunteered an update. With one explicit rule alone, zero of five did. [Read both rounds and try the rule](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/#no-promises). We tested pasted instructions in ChatGPT on different days, without plugins. We did not score voice.
 
-[Build a writing prompt without installing anything](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/?utm_source=github&utm_medium=referral&utm_campaign=readme). The employee resigned. The writer didn’t. See how the opening changes, then take a preference into a fresh brief without applying it to a client email.
+</details>
 
-> For LinkedIn, lead with a wry question. Keep my professional observations separate from my personal history. Vary the first few words.
-
-Ask for `MY_WRITING_PATTERN.md`, review the changes you want and attach the file yourself in another chat. There’s no automatic sync. Provider limits apply.
-
-[Rewrite an email in your own voice](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/?utm_source=github&utm_medium=referral&utm_campaign=readme#email-rewrite). See what changed when the client agreed to Monday but Finance still hadn’t approved the budget.
-
-[Compare Write Like Me with ChatGPT Writing Style, Grammarly and other tools](https://hoplittlebunny.github.io/write-like-me/compare-writing-tools/). Try the same facts with two audiences. Does the joke stay out of the client email?
-
-**Learn more:** [Website](https://hoplittlebunny.github.io/write-like-me/?utm_source=github&utm_medium=referral&utm_campaign=readme) · [Two-minute test](https://hoplittlebunny.github.io/write-like-me/test/#quick-start) · [Manual downloads](https://github.com/HopLittleBunny/write-like-me/releases) · [MIT License](LICENSE)
+**Gemini chat pilot** · [Download the Gemini ZIP](https://github.com/HopLittleBunny/write-like-me/releases/download/v1.0.0-rc.20/write-like-me-gemini-20261226.zip). Upload it intact in [Gemini Skills](https://gemini.google.com/customize/skills) where available, then select the skill in a standard chat. This edition uses conversation instructions only. It excludes local scripts, document builders and background tasks.
 
 Write Like Me is an open-source AI writing skill that combines semantic safeguards with applied linguistic evidence. It can clean or audit a one-off draft, learn a portable writing pattern from genuine samples or a few natural answers, rewrite new material in that pattern, and learn only the corrections the user explicitly confirms.
 
@@ -77,10 +115,6 @@ It is not a banned-word list, a voice-cloning claim, an authorship detector, or 
 In ChatGPT, look for **Write Like Me — Voice Pattern** by Amit Sharma. [Try one client email](https://hoplittlebunny.github.io/write-like-me/test/#quick-start) using a fictional example, then check whether the date from the old message slipped into the new one.
 
 [Compare a single prompt, Custom Instructions, ChatGPT Projects and a portable writing profile](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/#compare).
-
-## Try one brief in ChatGPT and Claude
-
-[Download the sample profile](https://hoplittlebunny.github.io/write-like-me/writing-profile-example.md) and [see the ChatGPT and Claude drafts with and without the file](https://hoplittlebunny.github.io/write-like-me/write-in-my-voice/#profile-test). Both opened with a question when the profile was attached. One email made the fallback date sound like an equal choice. The examples are fictional. Transfer is manual.
 
 ## A 30-second example
 

@@ -49,6 +49,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # The OpenAI download embeds the root README. Keep its bytes stable after tagging.
+      - name: Use the release README for published versions
+        working-directory: .
+        run: |
+          version=$(node -p "require('./.codex-plugin/plugin.json').version")
+          tag="refs/tags/v$version"
+          published=$(git ls-remote --refs origin "$tag")
+          if [ -n "$published" ]; then
+            git fetch --no-tags --depth=1 origin "$tag"
+            git restore --source=FETCH_HEAD --worktree -- README.md
+          fi
+
       - name: Build static website
         env:
           GITHUB_PAGES: "true"
