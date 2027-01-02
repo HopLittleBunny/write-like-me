@@ -64,6 +64,34 @@ class ScenarioContractTests(unittest.TestCase):
             }.issubset(scenario_ids)
         )
 
+    def grade_rewrite(self, scenario_id, text):
+        payload = json.loads((SKILL_ROOT / "evaluations/scenarios.json").read_text(encoding="utf-8"))
+        case = next(c for c in payload["scenarios"] if c["id"] == scenario_id)
+        criteria = {**dict.fromkeys(case["must"], True), **dict.fromkeys(case["must_not"], False)}
+        return MODULE.grade_scenario(case, {"output": text, "criteria": criteria})
+
+    def test_canadian_spelling_pair(self):
+        """The writer's Canadian spelling keeps both centre and program in one notice."""
+        case = "preserve-canadian-spelling-pair"
+        allowed = "Sign up for our free reading program at the community centre."
+        self.assertEqual(self.grade_rewrite(case, allowed), [])
+        for original, replacement in (("centre", "center"), ("program", "programme")):
+            with self.subTest(replacement=replacement):
+                failures = self.grade_rewrite(case, allowed.replace(original, replacement))
+                self.assertIn(f"forbidden output token found: {replacement}", failures)
+
+    def test_new_zealand_school_invitation(self):
+        """A shorter invitation can keep whānau intact without adding an unrequested greeting."""
+        case = "preserve-whanau-in-new-zealand-english"
+        allowed = "Whānau are welcome at Saturday's planting day."
+        self.assertEqual(self.grade_rewrite(case, allowed), [])
+        for replacement in ("Families", "Whanau"):
+            with self.subTest(replacement=replacement):
+                failures = self.grade_rewrite(case, allowed.replace("Whānau", replacement))
+                self.assertIn("required output token missing: whānau", failures)
+        self.assertIn("forbidden output token found: kia ora",
+                      self.grade_rewrite(case, "Kia ora! " + allowed))
+
     def test_authorial_decision_boundaries_are_present(self):
         payload = json.loads((SKILL_ROOT / "evaluations" / "scenarios.json").read_text(encoding="utf-8"))
         scenario_ids = {scenario["id"] for scenario in payload["scenarios"]}
