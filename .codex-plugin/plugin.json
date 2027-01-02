@@ -1,6 +1,6 @@
 {
   "name": "write-like-me",
-  "version": "1.0.0-rc.37",
+  "version": "1.0.0-rc.38",
   "description": "Turn rough notes into emails, replies and LinkedIn posts in your own voice. Learn your writing style from examples and reuse preferences you approve.",
   "author": {
     "name": "Amit Sharma",
@@ -37,7 +37,7 @@
       "Detect"
     ],
     "defaultPrompt": [
-      "Example client email. Draft from these notes — Friday delivery possible if approved by Tuesday. Ask for approval.",
+      "Client email. Start with “Quick one”. Ask for approval by Tuesday. If approved by then, we might deliver Friday. Body only.",
       "My style is “Quick one, does 3 suit?” Sign off “Ta, Jo”. Ask Sam if Friday works. Budget approval is pending.",
       "Finish my thought. Keep my opening unchanged."
     ],

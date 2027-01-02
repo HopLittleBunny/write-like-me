@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Copy } from "../components/Opening";
 import { readProfile } from "./profile.mjs";
 import { observations } from "./observations.mjs";
@@ -16,6 +16,7 @@ export default function VoiceFile() {
   const [ownNotes, setOwnNotes] = useState(false);
   const [loading, setLoading] = useState(false);
   const [notice, setNotice] = useState("");
+  const focusAfterImport = useRef(false);
   async function reopen(source: File) {
     setLoading(true);
     try {
@@ -24,6 +25,7 @@ export default function VoiceFile() {
         setNotice("Choose a voice.md created here, or enter your rules below. Other profiles can be attached directly in chat.");
         return;
       }
+      focusAfterImport.current = true;
       setEmail(parsed.email);
       setOwnNotes(true);
       setForEmail(Boolean(parsed.email));
@@ -128,7 +130,14 @@ export default function VoiceFile() {
         {sections.length > 0 && <button type="button" onClick={() => { setEmail(""); setPost(""); setSample(""); setNotice(""); setOwnNotes(false); setTestKind("email"); setForEmail(true); }}>{sample ? "Clear sample and rules" : "Clear both fields"}</button>}
       </div>
       {file && <div id="try-next">
-        <h4>Use your rules in a new chat</h4>
+        <h4 tabIndex={-1} ref={heading => {
+          if (heading && focusAfterImport.current) {
+            focusAfterImport.current = false;
+            heading.focus({ preventScroll: true });
+            heading.scrollIntoView({ block: "start" });
+          }
+        }}>Use your rules in a new chat</h4>
+        <p>Check the rules below or <a href="#file-title">edit your preferences</a>.</p>
         {email.trim() && post.trim() && <label>Which rules should travel?
           <select id="next-kind" value={kind} onChange={event => setTestKind(event.target.value)}>
             <option value="email">Client emails only</option>

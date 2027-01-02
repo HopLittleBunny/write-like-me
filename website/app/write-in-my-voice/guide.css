@@ -34,7 +34,7 @@
 .profile-editor .sample-check button:disabled { color: #526761; text-decoration: none; cursor: default; }
 
 #try-next { margin-top: 1.5rem; border-top: 1px solid #153d3c40; padding-top: 1.25rem; }
-#try-next h4 { font: bold 1.35rem/1.2 Georgia, serif; margin: 0; }
+#try-next h4 { scroll-margin-top: 6rem; font: bold 1.35rem/1.2 Georgia, serif; margin: 0; }
 #try-next pre { background: #fffdf7; padding: 1rem; border-left: 3px solid #bd4e35; }
 #try-next .inkCopy { margin: 0; border: 0; }
 

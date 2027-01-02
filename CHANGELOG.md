@@ -1,5 +1,9 @@
 # Write Like Me changelog
 
+## 2 January 2027 · Write Like Me 1.0.0-rc.38
+
+Try the new client email example in ChatGPT. It starts with your chosen opening and keeps Friday delivery conditional on approval by Tuesday.
+
 ## 31 December 2026 · Write Like Me 1.0.0-rc.37
 
 - If Friday delivery is possible subject to approval, a confident rewrite should keep that uncertainty. Once you confirm Friday, the draft can say so.
