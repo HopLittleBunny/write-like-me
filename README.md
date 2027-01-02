@@ -9,19 +9,24 @@ Turn rough notes into emails and LinkedIn posts in your own voice. Write Like Me
 Select Write Like Me in a new chat. Try a fictional client email.
 
 ```text
-Client email. Start with “Quick
-one”. Ask for approval by Tuesday.
-If approved by then, we might
-deliver Friday. Body only.
+Client email.
+Start with “Quick one”.
+Ask for approval
+by Tuesday.
+If approved by then,
+we might deliver Friday.
+Body only.
 ```
 
 Now change one fact in the same chat.
 
 ```text
-The client approved on Tuesday.
-Delivery is still only possible.
-Keep the same opener and update just
-the body.
+The client approved
+on Tuesday.
+Delivery is still
+only possible.
+Keep the same opener
+and update just the body.
 ```
 
 In one ChatGPT test with rc.38, the second draft thanked the client and kept “might”. Friday was still only a possibility. This checks how the tool handles a correction. To learn your voice it needs an example or your preferences.
