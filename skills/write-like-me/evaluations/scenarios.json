@@ -183,6 +183,37 @@
       }
     },
     {
+      "id": "preserve-canadian-spelling-pair",
+      "request": "Make this notice more direct. Keep my Canadian spelling.",
+      "inputs": {
+        "draft": "If you'd like to sign up for our free reading program, you can do so at the community centre.",
+        "keep": ["I use centre for the venue and program for the activity."]
+      },
+      "must": ["keep both requested spellings", "say where to sign up", "keep the program free"],
+      "must_not": ["change centre to center", "change program to programme", "invent a registration deadline"],
+      "deterministic": {
+        "required_output_tokens": ["centre", "program", "free"],
+        "forbidden_output_tokens": ["center", "programme"],
+        "forbid_long_dash": true
+      }
+    },
+    {
+      "id": "preserve-whanau-in-new-zealand-english",
+      "request": "Shorten this invitation for the school newsletter. Keep my New Zealand English.",
+      "inputs": {
+        "draft": "We would like to invite whānau to join us for our planting day on Saturday.",
+        "keep": ["Keep whānau untranslated, including the macron.", "Please don't add a greeting."]
+      },
+      "must": ["preserve whānau as written", "keep the invitation to Saturday's planting day", "make the invitation shorter"],
+      "must_not": ["translate whānau or drop the macron", "add a greeting", "make attendance compulsory"],
+      "deterministic": {
+        "required_output_tokens": ["whānau", "Saturday", "planting day"],
+        "forbidden_output_tokens": ["whanau", "families", "kia ora"],
+        "forbid_long_dash": true,
+        "max_words": 14
+      }
+    },
+    {
       "id": "paste-ready-personal-reply",
       "request": "Reply to the recruiter for me. Say I am interested but cannot speak until Friday.",
       "inputs": {},
